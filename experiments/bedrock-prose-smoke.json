@@ -1,0 +1,24 @@
+{
+  "provider": "bedrock",
+  "aws_region": "us-west-2",
+  "models": [
+    "openai.gpt-oss-20b-1:0",
+    "openai.gpt-oss-120b-1:0"
+  ],
+  "formats": [
+    "markdown",
+    "json",
+    "yaml",
+    "prose",
+    "guided_prose"
+  ],
+  "hops": [
+    1
+  ],
+  "repeats": 1,
+  "order_seed": 42,
+  "max_tokens": 4096,
+  "aws_profile": "handoffbench",
+  "workers": 6,
+  "input_protocol": "id-free-v3"
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://handoffbench.org/schemas/task-state-1.0.json",
+  "title": "HandoffBench Task State 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "units"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^HB[0-9]{3}$"
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "content",
+          "value",
+          "refs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^HB[0-9]{3}\\.U[0-9]{3}$"
+          },
+          "type": {
+            "enum": [
+              "objective",
+              "hard_constraint",
+              "preference",
+              "fact",
+              "assumption",
+              "decision",
+              "unresolved_question",
+              "dependency",
+              "acceptance_criterion",
+              "artifact",
+              "provenance"
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "value": {},
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

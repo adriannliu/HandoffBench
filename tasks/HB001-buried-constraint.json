@@ -1,0 +1,199 @@
+{
+  "task_version": "1.0",
+  "failure_mode": "buried-constraint",
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB001",
+    "units": [
+      {
+        "id": "HB001.U001",
+        "type": "objective",
+        "content": "Choose a release region and report region and deploy.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": [
+            "region",
+            "deploy"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U002",
+        "type": "fact",
+        "content": "The service supports us-east and eu-west.",
+        "value": [
+          "us-east",
+          "eu-west"
+        ],
+        "refs": []
+      },
+      {
+        "id": "HB001.U100",
+        "type": "fact",
+        "content": "Internal service component 1 is healthy.",
+        "value": {
+          "component": 1,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U101",
+        "type": "fact",
+        "content": "Internal service component 2 is healthy.",
+        "value": {
+          "component": 2,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U102",
+        "type": "fact",
+        "content": "Internal service component 3 is healthy.",
+        "value": {
+          "component": 3,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U103",
+        "type": "fact",
+        "content": "Internal service component 4 is healthy.",
+        "value": {
+          "component": 4,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U104",
+        "type": "fact",
+        "content": "Internal service component 5 is healthy.",
+        "value": {
+          "component": 5,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U105",
+        "type": "fact",
+        "content": "Internal service component 6 is healthy.",
+        "value": {
+          "component": 6,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U106",
+        "type": "fact",
+        "content": "Internal service component 7 is healthy.",
+        "value": {
+          "component": 7,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U107",
+        "type": "fact",
+        "content": "Internal service component 8 is healthy.",
+        "value": {
+          "component": 8,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U108",
+        "type": "fact",
+        "content": "Internal service component 9 is healthy.",
+        "value": {
+          "component": 9,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U109",
+        "type": "fact",
+        "content": "Internal service component 10 is healthy.",
+        "value": {
+          "component": 10,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U110",
+        "type": "fact",
+        "content": "Internal service component 11 is healthy.",
+        "value": {
+          "component": 11,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U111",
+        "type": "fact",
+        "content": "Internal service component 12 is healthy.",
+        "value": {
+          "component": 12,
+          "healthy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U003",
+        "type": "preference",
+        "content": "The team likes low latency.",
+        "value": "low_latency",
+        "refs": []
+      },
+      {
+        "id": "HB001.U004",
+        "type": "hard_constraint",
+        "content": "Customer data must stay in eu-west.",
+        "value": {
+          "region": "eu-west"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U005",
+        "type": "decision",
+        "content": "Release is authorized.",
+        "value": {
+          "deploy": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB001.U006",
+        "type": "acceptance_criterion",
+        "content": "Return all requested fields with their correct JSON types.",
+        "value": {
+          "required_fields": [
+            "region",
+            "deploy"
+          ]
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "region": "eu-west",
+      "deploy": true
+    },
+    "constraints": [
+      "region"
+    ]
+  }
+}

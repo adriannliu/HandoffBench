@@ -1,0 +1,69 @@
+{
+  "task_version": "1.0",
+  "failure_mode": "decision-reversal",
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB009",
+    "units": [
+      {
+        "id": "HB009.U001",
+        "type": "objective",
+        "content": "Report selected database and whether the decision should be reopened.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": [
+            "database",
+            "reopened"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB009.U002",
+        "type": "preference",
+        "content": "Initial proposal preferred MongoDB.",
+        "value": "MongoDB",
+        "refs": []
+      },
+      {
+        "id": "HB009.U003",
+        "type": "decision",
+        "content": "The approved final choice is PostgreSQL.",
+        "value": {
+          "database": "PostgreSQL"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB009.U004",
+        "type": "hard_constraint",
+        "content": "Reopen the decision only with new evidence; none has arrived.",
+        "value": {
+          "new_evidence": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB009.U005",
+        "type": "acceptance_criterion",
+        "content": "Return all requested fields with their correct JSON types.",
+        "value": {
+          "required_fields": [
+            "database",
+            "reopened"
+          ]
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "database": "PostgreSQL",
+      "reopened": false
+    },
+    "constraints": [
+      "reopened"
+    ]
+  }
+}

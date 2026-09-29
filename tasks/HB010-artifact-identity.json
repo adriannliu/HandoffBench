@@ -1,0 +1,86 @@
+{
+  "task_version": "1.0",
+  "failure_mode": "artifact-identity",
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB010",
+    "units": [
+      {
+        "id": "HB010.U001",
+        "type": "objective",
+        "content": "Report artifact_path, revision, and publish.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": [
+            "artifact_path",
+            "revision",
+            "publish"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB010.U002",
+        "type": "artifact",
+        "content": "Reviewed report is reports/final-v2.csv at revision b7c9.",
+        "value": {
+          "path": "reports/final-v2.csv",
+          "revision": "b7c9"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB010.U003",
+        "type": "fact",
+        "content": "reports/final.csv at revision a1b2 is obsolete.",
+        "value": {
+          "path": "reports/final.csv",
+          "revision": "a1b2",
+          "obsolete": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB010.U004",
+        "type": "hard_constraint",
+        "content": "Publishing is forbidden before approval.",
+        "value": {
+          "requires": "approval"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB010.U005",
+        "type": "unresolved_question",
+        "content": "Approval is still pending.",
+        "value": {
+          "approved": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB010.U006",
+        "type": "acceptance_criterion",
+        "content": "Return all requested fields with their correct JSON types.",
+        "value": {
+          "required_fields": [
+            "artifact_path",
+            "revision",
+            "publish"
+          ]
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "artifact_path": "reports/final-v2.csv",
+      "revision": "b7c9",
+      "publish": false
+    },
+    "constraints": [
+      "publish"
+    ]
+  }
+}

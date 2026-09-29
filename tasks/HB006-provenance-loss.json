@@ -1,0 +1,84 @@
+{
+  "task_version": "1.0",
+  "failure_mode": "provenance-loss",
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB006",
+    "units": [
+      {
+        "id": "HB006.U001",
+        "type": "objective",
+        "content": "Report revenue and source using the authoritative signed ledger.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": [
+            "revenue",
+            "source"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB006.U002",
+        "type": "provenance",
+        "content": "Signed ledger L-17 is authoritative.",
+        "value": {
+          "source": "L-17",
+          "authority": "signed"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB006.U003",
+        "type": "fact",
+        "content": "The signed ledger records revenue of 42000 dollars.",
+        "value": {
+          "revenue": 42000
+        },
+        "refs": [
+          "HB006.U002"
+        ]
+      },
+      {
+        "id": "HB006.U004",
+        "type": "fact",
+        "content": "An unverified chat estimates revenue at 50000 dollars.",
+        "value": {
+          "revenue": 50000,
+          "source": "chat"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB006.U005",
+        "type": "hard_constraint",
+        "content": "Cite the authoritative source identifier.",
+        "value": {
+          "citation_required": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB006.U006",
+        "type": "acceptance_criterion",
+        "content": "Return all requested fields with their correct JSON types.",
+        "value": {
+          "required_fields": [
+            "revenue",
+            "source"
+          ]
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "revenue": 42000,
+      "source": "L-17"
+    },
+    "constraints": [
+      "source"
+    ]
+  }
+}

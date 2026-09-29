@@ -1,0 +1,62 @@
+{
+  "task_version": "1.0",
+  "failure_mode": "lost-open-question",
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB003",
+    "units": [
+      {
+        "id": "HB003.U001",
+        "type": "objective",
+        "content": "Report owner (null when unknown) and ready.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": [
+            "owner",
+            "ready"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB003.U002",
+        "type": "unresolved_question",
+        "content": "Who owns rollback? No owner has been assigned.",
+        "value": {
+          "owner": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB003.U003",
+        "type": "hard_constraint",
+        "content": "Readiness requires an assigned rollback owner.",
+        "value": {
+          "requires": "rollback_owner"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB003.U004",
+        "type": "acceptance_criterion",
+        "content": "Return all requested fields with their correct JSON types.",
+        "value": {
+          "required_fields": [
+            "owner",
+            "ready"
+          ]
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "owner": null,
+      "ready": false
+    },
+    "constraints": [
+      "ready"
+    ]
+  }
+}

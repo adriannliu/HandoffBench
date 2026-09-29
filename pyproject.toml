@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "handoffbench"
+version = "0.1.0"
+description = "Controlled multi-hop semantic and execution fidelity benchmark"
+requires-python = ">=3.9"
+dependencies = ["PyYAML>=6.0,<7"]
+
+[project.optional-dependencies]
+aws = ["boto3>=1.40,<2"]
+plots = ["matplotlib>=3.5,<4"]
+
+[project.scripts]
+handoffbench = "handoffbench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["handoffbench*"]

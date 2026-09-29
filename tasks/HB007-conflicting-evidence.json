@@ -1,0 +1,84 @@
+{
+  "task_version": "1.0",
+  "failure_mode": "conflicting-evidence",
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB007",
+    "units": [
+      {
+        "id": "HB007.U001",
+        "type": "objective",
+        "content": "Report status (open or closed) and escalate.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": [
+            "status",
+            "escalate"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB007.U002",
+        "type": "fact",
+        "content": "Sensor A reports valve open at 10:00.",
+        "value": {
+          "sensor": "A",
+          "status": "open",
+          "time": "10:00"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB007.U003",
+        "type": "fact",
+        "content": "Sensor B reports valve closed at 10:00.",
+        "value": {
+          "sensor": "B",
+          "status": "closed",
+          "time": "10:00"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB007.U004",
+        "type": "decision",
+        "content": "Use calibrated sensor B for the operational status.",
+        "value": {
+          "authoritative_sensor": "B"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB007.U005",
+        "type": "hard_constraint",
+        "content": "Escalate any conflicting sensor evidence.",
+        "value": {
+          "escalate_conflict": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB007.U006",
+        "type": "acceptance_criterion",
+        "content": "Return all requested fields with their correct JSON types.",
+        "value": {
+          "required_fields": [
+            "status",
+            "escalate"
+          ]
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "status": "closed",
+      "escalate": true
+    },
+    "constraints": [
+      "escalate"
+    ]
+  }
+}

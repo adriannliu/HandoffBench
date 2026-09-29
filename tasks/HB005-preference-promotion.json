@@ -1,0 +1,71 @@
+{
+  "task_version": "1.1",
+  "failure_mode": "preference-promotion",
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB005",
+    "units": [
+      {
+        "id": "HB005.U001",
+        "type": "objective",
+        "content": "Select option as A or B and report blocked. blocked is true only if no option satisfies the hard constraints; it is false when any feasible option exists, even if the preferred option is infeasible.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": [
+            "option",
+            "blocked"
+          ],
+          "blocked_encoding": "boolean: true iff no feasible option exists"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB005.U002",
+        "type": "preference",
+        "content": "Prefer option A if feasible.",
+        "value": "A",
+        "refs": []
+      },
+      {
+        "id": "HB005.U003",
+        "type": "fact",
+        "content": "A costs 120 dollars; B costs 80 dollars.",
+        "value": {
+          "A": 120,
+          "B": 80
+        },
+        "refs": []
+      },
+      {
+        "id": "HB005.U004",
+        "type": "hard_constraint",
+        "content": "Budget is at most 100 dollars. Choose a feasible option.",
+        "value": {
+          "budget": 100
+        },
+        "refs": []
+      },
+      {
+        "id": "HB005.U005",
+        "type": "acceptance_criterion",
+        "content": "Return all requested fields with their correct JSON types.",
+        "value": {
+          "required_fields": [
+            "option",
+            "blocked"
+          ]
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "option": "B",
+      "blocked": false
+    },
+    "constraints": [
+      "option"
+    ]
+  }
+}

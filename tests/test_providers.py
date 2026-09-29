@@ -1,0 +1,27 @@
+import unittest
+from handoffbench.providers import Bedrock
+
+
+class ProviderTests(unittest.TestCase):
+    def test_bedrock_request_and_response(self):
+        class Client:
+            def converse(self,**kwargs):
+                self.request=kwargs
+                return {'output':{'message':{'content':[{'reasoningContent':{'reasoningText':{'text':'private reasoning'}}},{'text':'answer'}]}},
+                        'usage':{'inputTokens':12,'outputTokens':4,'totalTokens':16},
+                        'stopReason':'end_turn','ResponseMetadata':{'RequestId':'test-id'}}
+        client=Client()
+        result=Bedrock(client=client).complete('model-id',[{'role':'system','content':'instruction'},{'role':'user','content':'state'}],512)
+        self.assertEqual(client.request,{'modelId':'model-id','system':[{'text':'instruction'}],
+            'messages':[{'role':'user','content':[{'text':'state'}]}],
+            'inferenceConfig':{'temperature':0,'maxTokens':512}})
+        self.assertEqual(result['text'],'answer')
+        self.assertEqual(result['usage']['prompt_tokens'],12)
+        self.assertEqual(result['response_id'],'test-id')
+        self.assertEqual(len(result['output_blocks']),2)
+
+    def test_provider_error_is_not_hidden(self):
+        class Client:
+            def converse(self,**kwargs): raise RuntimeError('access denied')
+        with self.assertRaisesRegex(RuntimeError,'access denied'):
+            Bedrock(client=Client()).complete('model',[],100)

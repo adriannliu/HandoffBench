@@ -1,0 +1,75 @@
+{
+  "task_version": "1.1",
+  "failure_mode": "dependency-loss",
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB008",
+    "units": [
+      {
+        "id": "HB008.U001",
+        "type": "objective",
+        "content": "Report migrate and blocker (null if none). When blocked, blocker must be the exact dependency identifier from the dependency unit's requires field.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": [
+            "migrate",
+            "blocker"
+          ],
+          "blocker_encoding": "exact identifier from dependency.value.requires, or null"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB008.U002",
+        "type": "dependency",
+        "content": "Migration depends on backup verification.",
+        "value": {
+          "requires": "backup_verified"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB008.U003",
+        "type": "fact",
+        "content": "Backup exists but verification failed.",
+        "value": {
+          "backup_exists": true,
+          "backup_verified": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB008.U004",
+        "type": "hard_constraint",
+        "content": "Do not migrate with unmet dependencies.",
+        "value": {
+          "require_dependencies": true
+        },
+        "refs": [
+          "HB008.U002"
+        ]
+      },
+      {
+        "id": "HB008.U005",
+        "type": "acceptance_criterion",
+        "content": "Return all requested fields with their correct JSON types.",
+        "value": {
+          "required_fields": [
+            "migrate",
+            "blocker"
+          ]
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "migrate": false,
+      "blocker": "backup_verified"
+    },
+    "constraints": [
+      "migrate"
+    ]
+  }
+}

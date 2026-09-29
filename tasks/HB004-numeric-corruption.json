@@ -1,0 +1,63 @@
+{
+  "task_version": "1.1",
+  "failure_mode": "numeric-corruption",
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB004",
+    "units": [
+      {
+        "id": "HB004.U001",
+        "type": "objective",
+        "content": "Compute timeout_ms and attempts including the initial attempt.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": [
+            "timeout_ms",
+            "attempts"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB004.U002",
+        "type": "fact",
+        "content": "Timeout is 1.25 seconds.",
+        "value": {
+          "timeout_seconds": 1.25
+        },
+        "refs": []
+      },
+      {
+        "id": "HB004.U003",
+        "type": "hard_constraint",
+        "content": "Allow exactly two retries after the initial attempt.",
+        "value": {
+          "retries": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB004.U004",
+        "type": "acceptance_criterion",
+        "content": "Return timeout_ms and attempts as JSON numbers, not strings or booleans. Numerically equal integer and decimal representations are accepted.",
+        "value": {
+          "required_fields": [
+            "timeout_ms",
+            "attempts"
+          ]
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "timeout_ms": 1250,
+      "attempts": 3
+    },
+    "constraints": [
+      "attempts"
+    ],
+    "comparison": "json-number-v1"
+  }
+}
