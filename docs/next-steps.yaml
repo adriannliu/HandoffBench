@@ -3,9 +3,105 @@
 # Order matters: phases 1-3 fix the benchmark's ability to discriminate;
 # phases 4-5 only make sense once curves actually move.
 
-version: 1
+version: 2
 date: 2026-09-29
-status: draft
+status: decisions-recorded
+
+decisions:
+  - id: D1
+    question: Which non-gpt-oss model(s) to add?
+    decision: >
+      One outside-family model on Bedrock: Claude Sonnet 5.5, called through the
+      inference profile global.anthropic.claude-sonnet-5-5.
+    rationale: Same provider and credits; the most recognizable comparison point for industry readers.
+    consequences:
+      - Tested models are gpt-oss-20b, gpt-oss-120b and Claude Sonnet 5.5, each pinned to an exact Bedrock model or profile ID.
+      - In us-west-2, Sonnet 5.5 has only a global cross-region profile (no us. profile), so requests may be served from any commercial region. The model is the same, but record the profile ID (and the serving region, if Bedrock exposes it).
+      - Fallback if the global profile is unsuitable (e.g. IAM or data-routing policy) is us.anthropic.claude-sonnet-5. Do not mix the two in one experiment.
+      - The probe reader and the LLM evaluator must come from a fourth family (see D3).
+  - id: D2
+    question: Is budget available for repeats at full scale?
+    decision: >
+      Yes. About $10,000 in AWS credits. Run the full P5 matrix and spend the
+      remaining budget on reproducibility evidence, not more factors.
+    rationale: >
+      Industry-standard reporting (HELM, SWE-bench, Terminal-Bench style) means
+      several runs with confidence intervals, a replication at a later date, and
+      checking how sensitive results are to the judge. The credits cover all three.
+    consequences:
+      - P5 uses the full factorial design with 3 repeats.
+      - Add a later-date replication run and a second-reader sensitivity check (P5.replication, P5.reader_sensitivity).
+      - Spend in stages, with a go/no-go gate at each stage (see budget).
+  - id: D3
+    question: Who answers the per-unit probe questions?
+    decision: A fixed reader model only, from a family outside the tested models.
+    rationale: >
+      This measures handoff fidelity separately from the tested model's own
+      reading ability, and avoids self-preference bias.
+    consequences:
+      - Reader candidates (both confirmed in us-west-2 on 2026-09-29) are mistral.mistral-large-3-675b-instruct (on-demand, called by model ID) and us.meta.llama3-3-70b-instruct-v1:0 (inference profile). Backup if either fails the ceiling check is us.amazon.nova-premier-v1:0.
+      - The pilot picks the primary reader: whichever candidate scores higher on the gold-source ceiling check (P4.2) becomes primary, and the other becomes the sensitivity reader.
+      - The v0.5 LLM evaluator moves off gpt-oss-120b to the primary reader model.
+  - id: D4
+    question: Is software-execution realism (real repos and tests) in scope for v2?
+    decision: No. v2 stays with decision artifacts and deterministic verifiers.
+    consequences:
+      - Plan a v3 track with small sandboxed repos and test-based verifiers after P5 (see future).
+  - id: D5
+    question: When do llmio and Handover-style formats enter?
+    decision: After P5, as new treatments on the validated harness.
+    rationale: >
+      This avoids tuning the benchmark around a format we authored, so the baseline
+      curves are established before our own format competes.
+    consequences:
+      - Keep the format interface stable through P5 so new formats plug in without protocol changes.
+
+budget:
+  total_credits_usd: 10000
+  note: >
+    Exact costs are not estimated here. Before any live stage, run a cost dry-run
+    using token usage measured in the P2/P3 pilots and current Bedrock prices.
+    Credits are AWS Activate. AWS has announced that Activate credits apply to
+    third-party models on Bedrock, but eligibility depends on each credit's terms.
+    Before the pilot stage, check Billing > Credits > applicable products, make one
+    small Claude Sonnet and one reader-candidate call, and confirm in Cost Explorer (after
+    about 24h) that the credit, not the card, covered them.
+    Human annotation (P4.5) is done in-house by the project lead, so it costs nothing.
+  stages:
+    - stage: pilot
+      scope: >
+        P1 baselines plus a P2/P3 pilot on a task subset, all three models, 1 repeat.
+        Includes budgeted_summary at levels 1.0, 0.5 and 0.25 of the canonical source.
+      cap_usd: 500
+      gate: >
+        Tasks show headroom (P2 acceptance), at least one hop type shows a nonzero
+        slope, and the budgeted_summary levels for P5 are chosen by the level_selection rule.
+    - stage: main
+      scope: The full P5 matrix, 3 repeats, with probes and evaluator
+      cap_usd: 6000
+      gate: Pre-registered analysis runs cleanly; coverage >= 95% in every cell.
+    - stage: reproducibility
+      scope: Later-date replication plus the second-reader sensitivity check
+      cap_usd: 2500
+    - stage: reserve
+      scope: Reruns caused by infrastructure failures only, never favorable reselection
+      cap_usd: 1000
+  access_prerequisites:
+    - >
+      The handoffbench IAM user currently has only bedrock:InvokeModel for the
+      gpt-oss models (list calls were denied). Before the pilot, extend its policy.
+      bedrock:InvokeModel (and InvokeModelWithResponseStream if streaming is ever
+      used) on the inference-profile ARN
+      arn:aws:bedrock:us-west-2:<ACCOUNT_ID>:inference-profile/global.anthropic.claude-sonnet-5-5
+      and on the underlying foundation-model ARNs the profile routes to. Follow AWS's
+      documented policy for global cross-region profiles. Add the same for
+      the reader candidates' profile or model ARNs.
+    - Enable model access for Anthropic, Meta and Mistral models from an admin identity if not already granted, including any one-time AWS Marketplace subscription.
+    - Optionally add bedrock:ListFoundationModels and bedrock:ListInferenceProfiles so lookups work under the benchmark profile.
+    - Verify everything with one small test call per model under the handoffbench profile. This doubles as the credit-coverage check.
+  tooling:
+    - Record the inference-profile ID in the manifest, and the serving region per response if Bedrock exposes it (check the response metadata; do not assume it is available).
+    - Extend --dry-run to print estimated input/output tokens and cost per model, using pilot token usage per chain.
 
 diagnosis:
   summary: >
@@ -73,7 +169,7 @@ phases:
         title: Combine failure modes
         detail: Tasks that stack 2-3 failure modes (e.g. buried constraint + assumption drift + numeric units).
     acceptance:
-      - At least 20 v2 tasks, each with no-context success < 25% on both models.
+      - At least 20 v2 tasks, each with no-context success < 25% on all three tested models.
       - Single-hop JSON success on the stronger model <= 90% (headroom exists).
       - Task corpus versioned separately (corpus_version) and never pooled with v1 tasks.
 
@@ -85,9 +181,34 @@ phases:
         title: Hop types as an experimental factor
         options:
           relay: Current behavior; keep as control.
-          budgeted_summary: Output limited to a fixed fraction of input tokens (e.g. 50%, 25%).
+          budgeted_summary: Each handoff must fit within a token budget; see budgeted_summary_design.
           work_then_handoff: Agent performs a sub-step and must add/update units before handing off.
           distractor_injection: Unrelated context is prepended/appended to each hop's input.
+        budgeted_summary_design:
+          budget_basis: >
+            Fixed at a fraction of the canonical source's token count, and the same at
+            every hop. Never a fraction of the previous hop's input: that compounds
+            (50% per hop is about 3% after 5 hops) and every chain would collapse.
+          token_counting: >
+            Count the canonical source with each tested model's tokenizer (or
+            provider-reported input tokens for the canonical JSON), so each model's
+            budget is in its own tokens. Record the budget in results.
+          enforcement: >
+            State the budget in the handoff prompt. Set max_tokens as a hard cap with
+            slack (e.g. 2x the budget) so ordinary overshoot does not become an
+            output_truncated chain failure. Relay the full response unchanged.
+          metrics:
+            - budget_compliance (output tokens <= budget), reported per format and model.
+            - overshoot ratio (output tokens / budget).
+            - Truncation at the hard cap is still an output failure, reported separately.
+          level_selection:
+            pilot_levels: [1.0, 0.5, 0.25]
+            rule: >
+              Run all three levels in the pilot stage on a task subset. Choose the
+              levels for P5 from pilot data: keep a level if the curves have a nonzero
+              slope and at least one format pair separates. Drop a level if retention
+              is near floor or near ceiling for every format. Record the choice and
+              the pilot evidence in the P5 pre-registration before the main stage.
       - id: P3.2
         title: Evolving gold state
         detail: >
@@ -113,9 +234,11 @@ phases:
       - id: P4.2
         title: Fixed reader model
         detail: >
-          A fixed reader (from a different family than tested models) answers probes
-          from the final (and each intermediate) handoff text. Scored deterministically.
+          The fixed reader (primary chosen in the pilot, per D3) answers probes from the final
+          handoff text and from each intermediate one. Answers are scored deterministically.
+          Pin the reader model ID and prompt, and version them as probe-reader-v1.
           Report reader accuracy on the gold source as the ceiling.
+          The tested model never answers probes.
       - id: P4.3
         title: Split execution failures
         detail: >
@@ -123,10 +246,32 @@ phases:
           from decision failures (wrong value) and true constraint violations.
       - id: P4.4
         title: Keep LLM evaluator as secondary
-        detail: Run evaluator v0.5 as a diagnostic; report coverage next to every mean.
+        detail: >
+          Run evaluator v0.5 as a diagnostic, using the primary reader model (not
+          gpt-oss-120b) so it stays outside the tested families. Changing the model
+          makes a new evaluator version, so validate it on the holdout before use.
+          Report coverage next to every mean.
       - id: P4.5
-        title: Independent human review
-        detail: Complete runs/semantic-holdout-v04/human-review.json (or a v0.5 packet) with a human annotator.
+        title: Human review
+        annotator: Project lead. A second annotator is optional and needed only before external publication.
+        detail: >
+          The project lead labels the probe answer keys, the holdout, and a stratified
+          sample of P5 states. The lead authored the tasks, so these labels count as
+          single-expert labels, not independent ones, and are described that way in
+          any report. Default reliability check: the lead re-labels a random 20% of
+          cases one to two weeks later without looking at the first labels, and
+          reports self-agreement (Cohen's kappa per label type). This catches unclear
+          rubric rules but not author bias.
+        blinding:
+          - Hide format, model and hop labels where the text allows. Prose versus structured stays visible.
+          - Label before seeing evaluator or reader outputs. The current review_packet export includes evaluator_score and aligned_claim_ids, so add a blind export mode that leaves them out.
+          - Shuffle case order.
+        before_publication:
+          - Before sharing results externally, a second person labels a 20-30% overlap subset for inter-annotator agreement. This takes a few hours.
+          - Not a blocker for the pilot, main or reproducibility stages.
+        acceptance:
+          - At least 150 labeled states across all formats and models.
+          - Self-agreement kappa >= 0.7 on the re-labeled subset, or the rubric is revised and relabeled.
     acceptance:
       - Probe scoring covers 100% of valid states for all five formats.
       - Reader accuracy on gold source >= 95%.
@@ -139,21 +284,43 @@ phases:
       - Primary metric (probe retention at final hop) and secondary metrics.
       - Minimum effect size considered meaningful between formats.
       - Stability criterion, e.g. format ranking Kendall tau >= 0.8 across repeats.
+      - Commit the pre-registration (with its hash) before the main stage starts.
     design:
       tasks: v2 corpus (>= 20)
       formats: [json, yaml, markdown, prose, guided_prose]
       hops: [0, 1, 3, 5]
       hop_types: [relay, budgeted_summary]
-      models: two gpt-oss sizes plus at least one model from a different family
+      budget_levels: Chosen from the pilot by the P3.1 level_selection rule (one or two of 0.5 and 0.25).
+      models: [openai.gpt-oss-20b-1:0, openai.gpt-oss-120b-1:0, global.anthropic.claude-sonnet-5-5]
       repeats: 3
       temperature: fixed non-zero (or multiple seeds) so repeats are informative
+      chains: >
+        About 7,200 with one budget level (20 tasks x 5 formats x 4 hop counts x
+        2 hop types x 3 models x 3 repeats). About 10,800 with two budget levels.
+        Re-check against the main-stage cap using the pilot cost dry-run.
+      probe_reader: Primary reader chosen in the pilot (D3)
+    replication:
+      id: P5.replication
+      detail: >
+        Rerun a pre-registered subset (all formats and models, hops [0, 5], relay
+        and budgeted_summary, 1 repeat) at least two weeks after the main run with
+        identical configs. This tests whether results reproduce as model endpoints drift.
+    reader_sensitivity:
+      id: P5.reader_sensitivity
+      detail: >
+        Re-score a stratified 20% sample of states with the sensitivity reader (D3).
+        Report agreement between the two readers, and whether format and model
+        rankings survive the reader swap.
     analysis:
       - Evaluate every hop of 5-hop chains for within-chain curves.
       - Pair comparisons by task; bootstrap over tasks, not hops.
-      - Report intervals, coverage, parse-failure and contract-failure rates.
+      - Report 95% intervals, coverage, parse-failure and contract-failure rates.
+      - Report results by model family, never pooling gpt-oss and Claude.
       - Address JSON source bias by scoring from hop 1 onward or rotating source format.
+      - Publish the full results and summary together with the prompts and manifests.
     acceptance:
       - Pre-registered stability criterion met or clearly failed, documented either way.
+      - Replication and reader-sensitivity results reported next to the main result.
 
   - id: P6
     name: Codebase and docs cleanup (parallel, low priority)
@@ -171,8 +338,15 @@ phases:
         title: Surface token efficiency
         detail: Report tokens per hop and retention-per-token in summaries (already recorded, not reported).
 
-open_questions:
-  - Which non-gpt-oss model(s) to add, and is budget available for 3 repeats at that scale?
-  - Should probe questions be answered by the tested model (execution-adjacent) or only a fixed reader?
-  - Is software-execution realism (real repos/tests) in scope for v2, or stay with decision artifacts?
-  - When does llmio / Handover-like formats enter: after P5, or as part of it?
+future:
+  - id: F1
+    title: llmio and Handover-style formats (per D5)
+    detail: Add them as treatments after P5, using the frozen P5 harness and the same pre-registered analysis.
+  - id: F2
+    title: v3 software-execution track (per D4)
+    detail: Small sandboxed repos with test-based verifiers, where the final agent must honor inherited constraints in code.
+  - id: F3
+    title: Mixed-model chains (from P3.3)
+    detail: Chains that pass A -> B -> C across model families.
+
+open_questions: []
