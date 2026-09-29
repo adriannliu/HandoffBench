@@ -1,0 +1,392 @@
+# HandoffBench
+
+An experimental benchmark for task semantics surviving multi-agent handoffs.
+It measures typed state fidelity and final task execution separately. This is an
+initial synthetic benchmark, not yet evidence of stable model/format rankings.
+
+## Run
+
+Requires Python 3.9+ and PyYAML 6. From this checkout:
+
+```sh
+python3 -m pip install -e .
+python3 -m unittest discover -s tests -v
+python3 -m handoffbench.cli --config experiments/smoke.json --output runs/smoke-new
+python3 -m handoffbench.cli --config experiments/pilot.json --output runs/pilot --dry-run
+```
+
+For live runs, configure `OPENAI_API_KEY` in your local environment, then omit
+`--dry-run`. Never put the key in a task, config, or committed file. The direct OpenAI pilot uses pinned GPT-4o mini and GPT-4.1 mini snapshots.
+The pilot has 180 independent chains: 10 tasks × 3 formats × 3 lengths × 2 models,
+with 540 handoff calls and 180 execution calls. Outputs must use a fresh directory.
+Live AWS pilot artifacts are saved under `runs/`; see each run manifest for its exact configuration.
+
+The echo fixture makes no API calls. Its model labels are test conditions, not
+models. It copies handoffs and returns an empty execution result, intentionally
+failing execution. Passing a transport smoke test says nothing about model quality.
+
+## Canonical state and stable identity
+
+`schemas/task-state.schema.json` defines the portable schema. `core.validate`
+additionally enforces unique IDs, the task prefix, and reference integrity.
+IDs such as `HB006.U003` identify semantic units independently of their type,
+position, wording, or value. Never renumber IDs when editing or deleting units.
+Increment `task_version` when modifying a task; manifests hash the entire task.
+
+Each unit has `id`, `type`, readable `content`, a JSON-compatible registered
+`value`, and `refs` pointing to provenance/dependency units. The eleven types
+are objective, hard_constraint, preference, fact, assumption, decision,
+unresolved_question, dependency, acceptance_criterion, artifact, and provenance.
+Task files also contain hidden execution verifiers, which are never sent to models.
+
+The first ten tasks cover buried residency constraints, assumption→fact drift,
+open questions, numeric units/retries, preference→requirement promotion,
+provenance, conflicting evidence, dependencies, decision reversal, and artifact
+identity. These are small decision artifacts, not full software execution tasks.
+
+## Controlled protocol
+
+A hop is one model call transferring an inherited state. A 3-hop chain performs
+three independent transfers and then a separate execution call. Every call starts
+with fresh messages. After the initial seed, agents receive no conversation history, gold state, prior
+scores, or answer key. The same model handles every hop within a condition.
+Zero-hop runs are supported as direct-execution controls.
+
+Five baselines are implemented: JSON, block YAML, structured Markdown,
+freeform English prose (`prose`), and checklist-guided English prose (`guided_prose`).
+Markdown uses headings and JSON-literal field values; it is not the prose baseline.
+The current prose treatments allow ordinary English, headings, bullets and embedded
+examples without imposing a schema. Business identifiers and output field names
+are preserved. Benchmark metadata is removed from the shared input. Guided
+prose adds a checklist of semantic categories; freeform prose does not. This
+compares format/prompt protocols, not syntax alone.
+
+Three explicitly versioned starting protocols are available:
+
+- `serialized-v1`: preserves the original three-format pilot. Each condition starts
+  in its own serialization. Prose is rejected under this protocol.
+- `common-source-v2`: every condition receives exactly the same canonical JSON
+  state on its first hop. Hop 1 includes conversion into the selected format;
+  subsequent agents see only the preceding raw output. No extra prose-generation
+  call is hidden in setup. Zero-hop controls receive that same canonical source.
+
+- `id-free-v3` (current): every condition receives the same canonical task content,
+  with task IDs, unit IDs and schema metadata removed. Reference edges become
+  descriptions of the referenced unit (type, content and value), preserving real
+  provenance and dependencies. The gold state and its stable IDs stay private to
+  evaluation. All fields with business meaning remain intact. Structured outputs
+  use the public `units` schema; they get syntax checks but no ID-based retention
+  score. The common semantic evaluator scores all five formats.
+
+`experiments/bedrock-five-formats.json` selects id-free-v3 for all five formats.
+It has 300 chains and up to 1,200 inference calls before semantic evaluation.
+The fixed JSON starting source remains a potential source-format bias; this is
+controlled input, not proof of complete format neutrality. Do not pool v1, v2 and v3
+runs as the same experimental condition. Summaries reject mixed protocols. Prompts are recorded per format.
+
+Calls use temperature 0 and a shared output-token ceiling. This is a preservation
+baseline, not a compression benchmark. Format overhead is part of the treatment.
+Context pressure and equal-byte budgets should be separate experiments.
+
+The harness forwards raw responses without repairing or canonicalizing them.
+Invalid state outputs are logged and still passed to the next agent and executor.
+Provider failures stop that chain; they are not recorded as semantic losses.
+There are no automatic retries or hidden repair calls. `workers` controls concurrent
+independent chains (default 1). Set `resume_from` to a previous run directory to
+import completed chains into a new output directory without repeating them.
+Resume checks task hashes, prompts, and experimental settings and archives the
+source manifest. In-flight calls interrupted before chain completion may incur
+usage not captured in the saved results; billing is authoritative.
+All completed chains are flushed to disk as they finish.
+
+## Metrics and interpretation
+
+For each valid hop, scores are computed against gold and against the previous
+valid state when available. Let G be gold IDs and O be observed IDs:
+
+- Retention: units with matching ID, registered value, type, and reference set / |G|.
+- Drop rate: |G − O| / |G|.
+- Mutation: shared IDs with changed registered value / |G|.
+- Hallucination: new IDs / |O|; zero for an empty observed state.
+- Type change: shared IDs with changed semantic type / |G|.
+- Reference changes and content changes: explicit ID lists for audit.
+- Constraint violations: failed hard-constraint output fields / designated fields.
+- Task success: all expected execution fields match with correct JSON types.
+- Tokens per hop: provider-reported prompt/completion usage, including metadata
+  for cached tokens when supplied. Fixture token usage is null, never estimated.
+
+These categories can overlap. Exact JSON value matching ignores object key order
+but preserves numeric representation, list order, and value types. A changed ID
+counts as a drop plus an addition even if its meaning is unchanged. Changed content
+is logged, but **not semantically judged**: paraphrases and contradictions in prose
+cannot be distinguished deterministically by this version. Thus “semantic
+retention” currently measures registered-value retention, not complete natural
+language fidelity. The readable content may carry details beyond the value;
+execution checks provide a separate, limited behavioral probe.
+
+Malformed outputs (including dangling refs) have no semantic score. Report their
+frequency alongside valid-output metrics; do not silently discard them or call
+them zero retention. Invalid execution output fails task success, with unknown
+constraint-violation rate. Provider errors must be reported separately. A missing
+execution field is a verifier failure. Extra execution fields are ignored.
+
+## Reproducibility milestone
+
+`manifest.json` records config, exact prompts, task/code hashes, Python version,
+and timestamp. `tasks.json` archives the task corpus. `results.jsonl` preserves
+all inputs, raw outputs, usage, model snapshot, response ID, finish reason,
+provider fingerprint where available, and per-hop scores.
+
+The one-repeat pilot tests viability only. For stability work, add hop 0 and run
+at least three independent repeats per condition. Pair comparisons by task;
+bootstrap over tasks (not correlated hops), report intervals, parse-failure and
+execution-success rates, and check that ranking and curve direction survive
+repeat runs. Pre-register thresholds before inspecting live results. Temperature
+0 and pinned snapshots reduce variability but do not guarantee determinism.
+Ten synthetic tasks are insufficient to establish general format superiority.
+Use `python3 -m handoffbench.summarize RUN_DIRECTORY` for grouped descriptive
+metrics in `summary.json`. Inferential statistics remain future work.
+
+## AWS credits and Amazon Bedrock
+
+The AWS pilot uses `experiments/bedrock-pilot.json` with OpenAI's open-weight
+`openai.gpt-oss-20b-1:0` and `openai.gpt-oss-120b-1:0`. These are different models
+from GPT-4.1; results must retain their exact model and provider labels.
+The adapter uses AWS Bedrock Converse, not a proxy to api.openai.com.
+
+```sh
+python3 -m pip install -e '.[aws]'
+python3 -m handoffbench.cli --config experiments/bedrock-pilot.json --output runs/aws-pilot --dry-run
+```
+
+Authenticate using your normal AWS profile/SSO or credential chain. Set
+`aws_profile` in the config or `AWS_PROFILE` in the environment if needed.
+The example region is `us-west-2`; confirm model availability and account access
+there before running. The role needs `bedrock:InvokeModel`. Omit `--dry-run`
+once configured to run 180 chains / up to 720 AWS-billed inference calls.
+Credentials are never written into the manifest. No AWS resources are provisioned.
+
+[AWS documents these OpenAI models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-openai.html)
+and [the Converse interface](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html).
+[AWS Activate credits cover third-party Bedrock model usage](https://aws.amazon.com/aws-startups/learn/aws-activate-credits-now-accepted-for-third-party-models-on-amazon-bedrock/).
+Check the specific credit's eligible services and expiration in AWS Billing;
+a credit balance alone does not establish eligibility for every usage type.
+The `handoffbench` AWS profile was verified with live access; both
+configured models passed live connectivity tests. Credit eligibility has not
+been verified through AWS Billing.
+
+## Initial live pilot caveat
+
+Task HB008 v1.0 requested a blocker description but its verifier required the
+exact string `backup_verified`. Valid descriptions such as “backup verification
+failed” therefore failed the original execution check. Preserve these original
+scores for audit, but do not interpret them as model errors or use them to rank
+models. HB008 v1.1 now explicitly requires the dependency identifier. The live
+pilot loaded v1.0 before this fix; its archived `tasks.json` is authoritative.
+A new experiment is required to measure behavior under the corrected task.
+
+For an optional static figure after summarizing the pilot:
+
+```sh
+python3 -m pip install -e '.[plots]'
+python3 -m handoffbench.plot runs/aws-pilot-20260928-complete
+```
+
+The plotting command derives task counts and repeats from the run snapshot and
+labels the HB008 caveat only for the affected task version. It produces PNG and SVG figures in the run directory.
+
+### Corrected pilot report
+
+`runs/aws-pilot-corrected/` replaces the 18 HB008 v1.0 conditions with fresh,
+end-to-end HB008 v1.1 runs. All 18 corrected cases passed. Combined with the
+unchanged 162 original cases, execution success is 177/180. The report records
+source runs and hashes; it is a composite correction, not an independent repeat.
+Original artifacts remain in `runs/aws-pilot-20260928-complete/`.
+Plot captions now derive the defect warning from the archived task version.
+
+
+## Plain-English baselines and shared semantic evaluation
+
+Run all five formats using the same initial state and the corrected task corpus:
+
+```sh
+python3 -m handoffbench.cli --config experiments/bedrock-five-formats.json --output runs/five-formats --dry-run
+# Omit --dry-run to execute the experiment.
+```
+
+The prose formats have no deterministic state parser. Their direct retention is
+**not applicable**, never zero or a parsing failure. Execution uses the same final
+prompt and task verifier as the structured conditions. Versioned surface diagnostics flag leaked benchmark IDs, empty output and
+whole-document structured serialization. Headings, bullets and embedded JSON
+examples are allowed under v3. V2's old restrictions remain available for historical
+runs. These heuristics do not certify full style or instruction compliance. Noncompliant
+responses remain in the chain and in the results; there is no repair or retry.
+
+For comparable semantic scores, run the **same offline evaluator on every format**:
+
+```sh
+python3 -m handoffbench.evaluate --run-dir runs/five-formats --config experiments/semantic-evaluator.json --output runs/five-formats-evaluation
+python3 -m handoffbench.summarize runs/five-formats --evaluation-dir runs/five-formats-evaluation
+python3 -m handoffbench.plot runs/five-formats
+```
+
+Evaluation defaults to every returned hop; `--final-only` evaluates final states
+only. A zero-hop chain is evaluated on its initial source. Two evaluator calls per
+state are budgeted: the first extracts typed atomic claims **without gold**, citing
+numbered source spans; the second aligns those claims with gold units. Spans are
+lossless slices of at most 320 Unicode characters, split at whitespace when
+possible. Their IDs and offsets are generated by the harness and never enter the
+agent chain. The harness retrieves exact evidence text from validated span IDs;
+the model no longer has to reproduce quotations or escape characters.
+The aligner receives no hidden execution answers. Neither evaluator sees the
+experimental model/format label in its prompt, although formatting itself remains
+visible. Both passes use the fixed evaluator model in the evaluator config.
+
+With the full 300-chain, 1/3/5-hop experiment, all-hop evaluation adds up to 1,800
+calls (600 for final-only). Evaluator token usage and errors are reported separately
+from handoff/execution usage. There are no automatic evaluator retries. Source
+hashes prevent attaching an evaluation to a different run, and source results are
+never rewritten. Each evaluation includes its prompts, raw responses and evidence.
+
+The summary uses separate `assisted_*` fields. Retention requires equivalent
+propositional content, matching semantic type, and preserved reference relationships.
+Drops, mutations, type changes, missing references, and uncertainty are tracked.
+Type/modality drift and lost reference links are assessed separately from factual
+value changes. Unsupported extra extracted claims contribute to assisted
+hallucination rate; its denominator is **extracted claims**, unlike the deterministic
+new-ID metric. Unassessed claims are reported separately. These denominators and
+methods are not interchangeable. Missing or invalid evaluator output has no score.
+
+The plot uses assisted retention for **all** formats when an evaluation is attached.
+It refuses to plot a mixed prose/structured retention comparison without that common
+evaluation. Deterministic structured scores are still retained in the summary.
+
+### Evaluator calibration and current limits
+
+```sh
+python3 -m handoffbench.evaluate --fixtures calibration/semantic-fixtures.json --config experiments/semantic-evaluator.json --output runs/calibration
+```
+
+The eight labeled fixtures cover paraphrase, numeric corruption, missing questions,
+assumption-to-fact drift, preference promotion, added facts, provenance loss, and
+conflicting evidence. They are **agent-authored development fixtures, not independent
+human annotations or a held-out validation set**. Their labels and review status
+are explicit. Prompt iterations are versioned and earlier calibration artifacts
+are preserved. Fixture agreement is a development check, not an accuracy claim.
+
+This evaluator is experimental: valid span references establish source location, not
+entailment; claim extraction can omit meaning, and alignment/type judgments can
+be wrong. The evaluator is also a member of the model family being tested, creating
+possible self-preference bias. Independent human annotation, a held-out corpus,
+and ideally evaluator-model sensitivity tests are required before ranking formats
+with assisted semantic scores. Execution fidelity remains independently testable.
+
+The first live implementation check is documented in
+`runs/five-format-smoke-v2/IMPLEMENTATION-NOTES.md`: 20/20 execution passes,
+17/20 successfully evaluated semantic states, and 8/8 development-fixture
+agreements with evaluator v0.3. Prose surface compliance was only 1/8; raw
+outputs are retained and this is not treated as a successful format-quality
+validation. The full five-format matrix has not been run.
+
+
+## Revised protocol validation (v3 / evaluator 0.4)
+
+`calibration/semantic-holdout-v04.json` is a fresh, agent-authored holdout covering
+all five formats with intact and deliberately damaged statements (numeric change,
+missing constraint, added fact). The evaluator and corpus hashes were frozen in
+`calibration/freeze-v04.json` before the run. All ten cases matched their expected
+labels without further prompt tuning. This is not independent human validation;
+the intentionally simple holdout does not represent the full difficulty range.
+
+The 20-chain v3 smoke test is in `runs/five-format-smoke-v3/`. Execution passed in
+20/20 cases. No benchmark IDs were leaked. All eight prose outputs pass surface
+checker `surface-v3.1`; the initially stricter code-block warning incorrectly
+flagged embedded JSON examples and was corrected without changing the prompts or
+responses. Historical per-event warnings remain in the raw results. Summaries
+recompute the current versioned diagnostic from those raw outputs. Evaluator
+scores and original responses are never retroactively repaired.
+
+### Independent review workflow
+
+The review packet includes source text, provisional reference atoms, extracted
+claims with source spans, and empty human annotation fields. A reviewer must
+check reference atoms against the text, map each extracted claim to those atoms,
+mark unsupported/unassessed claims, and independently annotate gold-unit outcomes.
+The scorer measures extraction omissions, unsupported extractions, false aligned
+claims, and agreement with reviewed outcomes. It refuses to report validation
+when no cases have an explicit independent-human review declaration. Declaration
+fields record reviewer attestation; the tool cannot authenticate reviewer identity.
+
+```sh
+python3 -m handoffbench.review_packet export --fixtures calibration/semantic-holdout-v04.json --calibration runs/semantic-holdout-v04/calibration.json --output runs/review-packet.json
+# A human completes the packet before this command can produce validation results:
+python3 -m handoffbench.review_packet score --packet runs/review-packet.json --output runs/human-review-results.json
+```
+
+A ready packet is at `runs/semantic-holdout-v04/human-review.json`. No human
+annotations have been supplied. Strong semantic-comparison claims remain gated
+on this review and broader held-out evaluation, not merely parsing success.
+
+The final v3 smoke check produced valid semantic evaluations for all 20 states,
+with no citation/schema failures, and all 20 executions passed. Results and limits
+are in `runs/five-format-smoke-v3/VALIDATION.md`. These are pipeline checks;
+independent human validation remains pending.
+
+### Failure fixes: runner 3.1 and semantic evaluator 0.5
+
+Use the project virtual environment for live runs; the system AWS SDK may be too
+old to recognize reasoning response blocks:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -e '.[aws,plots]'
+.venv/bin/python -m unittest discover -s tests -q
+```
+
+Both live CLI entry points prevent **idle sleep** on macOS while running and
+release the assertion afterward. This cannot prevent lid-closed sleep: keep the
+lid open or use an always-on host. Set `prevent_idle_sleep: false` to opt out.
+Every model request records an attempt ID, stage, start/end UTC timestamps,
+wall/monotonic elapsed time, stop reason or error, and a possible clock/suspend
+change diagnostic. The diagnostic is best-effort: it cannot detect every suspend
+or distinguish suspension from a clock adjustment.
+
+Handoff/execution requests remain single-attempt. Empty or token-truncated
+responses stop the chain immediately as `empty_output` or `output_truncated`;
+they are never relayed as the next agent's input. Summaries distinguish output
+failures, provider failures, scored-execution success, and end-to-end success.
+
+The evaluator config now allows at most three attempts per extraction/alignment
+request for recognized transient transport failures, including expired request
+signatures. Each retry issues a fresh signed request, retains previous attempt
+errors, and uses bounded backoff. Authentication/permission failures and invalid
+model outputs are not retried. Summaries count transport attempts and recoveries
+separately; successful-response token totals cannot account for usage hidden by
+a failed request.
+
+Evaluator **0.5** replaces the three loosely coupled claim lists with an explicit
+`claim_assessments` disposition for every observed claim. Validators reject missing,
+duplicate, unknown, or contradictory dispositions and invalid citations. The raw
+response is saved; validated assessments also retain the normalized form used by
+review tooling. The old 0.4 alignment parser remains available for explicit offline
+replay. No old scores are silently repaired. Version 0.5 needs fresh live and
+independent human validation; the 0.4 holdout result does not validate it.
+
+HB005 **1.1** defines `blocked` as true only when no feasible option exists. HB004
+**1.1** uses verifier policy `json-number-v1`: equivalent numeric representations
+are accepted, but booleans, strings, nonfinite values and unequal numbers are not.
+Archived tasks without this policy retain legacy exact serialized comparisons.
+Runner/prompt **3.1** permits multiline JSON field values in structured Markdown;
+malformed JSON and schema errors are still rejected. Cross-version resume is
+rejected. Do not pool runs across these task/prompt changes.
+
+To evaluate existing handoffs using the new evaluator, use a **new** output path:
+
+```sh
+.venv/bin/python -m handoffbench.evaluate --run-dir runs/five-format-full-v3 --config experiments/semantic-evaluator.json --output runs/five-format-full-semantics-v05 --final-only
+```
+
+This evaluates the archived handoffs against their archived task states. It does
+not apply new task wording to old handoffs, repair handoffs, or rerun execution.
+New task/prompt/budget configurations require a separate generation experiment.
