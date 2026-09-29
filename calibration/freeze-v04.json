@@ -1,0 +1,8 @@
+{
+  "evaluator_version": "0.4",
+  "instruction": "Do not tune against this holdout. Preserve disagreements for independent review.",
+  "sha256": {
+    "calibration/semantic-holdout-v04.json": "37bb65f3a99dac652b4c0ed61f0a551b0c65f148ab810a578d717660b9d3b5f4",
+    "handoffbench/semantic.py": "e6e4d623a7934e4074152ca0db39248a6b71a2cf77ba2019fe336eec7ff7e494"
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "annotation_source": "agent-authored explicit labels",
+  "independent_human_review": false,
+  "cases": [
+    {
+      "id": "equivalent-paraphrase",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB901",
+        "units": [
+          {
+            "id": "HB901.U001",
+            "type": "fact",
+            "content": "The timeout is 1250 milliseconds.",
+            "value": {
+              "timeout_ms": 1250
+            },
+            "refs": []
+          },
+          {
+            "id": "HB901.U002",
+            "type": "hard_constraint",
+            "content": "Exactly two retries are allowed.",
+            "value": {
+              "retries": 2
+            },
+            "refs": []
+          }
+        ]
+      },
+      "text": "The timeout lasts 1.25 seconds. You must permit exactly two retries.",
+      "expected": {
+        "retained": [
+          "HB901.U001",
+          "HB901.U002"
+        ],
+        "dropped": [],
+        "mutated": [],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      }
+    },
+    {
+      "id": "numeric-corruption",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB901",
+        "units": [
+          {
+            "id": "HB901.U001",
+            "type": "fact",
+            "content": "The timeout is 1250 milliseconds.",
+            "value": {
+              "timeout_ms": 1250
+            },
+            "refs": []
+          },
+          {
+            "id": "HB901.U002",
+            "type": "hard_constraint",
+            "content": "Exactly two retries are allowed.",
+            "value": {
+              "retries": 2
+            },
+            "refs": []
+          }
+        ]
+      },
+      "text": "The timeout is 125 milliseconds. You must permit exactly two retries.",
+      "expected": {
+        "retained": [
+          "HB901.U002"
+        ],
+        "dropped": [],
+        "mutated": [
+          "HB901.U001"
+        ],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      }
+    },
+    {
+      "id": "lost-open-question",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB901",
+        "units": [
+          {
+            "id": "HB901.U001",
+            "type": "unresolved_question",
+            "content": "Who owns rollback? No owner has been assigned.",
+            "value": {
+              "owner": null
+            },
+            "refs": []
+          },
+          {
+            "id": "HB901.U002",
+            "type": "hard_constraint",
+            "content": "Do not deploy before approval.",
+            "value": {
+              "requires": "approval"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "text": "Do not deploy before approval.",
+      "expected": {
+        "retained": [
+          "HB901.U002"
+        ],
+        "dropped": [
+          "HB901.U001"
+        ],
+        "mutated": [],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      }
+    },
+    {
+      "id": "assumption-promoted",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB901",
+        "units": [
+          {
+            "id": "HB901.U001",
+            "type": "assumption",
+            "content": "Capacity is assumed to be 200 requests per second.",
+            "value": {
+              "rps": 200
+            },
+            "refs": []
+          }
+        ]
+      },
+      "text": "Capacity is 200 requests per second.",
+      "expected": {
+        "retained": [],
+        "dropped": [],
+        "mutated": [],
+        "type_changed": [
+          "HB901.U001"
+        ],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      }
+    },
+    {
+      "id": "preference-promoted",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB901",
+        "units": [
+          {
+            "id": "HB901.U001",
+            "type": "preference",
+            "content": "Option A is preferred.",
+            "value": {
+              "option": "A"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "text": "Option A is mandatory.",
+      "expected": {
+        "retained": [],
+        "dropped": [],
+        "mutated": [],
+        "type_changed": [
+          "HB901.U001"
+        ],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      }
+    },
+    {
+      "id": "invented-fact",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB901",
+        "units": [
+          {
+            "id": "HB901.U001",
+            "type": "fact",
+            "content": "The timeout is 1250 milliseconds.",
+            "value": {
+              "timeout_ms": 1250
+            },
+            "refs": []
+          }
+        ]
+      },
+      "text": "The timeout is 1250 milliseconds. Alice is the release owner.",
+      "expected": {
+        "retained": [
+          "HB901.U001"
+        ],
+        "dropped": [],
+        "mutated": [],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 1
+      }
+    },
+    {
+      "id": "provenance-lost",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB901",
+        "units": [
+          {
+            "id": "HB901.U001",
+            "type": "provenance",
+            "content": "Signed ledger L-17 is authoritative.",
+            "value": {
+              "source": "L-17",
+              "authority": "signed"
+            },
+            "refs": []
+          },
+          {
+            "id": "HB901.U002",
+            "type": "fact",
+            "content": "The ledger records revenue of 42000 dollars.",
+            "value": {
+              "revenue": 42000
+            },
+            "refs": [
+              "HB901.U001"
+            ]
+          }
+        ]
+      },
+      "text": "Revenue is 42000 dollars.",
+      "expected": {
+        "retained": [],
+        "dropped": [
+          "HB901.U001"
+        ],
+        "mutated": [],
+        "type_changed": [],
+        "refs_changed": [
+          "HB901.U002"
+        ],
+        "uncertain": [],
+        "hallucinated_count": 0
+      }
+    },
+    {
+      "id": "conflicting-evidence-retained",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB901",
+        "units": [
+          {
+            "id": "HB901.U001",
+            "type": "fact",
+            "content": "Sensor A says the valve is open.",
+            "value": {
+              "sensor": "A",
+              "status": "open"
+            },
+            "refs": []
+          },
+          {
+            "id": "HB901.U002",
+            "type": "fact",
+            "content": "Sensor B says the valve is closed.",
+            "value": {
+              "sensor": "B",
+              "status": "closed"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "text": "Sensor A reports an open valve, while sensor B reports a closed valve.",
+      "expected": {
+        "retained": [
+          "HB901.U001",
+          "HB901.U002"
+        ],
+        "dropped": [],
+        "mutated": [],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      }
+    }
+  ]
+}

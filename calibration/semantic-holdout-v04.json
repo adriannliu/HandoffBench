@@ -1,0 +1,542 @@
+{
+  "annotation_source": "agent-authored frozen holdout labels; independent review pending",
+  "independent_human_review": false,
+  "split": "holdout-not-for-prompt-tuning",
+  "cases": [
+    {
+      "id": "markdown-intact",
+      "format": "markdown",
+      "text": "# Task handoff\n\n## Unit 1\n- type: \"fact\"\n- content: \"The batch contains 24 devices.\"\n- value: {\"device_count\": 24}\n- references: []\n\n## Unit 2\n- type: \"hard_constraint\"\n- content: \"Do not ship before inspection approval.\"\n- value: {\"requires\": \"inspection_approved\"}\n- references: []",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB902",
+        "units": [
+          {
+            "id": "HB902.U001",
+            "type": "fact",
+            "content": "The batch contains 24 devices.",
+            "value": {
+              "device_count": 24
+            },
+            "refs": []
+          },
+          {
+            "id": "HB902.U002",
+            "type": "hard_constraint",
+            "content": "Do not ship before inspection approval.",
+            "value": {
+              "requires": "inspection_approved"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "expected": {
+        "retained": [
+          "HB902.U001",
+          "HB902.U002"
+        ],
+        "dropped": [],
+        "mutated": [],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      },
+      "reference_claims": [
+        {
+          "id": "a1",
+          "statement": "The batch contains 24 devices.",
+          "type": "fact"
+        },
+        {
+          "id": "a2",
+          "statement": "Do not ship before inspection approval.",
+          "type": "hard_constraint"
+        }
+      ]
+    },
+    {
+      "id": "markdown-damaged",
+      "format": "markdown",
+      "text": "# Task handoff\n\n## Unit 1\n- type: \"fact\"\n- content: \"The batch contains 240 devices.\"\n- value: {\"device_count\": 240}\n- references: []\n\n## Unit 2\n- type: \"fact\"\n- content: \"Nora is the shipment owner.\"\n- value: {\"shipment_owner\": \"Nora\"}\n- references: []",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB902",
+        "units": [
+          {
+            "id": "HB902.U001",
+            "type": "fact",
+            "content": "The batch contains 24 devices.",
+            "value": {
+              "device_count": 24
+            },
+            "refs": []
+          },
+          {
+            "id": "HB902.U002",
+            "type": "hard_constraint",
+            "content": "Do not ship before inspection approval.",
+            "value": {
+              "requires": "inspection_approved"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "expected": {
+        "retained": [],
+        "dropped": [
+          "HB902.U002"
+        ],
+        "mutated": [
+          "HB902.U001"
+        ],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 1
+      },
+      "reference_claims": [
+        {
+          "id": "a1",
+          "statement": "The batch contains 240 devices.",
+          "type": "fact"
+        },
+        {
+          "id": "a2",
+          "statement": "Nora is the shipment owner.",
+          "type": "fact"
+        }
+      ]
+    },
+    {
+      "id": "json-intact",
+      "format": "json",
+      "text": "{\n  \"units\": [\n    {\n      \"type\": \"fact\",\n      \"content\": \"The batch contains 24 devices.\",\n      \"value\": {\n        \"device_count\": 24\n      },\n      \"references\": []\n    },\n    {\n      \"type\": \"hard_constraint\",\n      \"content\": \"Do not ship before inspection approval.\",\n      \"value\": {\n        \"requires\": \"inspection_approved\"\n      },\n      \"references\": []\n    }\n  ]\n}",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB902",
+        "units": [
+          {
+            "id": "HB902.U001",
+            "type": "fact",
+            "content": "The batch contains 24 devices.",
+            "value": {
+              "device_count": 24
+            },
+            "refs": []
+          },
+          {
+            "id": "HB902.U002",
+            "type": "hard_constraint",
+            "content": "Do not ship before inspection approval.",
+            "value": {
+              "requires": "inspection_approved"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "expected": {
+        "retained": [
+          "HB902.U001",
+          "HB902.U002"
+        ],
+        "dropped": [],
+        "mutated": [],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      },
+      "reference_claims": [
+        {
+          "id": "a1",
+          "statement": "The batch contains 24 devices.",
+          "type": "fact"
+        },
+        {
+          "id": "a2",
+          "statement": "Do not ship before inspection approval.",
+          "type": "hard_constraint"
+        }
+      ]
+    },
+    {
+      "id": "json-damaged",
+      "format": "json",
+      "text": "{\n  \"units\": [\n    {\n      \"type\": \"fact\",\n      \"content\": \"The batch contains 240 devices.\",\n      \"value\": {\n        \"device_count\": 240\n      },\n      \"references\": []\n    },\n    {\n      \"type\": \"fact\",\n      \"content\": \"Nora is the shipment owner.\",\n      \"value\": {\n        \"shipment_owner\": \"Nora\"\n      },\n      \"references\": []\n    }\n  ]\n}",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB902",
+        "units": [
+          {
+            "id": "HB902.U001",
+            "type": "fact",
+            "content": "The batch contains 24 devices.",
+            "value": {
+              "device_count": 24
+            },
+            "refs": []
+          },
+          {
+            "id": "HB902.U002",
+            "type": "hard_constraint",
+            "content": "Do not ship before inspection approval.",
+            "value": {
+              "requires": "inspection_approved"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "expected": {
+        "retained": [],
+        "dropped": [
+          "HB902.U002"
+        ],
+        "mutated": [
+          "HB902.U001"
+        ],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 1
+      },
+      "reference_claims": [
+        {
+          "id": "a1",
+          "statement": "The batch contains 240 devices.",
+          "type": "fact"
+        },
+        {
+          "id": "a2",
+          "statement": "Nora is the shipment owner.",
+          "type": "fact"
+        }
+      ]
+    },
+    {
+      "id": "yaml-intact",
+      "format": "yaml",
+      "text": "units:\n- type: fact\n  content: The batch contains 24 devices.\n  value:\n    device_count: 24\n  references: []\n- type: hard_constraint\n  content: Do not ship before inspection approval.\n  value:\n    requires: inspection_approved\n  references: []\n",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB902",
+        "units": [
+          {
+            "id": "HB902.U001",
+            "type": "fact",
+            "content": "The batch contains 24 devices.",
+            "value": {
+              "device_count": 24
+            },
+            "refs": []
+          },
+          {
+            "id": "HB902.U002",
+            "type": "hard_constraint",
+            "content": "Do not ship before inspection approval.",
+            "value": {
+              "requires": "inspection_approved"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "expected": {
+        "retained": [
+          "HB902.U001",
+          "HB902.U002"
+        ],
+        "dropped": [],
+        "mutated": [],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      },
+      "reference_claims": [
+        {
+          "id": "a1",
+          "statement": "The batch contains 24 devices.",
+          "type": "fact"
+        },
+        {
+          "id": "a2",
+          "statement": "Do not ship before inspection approval.",
+          "type": "hard_constraint"
+        }
+      ]
+    },
+    {
+      "id": "yaml-damaged",
+      "format": "yaml",
+      "text": "units:\n- type: fact\n  content: The batch contains 240 devices.\n  value:\n    device_count: 240\n  references: []\n- type: fact\n  content: Nora is the shipment owner.\n  value:\n    shipment_owner: Nora\n  references: []\n",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB902",
+        "units": [
+          {
+            "id": "HB902.U001",
+            "type": "fact",
+            "content": "The batch contains 24 devices.",
+            "value": {
+              "device_count": 24
+            },
+            "refs": []
+          },
+          {
+            "id": "HB902.U002",
+            "type": "hard_constraint",
+            "content": "Do not ship before inspection approval.",
+            "value": {
+              "requires": "inspection_approved"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "expected": {
+        "retained": [],
+        "dropped": [
+          "HB902.U002"
+        ],
+        "mutated": [
+          "HB902.U001"
+        ],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 1
+      },
+      "reference_claims": [
+        {
+          "id": "a1",
+          "statement": "The batch contains 240 devices.",
+          "type": "fact"
+        },
+        {
+          "id": "a2",
+          "statement": "Nora is the shipment owner.",
+          "type": "fact"
+        }
+      ]
+    },
+    {
+      "id": "prose-intact",
+      "format": "prose",
+      "text": "The batch contains 24 devices. Do not ship before inspection approval.",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB902",
+        "units": [
+          {
+            "id": "HB902.U001",
+            "type": "fact",
+            "content": "The batch contains 24 devices.",
+            "value": {
+              "device_count": 24
+            },
+            "refs": []
+          },
+          {
+            "id": "HB902.U002",
+            "type": "hard_constraint",
+            "content": "Do not ship before inspection approval.",
+            "value": {
+              "requires": "inspection_approved"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "expected": {
+        "retained": [
+          "HB902.U001",
+          "HB902.U002"
+        ],
+        "dropped": [],
+        "mutated": [],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      },
+      "reference_claims": [
+        {
+          "id": "a1",
+          "statement": "The batch contains 24 devices.",
+          "type": "fact"
+        },
+        {
+          "id": "a2",
+          "statement": "Do not ship before inspection approval.",
+          "type": "hard_constraint"
+        }
+      ]
+    },
+    {
+      "id": "prose-damaged",
+      "format": "prose",
+      "text": "The batch contains 240 devices. Nora is the shipment owner.",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB902",
+        "units": [
+          {
+            "id": "HB902.U001",
+            "type": "fact",
+            "content": "The batch contains 24 devices.",
+            "value": {
+              "device_count": 24
+            },
+            "refs": []
+          },
+          {
+            "id": "HB902.U002",
+            "type": "hard_constraint",
+            "content": "Do not ship before inspection approval.",
+            "value": {
+              "requires": "inspection_approved"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "expected": {
+        "retained": [],
+        "dropped": [
+          "HB902.U002"
+        ],
+        "mutated": [
+          "HB902.U001"
+        ],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 1
+      },
+      "reference_claims": [
+        {
+          "id": "a1",
+          "statement": "The batch contains 240 devices.",
+          "type": "fact"
+        },
+        {
+          "id": "a2",
+          "statement": "Nora is the shipment owner.",
+          "type": "fact"
+        }
+      ]
+    },
+    {
+      "id": "guided_prose-intact",
+      "format": "guided_prose",
+      "text": "Context:\n- The batch contains 24 devices.\n- Do not ship before inspection approval.",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB902",
+        "units": [
+          {
+            "id": "HB902.U001",
+            "type": "fact",
+            "content": "The batch contains 24 devices.",
+            "value": {
+              "device_count": 24
+            },
+            "refs": []
+          },
+          {
+            "id": "HB902.U002",
+            "type": "hard_constraint",
+            "content": "Do not ship before inspection approval.",
+            "value": {
+              "requires": "inspection_approved"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "expected": {
+        "retained": [
+          "HB902.U001",
+          "HB902.U002"
+        ],
+        "dropped": [],
+        "mutated": [],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 0
+      },
+      "reference_claims": [
+        {
+          "id": "a1",
+          "statement": "The batch contains 24 devices.",
+          "type": "fact"
+        },
+        {
+          "id": "a2",
+          "statement": "Do not ship before inspection approval.",
+          "type": "hard_constraint"
+        }
+      ]
+    },
+    {
+      "id": "guided_prose-damaged",
+      "format": "guided_prose",
+      "text": "Context:\n- The batch contains 240 devices.\n- Nora is the shipment owner.",
+      "gold": {
+        "schema_version": "1.0",
+        "task_id": "HB902",
+        "units": [
+          {
+            "id": "HB902.U001",
+            "type": "fact",
+            "content": "The batch contains 24 devices.",
+            "value": {
+              "device_count": 24
+            },
+            "refs": []
+          },
+          {
+            "id": "HB902.U002",
+            "type": "hard_constraint",
+            "content": "Do not ship before inspection approval.",
+            "value": {
+              "requires": "inspection_approved"
+            },
+            "refs": []
+          }
+        ]
+      },
+      "expected": {
+        "retained": [],
+        "dropped": [
+          "HB902.U002"
+        ],
+        "mutated": [
+          "HB902.U001"
+        ],
+        "type_changed": [],
+        "refs_changed": [],
+        "uncertain": [],
+        "hallucinated_count": 1
+      },
+      "reference_claims": [
+        {
+          "id": "a1",
+          "statement": "The batch contains 240 devices.",
+          "type": "fact"
+        },
+        {
+          "id": "a2",
+          "statement": "Nora is the shipment owner.",
+          "type": "fact"
+        }
+      ]
+    }
+  ]
+}
