@@ -1,0 +1,178 @@
+# HandoffBench next steps
+# Derived from the review of the five-format v3 run (runs/five-format-full-v3).
+# Order matters: phases 1-3 fix the benchmark's ability to discriminate;
+# phases 4-5 only make sense once curves actually move.
+
+version: 1
+date: 2026-09-29
+status: draft
+
+diagnosis:
+  summary: >
+    Harness and provenance are strong, but tasks and hop design are too easy to
+    produce degradation curves. The key milestone (stable, reproducible,
+    meaningfully different curves) cannot be answered from current data.
+  evidence:
+    - End-to-end success 291/300 (97%), flat across 1/3/5 hops.
+    - Structured-format assisted retention ~1.0 at every hop count.
+    - Only visible curve is gpt-oss-20b freeform prose (0.89 -> 0.67 -> 0.62), on 6-8 scored tasks per point.
+    - Execution failures were typos, contract ambiguity (HB005) and verifier representation (HB004), not semantic drift.
+    - Tasks have 4-6 real units, 2-3 output fields; only HB006 and HB008 use refs.
+    - Semantic scoring relies entirely on an LLM evaluator from the tested model family; 216/299 states scored, coverage uneven by format.
+    - No hop-0 or no-context baseline has been run, so guessability is unknown.
+  freeze:
+    - Treat runs/five-format-full-v3 and its v0.4 evaluation as the immutable baseline record.
+    - Pause evaluator prompt iteration until phase 1-3 tasks exist.
+
+phases:
+
+  - id: P1
+    name: Measure guessability of the current corpus
+    rationale: Cheap check on whether execution success reflects inherited context at all.
+    tasks:
+      - id: P1.1
+        title: Add hop-0 control to the five-format config
+        detail: Run hops [0, 1, 3, 5]; zero-hop executes directly on the canonical source.
+      - id: P1.2
+        title: Add a no-context baseline
+        detail: >
+          Execute with only the objective unit (all other units removed). Also an
+          ablation per task that removes the single critical unit (e.g. HB001.U004).
+      - id: P1.3
+        title: Report per-task guessability
+        detail: success(no-context) and success(critical-unit-ablated) per task and model.
+    acceptance:
+      - Every task has a documented no-context success rate.
+      - Tasks with no-context success >= 50% are flagged for redesign in P2.
+
+  - id: P2
+    name: Harder, larger task corpus (v2 tasks)
+    rationale: Remove the ceiling effect so format/model differences can appear.
+    tasks:
+      - id: P2.1
+        title: Task authoring generator
+        detail: >
+          Replace hand-written JSON with a small generator/template layer that
+          emits schema-valid tasks, realistic distractor units, and stable IDs.
+          Keep generated output committed and hashed.
+      - id: P2.2
+        title: Scale state size
+        detail: Target 30-150 units per task; mix of all 11 types; realistic (non-repetitive) distractors.
+      - id: P2.3
+        title: Dense reference graphs
+        detail: Every task has provenance/dependency edges; several failure modes depend on a ref surviving.
+      - id: P2.4
+        title: Multiple constraint-sensitive outputs
+        detail: >
+          4-8 output fields per task, at least 2 where honoring an inherited
+          constraint means rejecting the natural/default answer.
+      - id: P2.5
+        title: Unambiguous output contracts
+        detail: Define every output field's meaning and type explicitly (lesson from HB005 blocked, HB004 1250.0).
+      - id: P2.6
+        title: Combine failure modes
+        detail: Tasks that stack 2-3 failure modes (e.g. buried constraint + assumption drift + numeric units).
+    acceptance:
+      - At least 20 v2 tasks, each with no-context success < 25% on both models.
+      - Single-hop JSON success on the stronger model <= 90% (headroom exists).
+      - Task corpus versioned separately (corpus_version) and never pooled with v1 tasks.
+
+  - id: P3
+    name: Realistic hop pressure
+    rationale: Pure relay makes structured formats a copy task; real loss comes from compression and work.
+    tasks:
+      - id: P3.1
+        title: Hop types as an experimental factor
+        options:
+          relay: Current behavior; keep as control.
+          budgeted_summary: Output limited to a fixed fraction of input tokens (e.g. 50%, 25%).
+          work_then_handoff: Agent performs a sub-step and must add/update units before handing off.
+          distractor_injection: Unrelated context is prepended/appended to each hop's input.
+      - id: P3.2
+        title: Evolving gold state
+        detail: >
+          For work_then_handoff, define per-hop gold deltas (units added, superseded,
+          resolved) so scoring compares against the expected state at that hop.
+      - id: P3.3
+        title: Optional mixed-model chains
+        detail: Support A->B->C with different models per hop as a later factor.
+    acceptance:
+      - Hop type recorded in manifest and results; summaries reject pooling across hop types.
+      - Pilot shows retention slope differs from zero for at least one hop type.
+
+  - id: P4
+    name: Deterministic, format-neutral semantic scoring
+    rationale: Restore plan step 6; stop depending on a same-family LLM evaluator for headline numbers.
+    tasks:
+      - id: P4.1
+        title: Probe questions per unit
+        detail: >
+          Each unit gets 1-3 closed-form probes with exact-match answer keys:
+          value ("what is the timeout in ms?"), modality ("is capacity verified or
+          assumed?"), provenance ("which source supports revenue?").
+      - id: P4.2
+        title: Fixed reader model
+        detail: >
+          A fixed reader (from a different family than tested models) answers probes
+          from the final (and each intermediate) handoff text. Scored deterministically.
+          Report reader accuracy on the gold source as the ceiling.
+      - id: P4.3
+        title: Split execution failures
+        detail: >
+          Distinguish contract/format failures (missing/misspelled key, fenced JSON)
+          from decision failures (wrong value) and true constraint violations.
+      - id: P4.4
+        title: Keep LLM evaluator as secondary
+        detail: Run evaluator v0.5 as a diagnostic; report coverage next to every mean.
+      - id: P4.5
+        title: Independent human review
+        detail: Complete runs/semantic-holdout-v04/human-review.json (or a v0.5 packet) with a human annotator.
+    acceptance:
+      - Probe scoring covers 100% of valid states for all five formats.
+      - Reader accuracy on gold source >= 95%.
+      - Evaluator vs probe agreement reported per format.
+
+  - id: P5
+    name: Stability experiment (the key milestone)
+    rationale: Answer whether curves are stable, reproducible and different across formats/models.
+    preregister:
+      - Primary metric (probe retention at final hop) and secondary metrics.
+      - Minimum effect size considered meaningful between formats.
+      - Stability criterion, e.g. format ranking Kendall tau >= 0.8 across repeats.
+    design:
+      tasks: v2 corpus (>= 20)
+      formats: [json, yaml, markdown, prose, guided_prose]
+      hops: [0, 1, 3, 5]
+      hop_types: [relay, budgeted_summary]
+      models: two gpt-oss sizes plus at least one model from a different family
+      repeats: 3
+      temperature: fixed non-zero (or multiple seeds) so repeats are informative
+    analysis:
+      - Evaluate every hop of 5-hop chains for within-chain curves.
+      - Pair comparisons by task; bootstrap over tasks, not hops.
+      - Report intervals, coverage, parse-failure and contract-failure rates.
+      - Address JSON source bias by scoring from hop 1 onward or rotating source format.
+    acceptance:
+      - Pre-registered stability criterion met or clearly failed, documented either way.
+
+  - id: P6
+    name: Codebase and docs cleanup (parallel, low priority)
+    tasks:
+      - id: P6.1
+        title: Retire legacy protocol paths
+        detail: Keep id-free-v3 as the only live protocol; move v1/v2 into a replay-only legacy module.
+      - id: P6.2
+        title: Slim README
+        detail: Keep setup, protocol, metrics. Move run history, post-mortems and AWS/account notes to docs/ and a CHANGELOG.
+      - id: P6.3
+        title: Readability pass
+        detail: Remove one-liner/semicolon style, local imports, duplicate FORMATS constants, HANDOFF alias.
+      - id: P6.4
+        title: Surface token efficiency
+        detail: Report tokens per hop and retention-per-token in summaries (already recorded, not reported).
+
+open_questions:
+  - Which non-gpt-oss model(s) to add, and is budget available for 3 repeats at that scale?
+  - Should probe questions be answered by the tested model (execution-adjacent) or only a fixed reader?
+  - Is software-execution realism (real repos/tests) in scope for v2, or stay with decision artifacts?
+  - When does llmio / Handover-like formats enter: after P5, or as part of it?
