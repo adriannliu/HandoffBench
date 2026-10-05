@@ -135,7 +135,9 @@ pilot_findings:
     - P4.3. Sonnet 4.6 fences most execution JSON despite the prompt (v2 hop 0 is 0.25 strict and 1.0 on decisions), so strict success alone must never be compared across models.
     - P3. Budgets of 1.0x, 0.5x and 0.25x barely bind (handoffs use about 6-59% of the budget); the condense instruction drives compression. Sonnet prose falls to 0.6-0.7 decision success by hop 5 under every budget, while Sonnet JSON stays at 1.0. gpt-oss stays near ceiling.
     - gpt-oss-20b truncated 38 of 240 budget-pilot chains at the 16k output cap; the cap is now 32768.
-    - The tight-budget pilot (0.25x, 0.1x, 0.05x) decides the P5 budget levels.
+    - Tight-budget pilot (2026-10-05, runs/pilot-20261005/v2-tight-budget-pilot-resumed; 540 chains, 32k output cap). Budgets bind at 0.1x for gpt-oss JSON (median handoff 1.3-1.7x the budget) and at 0.05x for nearly everything (only Sonnet prose stays within budget, at about 0.9x). Decision loss stays modest even when budgets bind; hop-5 decision success pooled over models is 0.93 at 0.25x, 0.90 at 0.1x and 0.86 at 0.05x, with JSON and prose similar.
+    - Reproducibility warning. Sonnet prose at 0.25x scored 0.9 at hop 5 here but 0.6 in the first budget pilot (same tasks, model and temperature 0). Cells of 10 tasks with 1 repeat swing by about 3 tasks between runs, so no single-run curve or level choice is reliable. P5 needs its 3 repeats, and level selection should weigh compliance (whether the budget binds) more than these noisy slopes.
+    - gpt-oss-20b still truncated 19 of 180 chains at the 32k cap (reasoning runaway), so truncation is counted as a model failure, not raised further.
 
 phases:
 
