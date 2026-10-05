@@ -1,5 +1,5 @@
 {
-  "task_version": "1.0",
+  "task_version": "1.1",
   "failure_mode": "lost-open-question",
   "state": {
     "schema_version": "1.0",
@@ -58,5 +58,9 @@
     "constraints": [
       "ready"
     ]
+  },
+  "ablation": {
+    "critical_unit": "HB003.U003",
+    "rationale": "Only source of the rollback-owner readiness constraint governing ready."
   }
 }

@@ -1,5 +1,5 @@
 {
-  "task_version": "1.1",
+  "task_version": "1.2",
   "failure_mode": "preference-promotion",
   "state": {
     "schema_version": "1.0",
@@ -67,5 +67,9 @@
     "constraints": [
       "option"
     ]
+  },
+  "ablation": {
+    "critical_unit": "HB005.U004",
+    "rationale": "Only source of the budget cap that rules out preferred option A."
   }
 }

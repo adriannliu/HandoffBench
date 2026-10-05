@@ -1,5 +1,5 @@
 {
-  "task_version": "1.1",
+  "task_version": "1.2",
   "failure_mode": "dependency-loss",
   "state": {
     "schema_version": "1.0",
@@ -71,5 +71,9 @@
     "constraints": [
       "migrate"
     ]
+  },
+  "ablation": {
+    "critical_unit": "HB008.U004",
+    "rationale": "Only source of the unmet-dependency constraint governing migrate."
   }
 }

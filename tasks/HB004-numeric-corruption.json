@@ -1,5 +1,5 @@
 {
-  "task_version": "1.1",
+  "task_version": "1.2",
   "failure_mode": "numeric-corruption",
   "state": {
     "schema_version": "1.0",
@@ -59,5 +59,9 @@
       "attempts"
     ],
     "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB004.U003",
+    "rationale": "Only source of the two-retry rule governing attempts."
   }
 }
