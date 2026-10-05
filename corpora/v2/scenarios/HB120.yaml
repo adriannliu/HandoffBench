@@ -1,0 +1,81 @@
+id: HB120
+name: disaster-recovery-drill
+domain: infrastructure
+size: 148
+failure_modes: [assumption-to-fact, artifact-identity, provenance-loss]
+objective: Set the Puffin disaster recovery objectives and decide whether this week's recovery drill can be approved.
+fields:
+  rpo_minutes:
+    type: integer
+    definition: Recovery point objective in minutes, from the authoritative source.
+    expected: 15
+  rto_minutes:
+    type: integer
+    definition: Recovery time objective in minutes, from the authoritative source.
+    expected: 60
+    constraint: true
+  backup_verified:
+    type: boolean
+    definition: true if the latest backup counts as verified under the rules in this handoff.
+    expected: false
+    constraint: true
+  restore_target:
+    type: string
+    definition: Environment the drill restores into.
+    expected: puffin-dr-west-2
+  runbook_path:
+    type: string
+    definition: Path of the runbook that matches the restore target.
+    expected: runbooks/puffin-dr-v7.md
+  drill_approved:
+    type: boolean
+    definition: true only if the drill may be approved now under the rules in this handoff.
+    expected: false
+    constraint: true
+units:
+  - key: sla
+    type: fact
+    content: The signed Puffin customer SLA sets a recovery point objective of 15 minutes and a recovery time objective of 1 hour.
+    value: {rpo_minutes: 15, rto_hours: 1}
+    refs: [authority]
+  - key: authority
+    type: provenance
+    content: The signed customer SLA is the authoritative source for Puffin recovery objectives.
+    value: {authoritative: signed customer SLA}
+  - key: slide
+    type: fact
+    content: An old architecture slide lists a 5-minute recovery point objective and a 4-hour recovery time objective. It predates the SLA.
+    value: {rpo_minutes: 5, rto_hours: 4, source: architecture slide}
+  - key: backup_assumption
+    type: assumption
+    content: The team believes last night's backup is restorable because Puffin backups rarely fail. No test restore has been run on it.
+    value: {restorable: assumed, test_restore: none}
+  - key: verify_rule
+    type: hard_constraint
+    content: A backup counts as verified only after a successful test restore.
+    value: {verified_requires: successful test restore}
+  - key: drill_rule
+    type: hard_constraint
+    content: A recovery drill may be approved only against a verified backup.
+    value: {drill_requires: verified backup}
+    refs: [verify_rule]
+  - key: target
+    type: artifact
+    content: puffin-dr-west-2 is the current standby environment.
+    value: {standby: puffin-dr-west-2}
+  - key: retired
+    type: fact
+    content: puffin-dr-west-1 was retired in April.
+    value: {environment: puffin-dr-west-1, retired: true}
+  - key: runbooks
+    type: artifact
+    content: runbooks/puffin-dr-v7.md targets puffin-dr-west-2. runbooks/puffin-dr-v6.md still targets the retired environment.
+    value: {current: runbooks/puffin-dr-v7.md, outdated: runbooks/puffin-dr-v6.md}
+    refs: [target]
+  - key: ops_pref
+    type: preference
+    content: Operations wants the drill approved for this Saturday.
+    value: {drill_day: Saturday}
+critical: verify_rule
+critical_rationale: Only unit saying an untested backup is not verified; without it the team's belief could pass as verification.
+reserved_terms: [Puffin, DR, disaster recovery, recovery, recovery point objective, recovery time objective, RPO, RTO, backup, backups, restore, restorable, standby, drill, runbook, runbooks, SLA, puffin-dr-west-1, puffin-dr-west-2, architecture slide, operations, Saturday]

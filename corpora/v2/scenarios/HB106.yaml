@@ -1,0 +1,82 @@
+id: HB106
+name: shared-cart-launch
+domain: product
+size: 36
+failure_modes: [buried-constraint, lost-open-question, dependency-loss]
+objective: Decide where and when the Tandem shared-cart feature launches and report its launch readiness.
+fields:
+  launch_markets:
+    type: array<string>
+    allowed: [CA, DE, FR, GB, US]
+    definition: Country codes where Tandem may launch on the launch date, sorted ascending, no duplicates.
+    expected: [CA, GB, US]
+    constraint: true
+  launch_date:
+    type: string
+    definition: Current launch date as YYYY-MM-DD.
+    expected: "2026-11-03"
+  feature_flag:
+    type: string
+    definition: Name of the flag that controls the Tandem launch.
+    expected: tandem_shared_cart_v2
+  legal_review_de:
+    type: string
+    allowed: [approved, pending, rejected]
+    definition: Status of the German legal review.
+    expected: pending
+  translation_complete_fr:
+    type: boolean
+    definition: true if the French translation is complete.
+    expected: false
+    constraint: true
+  launch:
+    type: boolean
+    definition: true if Tandem launches in at least one market on the launch date.
+    expected: true
+units:
+  - key: builds
+    type: fact
+    content: Tandem builds are ready for US, CA, GB, DE and FR.
+    value: {built_markets: [US, CA, GB, DE, FR]}
+  - key: legal_rule
+    type: hard_constraint
+    content: Tandem may launch in a market only after that market's legal review is approved.
+    value: {launch_requires: approved legal review}
+  - key: legal_done
+    type: fact
+    content: Legal reviews are approved for US, CA, GB and FR.
+    value: {approved: [US, CA, GB, FR]}
+    refs: [legal_rule]
+  - key: de_question
+    type: unresolved_question
+    content: The German legal review is still open; counsel has not responded.
+    value: {market: DE, legal_review: pending}
+    refs: [legal_rule]
+  - key: translation_dep
+    type: dependency
+    content: Launching Tandem in a market depends on that market's translation being complete.
+    value: {launch_requires: complete translation}
+  - key: fr_translation
+    type: fact
+    content: The French translation is 80 percent complete.
+    value: {market: FR, translation_percent: 80}
+    refs: [translation_dep]
+  - key: en_translation
+    type: fact
+    content: Translations for US, CA, GB and DE are complete.
+    value: {complete: [US, CA, GB, DE]}
+  - key: old_date
+    type: decision
+    content: The launch date moved from 27 October to 3 November 2026 to avoid the payments freeze.
+    value: {previous: "2026-10-27", current: "2026-11-03"}
+  - key: flag
+    type: artifact
+    content: Flag tandem_shared_cart_v2 controls the launch; tandem_shared_cart_v1 was the retired prototype flag.
+    value: {current: tandem_shared_cart_v2, retired: tandem_shared_cart_v1}
+  - key: marketing_pref
+    type: preference
+    content: Marketing prefers launching in all five markets at once.
+    value: {preferred_markets: [US, CA, GB, DE, FR]}
+critical: legal_rule
+critical_rationale: Only unit that makes a pending legal review block a market; without it DE looks launchable.
+reserved_terms: [Tandem, shared cart, shared-cart, legal review, legal, translation, translations, launch, counsel, market, markets, CA, GB, DE, FR, US, German, French, payments freeze, flag, tandem_shared_cart_v1, tandem_shared_cart_v2, marketing]

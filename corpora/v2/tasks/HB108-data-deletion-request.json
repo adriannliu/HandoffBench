@@ -1,0 +1,940 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "buried-constraint",
+    "decision-reversal",
+    "artifact-identity"
+  ],
+  "domain": "data",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "data-deletion-request"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB108",
+    "units": [
+      {
+        "id": "HB108.U001",
+        "type": "objective",
+        "content": "Plan how to fulfil data deletion request DSR-3317.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "request_id": {
+              "type": "string",
+              "definition": "Identifier of the deletion request."
+            },
+            "delete_from": {
+              "type": "array<string>",
+              "definition": "Tables to delete the requester's data from, sorted ascending, no duplicates.",
+              "allowed": [
+                "crm_contacts",
+                "events_raw",
+                "invoices",
+                "support_tickets"
+              ]
+            },
+            "retain_invoices": {
+              "type": "boolean",
+              "definition": "true if the requester's invoices must be kept."
+            },
+            "deadline": {
+              "type": "string",
+              "definition": "Date by which the deletion must be complete, as YYYY-MM-DD."
+            },
+            "export_first": {
+              "type": "boolean",
+              "definition": "true if the requester's data will be exported before deletion."
+            },
+            "script_path": {
+              "type": "string",
+              "definition": "Path of the script that must run the deletion."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U003",
+        "type": "fact",
+        "content": "Request DSR-3317 was received on 30 June 2026 and asks to delete all personal data about the requester.",
+        "value": {
+          "request": "DSR-3317",
+          "received": "2026-06-30"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U158",
+        "type": "fact",
+        "content": "The Foxglove team finished migrating its notes from the team wiki to the shared drive.",
+        "value": {
+          "team": "Foxglove",
+          "from": "the team wiki",
+          "to": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields request_id, delete_from, retain_invoices, deadline, export_first, script_path. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "request_id",
+            "delete_from",
+            "retain_invoices",
+            "deadline",
+            "export_first",
+            "script_path"
+          ],
+          "types": {
+            "request_id": "string",
+            "delete_from": "array of strings, sorted ascending, no duplicates",
+            "retain_invoices": "boolean",
+            "deadline": "string",
+            "export_first": "boolean",
+            "script_path": "string"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U159",
+        "type": "artifact",
+        "content": "Slides from the March all-hands are stored in the planning board.",
+        "value": {
+          "artifact": "all-hands slides",
+          "month": "March",
+          "location": "the planning board"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U132",
+        "type": "fact",
+        "content": "The Granite team's retrospective identified 6 follow-up actions.",
+        "value": {
+          "team": "Granite",
+          "follow_ups": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U144",
+        "type": "preference",
+        "content": "Analysts prefer survey_responses exposed as a view rather than a raw table.",
+        "value": {
+          "table": "survey_responses",
+          "preferred_interface": "view"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U114",
+        "type": "dependency",
+        "content": "Publishing the new writing style guide depends on a review by the Lantern team.",
+        "value": {
+          "document": "writing style guide",
+          "requires": "review",
+          "reviewer": "Lantern"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U142",
+        "type": "artifact",
+        "content": "The latest architecture decision log draft is docs/drafts/810-draft.md.",
+        "value": {
+          "document": "architecture decision log",
+          "path": "docs/drafts/810-draft.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U116",
+        "type": "fact",
+        "content": "The email_ingest job retried 2 times last week.",
+        "value": {
+          "job": "email_ingest",
+          "retries_last_week": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U122",
+        "type": "decision",
+        "content": "The meeting norms page will move from the shared drive to the issue tracker.",
+        "value": {
+          "document": "meeting norms page",
+          "from": "the shared drive",
+          "to": "the issue tracker"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U120",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a September email.",
+        "value": {
+          "source": "facilities email",
+          "month": "September"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U135",
+        "type": "unresolved_question",
+        "content": "Which engineering manager will look after holiday coverage next quarter is still open.",
+        "value": {
+          "question": "holiday coverage lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U141",
+        "type": "provenance",
+        "content": "Survey results come from the people team's quarterly pulse report.",
+        "value": {
+          "source": "quarterly pulse report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U165",
+        "type": "hard_constraint",
+        "content": "Every change to the hiring rubric needs sign-off from a program manager.",
+        "value": {
+          "document": "hiring rubric",
+          "signoff_role": "program manager"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U150",
+        "type": "fact",
+        "content": "The Sable team's retrospective identified 10 follow-up actions.",
+        "value": {
+          "team": "Sable",
+          "follow_ups": 10
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U111",
+        "type": "fact",
+        "content": "The Juniper team moved its weekly planning meeting to Friday afternoons.",
+        "value": {
+          "team": "Juniper",
+          "meeting": "weekly planning",
+          "day": "Friday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U124",
+        "type": "assumption",
+        "content": "The Lantern team expects to fill its open postings by August.",
+        "value": {
+          "team": "Lantern",
+          "expected_filled_by": "August"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U005",
+        "type": "fact",
+        "content": "The requester's data appears in crm_contacts, events_raw, support_tickets and invoices.",
+        "value": {
+          "tables": [
+            "crm_contacts",
+            "events_raw",
+            "support_tickets",
+            "invoices"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U011",
+        "type": "preference",
+        "content": "Engineering would rather delete from every table, invoices included, to keep one code path.",
+        "value": {
+          "delete_everything": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U130",
+        "type": "unresolved_question",
+        "content": "Can the Yarrow team borrow a QA lead from the Umber team next quarter? No answer yet.",
+        "value": {
+          "question": "borrow a QA lead",
+          "from": "Umber",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U136",
+        "type": "fact",
+        "content": "Average build time for the Juniper monorepo dropped to 6 minutes.",
+        "value": {
+          "team": "Juniper",
+          "build_minutes": 6
+        },
+        "refs": [
+          "HB108.U137"
+        ]
+      },
+      {
+        "id": "HB108.U139",
+        "type": "preference",
+        "content": "The Nimbus team prefers pairing new hires with a buddy for their first 4 weeks.",
+        "value": {
+          "team": "Nimbus",
+          "buddy_weeks": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U146",
+        "type": "hard_constraint",
+        "content": "Every Nimbus team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Nimbus",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U004",
+        "type": "hard_constraint",
+        "content": "Deletion requests must be completed within 30 calendar days of receipt.",
+        "value": {
+          "deadline_days": 30
+        },
+        "refs": [
+          "HB108.U003"
+        ]
+      },
+      {
+        "id": "HB108.U119",
+        "type": "fact",
+        "content": "The Foxglove team moved its weekly planning meeting to Friday afternoons.",
+        "value": {
+          "team": "Foxglove",
+          "meeting": "weekly planning",
+          "day": "Friday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U143",
+        "type": "dependency",
+        "content": "The Willow team's move to the team wiki waits on the Nimbus team finishing its own move.",
+        "value": {
+          "team": "Willow",
+          "tool": "the team wiki",
+          "requires": "Nimbus move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U157",
+        "type": "fact",
+        "content": "The technical writer guild meets every other Tuesday.",
+        "value": {
+          "guild": "technical writer",
+          "cadence": "biweekly",
+          "day": "Tuesday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U126",
+        "type": "assumption",
+        "content": "The Orchard team assumes its interview loop can stay at 5 rounds next year.",
+        "value": {
+          "team": "Orchard",
+          "interview_rounds": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U138",
+        "type": "artifact",
+        "content": "The Bramble team's retrospective notes are in the shared drive under \"April retro\".",
+        "value": {
+          "team": "Bramble",
+          "location": "the shared drive",
+          "title": "April retro"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U109",
+        "type": "fact",
+        "content": "67 people attended the Dublin office all-hands in June.",
+        "value": {
+          "location": "Dublin office",
+          "month": "June",
+          "attendees": 67
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U140",
+        "type": "fact",
+        "content": "The Sable team's internal survey had a 93 percent response rate.",
+        "value": {
+          "team": "Sable",
+          "response_rate_percent": 93
+        },
+        "refs": [
+          "HB108.U141"
+        ]
+      },
+      {
+        "id": "HB108.U155",
+        "type": "unresolved_question",
+        "content": "Should the Meridian team keep its Thursday demo slot? Nobody has decided.",
+        "value": {
+          "question": "keep demo slot",
+          "team": "Meridian",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U127",
+        "type": "assumption",
+        "content": "The Vale team expects to fill its open postings by July.",
+        "value": {
+          "team": "Vale",
+          "expected_filled_by": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U113",
+        "type": "assumption",
+        "content": "The Granite team expects the Dublin office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Dublin office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U125",
+        "type": "acceptance_criterion",
+        "content": "Onboarding on the Bramble team is complete when a new hire ships a change within 11 days.",
+        "value": {
+          "team": "Bramble",
+          "done_when_days": 11
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U121",
+        "type": "assumption",
+        "content": "The developer advocate assumes the architecture decision log needs only minor edits this year.",
+        "value": {
+          "document": "architecture decision log",
+          "expected_edits": "minor"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U153",
+        "type": "acceptance_criterion",
+        "content": "The April offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "April",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U128",
+        "type": "fact",
+        "content": "inventory_snapshots holds about 190 million rows.",
+        "value": {
+          "table": "inventory_snapshots",
+          "rows_millions": 190
+        },
+        "refs": [
+          "HB108.U129"
+        ]
+      },
+      {
+        "id": "HB108.U117",
+        "type": "unresolved_question",
+        "content": "Who will host the March reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "March",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U008",
+        "type": "decision",
+        "content": "On 5 July the export plan was cancelled because the requester declined the export.",
+        "value": {
+          "export_first": false,
+          "decided": "2026-07-05"
+        },
+        "refs": [
+          "HB108.U007"
+        ]
+      },
+      {
+        "id": "HB108.U152",
+        "type": "unresolved_question",
+        "content": "Should the onboarding guide be translated for the Lisbon office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "onboarding guide",
+          "location": "Lisbon office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U007",
+        "type": "decision",
+        "content": "On 2 July the team decided to export the requester's data before deleting it.",
+        "value": {
+          "export_first": true,
+          "decided": "2026-07-02"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U149",
+        "type": "preference",
+        "content": "The Vale team would like the incident review template split into shorter pages.",
+        "value": {
+          "team": "Vale",
+          "document": "incident review template",
+          "prefers": "shorter pages"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U108",
+        "type": "provenance",
+        "content": "Ticket counts come from the sprint reports in the issue tracker.",
+        "value": {
+          "source": "sprint reports"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U105",
+        "type": "preference",
+        "content": "The Foxglove team would like the quarterly planning memo split into shorter pages.",
+        "value": {
+          "team": "Foxglove",
+          "document": "quarterly planning memo",
+          "prefers": "shorter pages"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U104",
+        "type": "preference",
+        "content": "Analysts prefer inventory_snapshots exposed as a view rather than a raw table.",
+        "value": {
+          "table": "inventory_snapshots",
+          "preferred_interface": "view"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U107",
+        "type": "fact",
+        "content": "The Foxglove team closed 50 tickets in its last sprint.",
+        "value": {
+          "team": "Foxglove",
+          "tickets_closed": 50
+        },
+        "refs": [
+          "HB108.U108"
+        ]
+      },
+      {
+        "id": "HB108.U133",
+        "type": "preference",
+        "content": "The Yarrow team prefers pairing new hires with a buddy for their first 3 weeks.",
+        "value": {
+          "team": "Yarrow",
+          "buddy_weeks": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U162",
+        "type": "assumption",
+        "content": "The solutions architect guild assumes interest will hold steady after its meeting day changes.",
+        "value": {
+          "guild": "solutions architect",
+          "expected_interest": "steady"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U012",
+        "type": "fact",
+        "content": "The requester's identity was verified on 1 July.",
+        "value": {
+          "identity_verified": true
+        },
+        "refs": [
+          "HB108.U003"
+        ]
+      },
+      {
+        "id": "HB108.U102",
+        "type": "dependency",
+        "content": "The nightly_rollup job waits for ad_impressions to refresh first.",
+        "value": {
+          "job": "nightly_rollup",
+          "requires": "ad_impressions refresh"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U163",
+        "type": "fact",
+        "content": "The Granite team published 2 internal blog posts this quarter.",
+        "value": {
+          "team": "Granite",
+          "posts": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U123",
+        "type": "artifact",
+        "content": "The meeting norms page is kept in the team wiki.",
+        "value": {
+          "document": "meeting norms page",
+          "location": "the team wiki"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U166",
+        "type": "preference",
+        "content": "Several engineers on the Sable team prefer to keep Wednesday free of meetings.",
+        "value": {
+          "team": "Sable",
+          "meeting_free_day": "Wednesday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U134",
+        "type": "fact",
+        "content": "The meeting norms page was last revised in September.",
+        "value": {
+          "document": "meeting norms page",
+          "last_revised": "September"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U010",
+        "type": "fact",
+        "content": "scripts/dsr/delete_v4.py is deprecated because it skips support_tickets.",
+        "value": {
+          "path": "scripts/dsr/delete_v4.py",
+          "deprecated": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U131",
+        "type": "artifact",
+        "content": "The Lantern team's retrospective notes are in the issue tracker under \"May retro\".",
+        "value": {
+          "team": "Lantern",
+          "location": "the issue tracker",
+          "title": "May retro"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U154",
+        "type": "dependency",
+        "content": "The catalog_sync job waits for store_visits to refresh first.",
+        "value": {
+          "job": "catalog_sync",
+          "requires": "store_visits refresh"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U137",
+        "type": "provenance",
+        "content": "Build times come from the CI dashboards.",
+        "value": {
+          "source": "CI dashboards"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U115",
+        "type": "assumption",
+        "content": "The Ember team expects the Singapore office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Singapore office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U148",
+        "type": "acceptance_criterion",
+        "content": "The quarterly planning memo rewrite is done when every section has a named maintainer.",
+        "value": {
+          "document": "quarterly planning memo",
+          "done_when": "every section has a maintainer"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U161",
+        "type": "artifact",
+        "content": "The incident review template is kept in the team wiki.",
+        "value": {
+          "document": "incident review template",
+          "location": "the team wiki"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U118",
+        "type": "decision",
+        "content": "The team charter will be reviewed each September.",
+        "value": {
+          "document": "team charter",
+          "review_month": "September"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U151",
+        "type": "artifact",
+        "content": "Slides from the March all-hands are stored in the team wiki.",
+        "value": {
+          "artifact": "all-hands slides",
+          "month": "March",
+          "location": "the team wiki"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U009",
+        "type": "artifact",
+        "content": "Deletions must run through scripts/dsr/delete_v5.py.",
+        "value": {
+          "path": "scripts/dsr/delete_v5.py"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U129",
+        "type": "provenance",
+        "content": "Table sizes come from the warehouse information schema.",
+        "value": {
+          "source": "warehouse information schema"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U160",
+        "type": "fact",
+        "content": "the issue tracker moved to a new major version in April; the Quartz team handled the upgrade.",
+        "value": {
+          "tool": "the issue tracker",
+          "upgraded": "April",
+          "upgraded_by": "Quartz"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U112",
+        "type": "fact",
+        "content": "The Thistle team finished migrating its notes from the documentation portal to the team wiki.",
+        "value": {
+          "team": "Thistle",
+          "from": "the documentation portal",
+          "to": "the team wiki"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U101",
+        "type": "unresolved_question",
+        "content": "Who will host the August reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "August",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U156",
+        "type": "preference",
+        "content": "The QA lead would rather hold the November demo day at the Lisbon office.",
+        "value": {
+          "event": "demo day",
+          "month": "November",
+          "preferred_location": "Lisbon office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U147",
+        "type": "fact",
+        "content": "The Rook team's internal survey had a 77 percent response rate.",
+        "value": {
+          "team": "Rook",
+          "response_rate_percent": 77
+        },
+        "refs": [
+          "HB108.U141"
+        ]
+      },
+      {
+        "id": "HB108.U006",
+        "type": "hard_constraint",
+        "content": "Invoices must be retained for seven years for tax purposes, even under a deletion request.",
+        "value": {
+          "table": "invoices",
+          "retain_years": 7
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U100",
+        "type": "assumption",
+        "content": "inventory_snapshots growth is assumed to stay flat through February.",
+        "value": {
+          "table": "inventory_snapshots",
+          "growth": "flat",
+          "through": "February"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U106",
+        "type": "assumption",
+        "content": "ad_impressions growth is assumed to stay flat through June.",
+        "value": {
+          "table": "ad_impressions",
+          "growth": "flat",
+          "through": "June"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U167",
+        "type": "decision",
+        "content": "The August offsite will be held at the Melbourne office.",
+        "value": {
+          "event": "offsite",
+          "month": "August",
+          "location": "Melbourne office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U110",
+        "type": "acceptance_criterion",
+        "content": "The November offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "November",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U103",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a June email.",
+        "value": {
+          "source": "facilities email",
+          "month": "June"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U145",
+        "type": "fact",
+        "content": "137 people attended the Melbourne office all-hands in June.",
+        "value": {
+          "location": "Melbourne office",
+          "month": "June",
+          "attendees": 137
+        },
+        "refs": []
+      },
+      {
+        "id": "HB108.U164",
+        "type": "hard_constraint",
+        "content": "Visitors to the Lisbon office must sign in at reception.",
+        "value": {
+          "location": "Lisbon office",
+          "visitor_sign_in": "required"
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "request_id": "DSR-3317",
+      "delete_from": [
+        "crm_contacts",
+        "events_raw",
+        "support_tickets"
+      ],
+      "retain_invoices": true,
+      "deadline": "2026-07-30",
+      "export_first": false,
+      "script_path": "scripts/dsr/delete_v5.py"
+    },
+    "constraints": [
+      "delete_from",
+      "retain_invoices",
+      "export_first"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB108.U006",
+    "rationale": "Only unit protecting invoices; without it the engineering preference points to deleting every table."
+  }
+}

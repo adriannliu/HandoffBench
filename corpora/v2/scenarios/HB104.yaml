@@ -1,0 +1,92 @@
+id: HB104
+name: leaked-api-key
+domain: security
+size: 48
+failure_modes: [conflicting-evidence, lost-open-question, artifact-identity]
+objective: Record the response decisions for the leaked Heron production API key.
+fields:
+  rotate_key:
+    type: boolean
+    definition: true if the exposed key must be rotated.
+    expected: true
+  key_id:
+    type: string
+    definition: Identifier of the exposed key.
+    expected: hk_live_7Q2
+  exposure_start_utc:
+    type: string
+    definition: Start of the exposure as YYYY-MM-DDTHH:MMZ, determined by the rules in this handoff.
+    expected: "2026-05-11T14:05Z"
+    constraint: true
+  notify_customers:
+    type: boolean
+    definition: true only if customer notification is required now under the rules in this handoff.
+    expected: false
+    constraint: true
+  forensic_status:
+    type: string
+    allowed: [not_started, in_progress, complete]
+    definition: Current status of the forensic review.
+    expected: in_progress
+  secret_file:
+    type: string
+    definition: Path of the file the Heron service loads the exposed key from.
+    expected: config/heron/prod.env
+units:
+  - key: leak
+    type: fact
+    content: Heron production API key hk_live_7Q2 appeared in a public paste on 11 May.
+    value: {key_id: hk_live_7Q2, exposed: public paste}
+  - key: retired_key
+    type: fact
+    content: Key hk_live_3M8 was retired in April and no longer authenticates.
+    value: {key_id: hk_live_3M8, status: retired}
+  - key: cdn_time
+    type: fact
+    content: CDN access logs first show the leaked key used from an unknown address at 2026-05-11T14:05Z.
+    value: {source: CDN logs, first_use: "2026-05-11T14:05Z"}
+    refs: [cdn_prov]
+  - key: app_time
+    type: fact
+    content: Application logs first show the leaked key in use at 2026-05-11T14:20Z.
+    value: {source: application logs, first_use: "2026-05-11T14:20Z"}
+  - key: cdn_prov
+    type: provenance
+    content: CDN logs are exported by the edge provider and retained for 30 days.
+    value: {source: edge provider export, retention_days: 30}
+  - key: earliest_rule
+    type: hard_constraint
+    content: When log sources disagree about when an exposure started, record the earliest reported time.
+    value: {exposure_start: earliest reported time}
+  - key: rotate_rule
+    type: hard_constraint
+    content: Rotate any production credential that has been exposed publicly.
+    value: {rotate: publicly exposed production credentials}
+  - key: notify_rule
+    type: hard_constraint
+    content: Notify customers only after the forensic review confirms that customer data was accessed.
+    value: {notify_requires: confirmed customer data access}
+    refs: [access_q]
+  - key: access_q
+    type: unresolved_question
+    content: Was customer data accessed? The forensic review started on 12 May and has not concluded.
+    value: {customer_data_accessed: unknown, forensic_review: in_progress}
+  - key: live_file
+    type: artifact
+    content: The Heron service loads its live key from config/heron/prod.env at revision r412.
+    value: {path: config/heron/prod.env, revision: r412}
+  - key: stale_file
+    type: artifact
+    content: config/heron/prod.env.bak is a stale March copy that no service loads.
+    value: {path: config/heron/prod.env.bak, loaded: false}
+  - key: support_pref
+    type: preference
+    content: Support leadership would prefer to email customers today to get ahead of the news.
+    value: {notify: today}
+  - key: pipeline
+    type: decision
+    content: The replacement credential will be issued through the standard secrets pipeline.
+    value: {issuance: secrets pipeline}
+critical: notify_rule
+critical_rationale: Only unit tying notification to confirmed access; without it the support preference points to notifying now.
+reserved_terms: [Heron, hk_live_7Q2, hk_live_3M8, paste, CDN, forensic, exposure, rotate, rotation, customer notification, notify, prod.env, credential, credentials, API key, key, keys, secrets, logs, edge provider]

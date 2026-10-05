@@ -1,0 +1,625 @@
+# Distractor bank for the v2 corpus. Distractors describe unrelated teams, services and
+# documents in the same organization. The generator rejects any rendering that mentions a
+# scenario's reserved terms or output fields, so distractors never bear on an answer.
+# Placeholders: {name} draws from the lexicon (name2 draws a different entry from the same
+# list); {nX} draws an integer from `numbers`. A value that is exactly one placeholder keeps
+# its native type. `ref` names the template (by `name`) the unit cites; the
+# generator draws that source right after the citing unit.
+version: 1
+
+lexicon:
+  generic:
+    team: [Atlas, Bramble, Cobalt, Ember, Foxglove, Granite, Harbor, Indigo, Juniper, Kiln, Lantern, Meridian, Nimbus, Orchard, Quartz, Rook, Sable, Thistle, Umber, Vale, Willow, Yarrow, Zephyr]
+    role: [design lead, staff engineer, program manager, support manager, data analyst, technical writer, QA lead, solutions architect, engineering manager, developer advocate]
+    weekday: [Monday, Tuesday, Wednesday, Thursday, Friday]
+    month: [January, February, March, April, May, June, July, August, September, October, November, December]
+    tool: [the issue tracker, the team wiki, the documentation portal, the planning board, the shared drive]
+    room: [Toronto office, Lisbon office, Austin office, Singapore office, Dublin office, Nairobi office, Melbourne office]
+    doc: [quarterly planning memo, onboarding guide, writing style guide, incident review template, architecture decision log, hiring rubric, team charter, meeting norms page]
+    topic: [holiday coverage, interview scheduling, offsite planning, desk booking, documentation upkeep, mentoring pairs, reading group hosting, demo day scheduling]
+  infrastructure:
+    service: [search-indexer, notification-hub, image-proxy, session-store, feature-flags, report-builder, webhook-relay, audit-trail, geo-lookup, email-sender, pdf-renderer]
+    cluster: [k8s-prod-3, k8s-prod-5, k8s-staging-2, batch-pool-1, batch-pool-4]
+  data:
+    table: [web_sessions, product_catalog, email_events, inventory_snapshots, support_chats, ad_impressions, store_visits, warranty_claims, survey_responses]
+    pipeline: [nightly_rollup, catalog_sync, sessionizer, email_ingest, survey_loader]
+  finance:
+    account: [marketing software, cloud storage, office supplies, conference travel, recruiting fees, legal services, facilities maintenance, training programs]
+  security:
+    control: [single sign-on, hardware security keys, endpoint detection, VPN posture checks, the password manager rollout, badge access reviews, device inventory checks]
+    system: [HR portal, internal wiki, build farm, expense tool, design tool, ticketing system, intranet]
+  ml:
+    model: [intent-classifier, spam-filter, query-autocomplete, image-tagger, churn-predictor, eta-estimator, toxicity-scorer, lead-scorer]
+    corpus: [clickstream-2025, support-intents-v4, product-images-v7, delivery-times-v2, forum-posts-v3]
+  product:
+    feature: [saved searches, dark mode, bulk export, team invites, usage alerts, keyboard shortcuts, calendar sync, file previews, activity feed]
+    surface: [iOS app, Android app, web app, admin console, desktop app]
+
+templates:
+  generic:
+    - type: fact
+      content: The {team} team moved its weekly planning meeting to {weekday} afternoons.
+      value: {team: '{team}', meeting: weekly planning, day: '{weekday}'}
+    - type: fact
+      content: '{n1} people attended the {room} all-hands in {month}.'
+      value: {location: '{room}', month: '{month}', attendees: '{n1}'}
+      numbers: {n1: [20, 180]}
+      ref: attendance_source
+    - type: fact
+      content: The {doc} was last revised in {month}.
+      value: {document: '{doc}', last_revised: '{month}'}
+    - type: fact
+      content: The {team} team closed {n1} tickets in its last sprint.
+      value: {team: '{team}', tickets_closed: '{n1}'}
+      numbers: {n1: [12, 60]}
+      ref: ticket_source
+    - type: fact
+      content: The {room} will be closed for renovation for {n1} days in {month}.
+      value: {location: '{room}', closed_days: '{n1}', month: '{month}'}
+      numbers: {n1: [3, 14]}
+      ref: renovation_source
+    - type: fact
+      content: '{tool} moved to a new major version in {month}; the {team} team handled the upgrade.'
+      value: {tool: '{tool}', upgraded: '{month}', upgraded_by: '{team}'}
+    - type: fact
+      content: The {team} team has {n1} open job postings.
+      value: {team: '{team}', open_postings: '{n1}'}
+      numbers: {n1: [1, 5]}
+    - type: fact
+      content: Average build time for the {team} monorepo dropped to {n1} minutes.
+      value: {team: '{team}', build_minutes: '{n1}'}
+      numbers: {n1: [6, 25]}
+      ref: build_source
+    - type: fact
+      content: The {team} team published {n1} internal blog posts this quarter.
+      value: {team: '{team}', posts: '{n1}'}
+      numbers: {n1: [1, 9]}
+    - type: fact
+      content: The {team} team's {topic} rota covers {n1} people.
+      value: {team: '{team}', rota: '{topic}', people: '{n1}'}
+      numbers: {n1: [3, 12]}
+    - type: assumption
+      content: The {team} team expects the {room} renovation to finish on schedule, though facilities has not confirmed a date.
+      value: {location: '{room}', finish_on_schedule: expected, confirmed: false}
+    - type: assumption
+      content: The {role} assumes the {doc} needs only minor edits this year.
+      value: {document: '{doc}', expected_edits: minor}
+    - type: assumption
+      content: Attendance at the {month} offsite is estimated at about {n1} people.
+      value: {event: offsite, month: '{month}', estimated_attendance: '{n1}'}
+      numbers: {n1: [30, 120]}
+    - type: assumption
+      content: The {team} team assumes its interview loop can stay at {n1} rounds next year.
+      value: {team: '{team}', interview_rounds: '{n1}'}
+      numbers: {n1: [3, 5]}
+    - type: decision
+      content: The {team} team adopted {tool} as the single place to organize {topic}.
+      value: {team: '{team}', tool: '{tool}', topic: '{topic}'}
+    - type: decision
+      content: The {month} offsite will be held at the {room}.
+      value: {event: offsite, month: '{month}', location: '{room}'}
+    - type: decision
+      content: The {team} team will rotate its {role} duties every {n1} weeks.
+      value: {team: '{team}', duty: '{role}', rotation_weeks: '{n1}'}
+      numbers: {n1: [2, 8]}
+    - type: decision
+      content: The {doc} will be reviewed each {month}.
+      value: {document: '{doc}', review_month: '{month}'}
+    - type: decision
+      content: Hiring for the {team} team is paused until {month}.
+      value: {team: '{team}', hiring_paused_until: '{month}'}
+    - type: preference
+      content: The {team} team prefers written status updates over status meetings.
+      value: {team: '{team}', prefers: written status updates}
+    - type: preference
+      content: Several engineers on the {team} team prefer to keep {weekday} free of meetings.
+      value: {team: '{team}', meeting_free_day: '{weekday}'}
+    - type: preference
+      content: The {team} team would like the {doc} split into shorter pages.
+      value: {team: '{team}', document: '{doc}', prefers: shorter pages}
+    - type: preference
+      content: The {role} would rather hold the {month} demo day at the {room}.
+      value: {event: demo day, month: '{month}', preferred_location: '{room}'}
+    - type: hard_constraint
+      content: Travel expenses for the {month} offsite must be filed within {n1} days of travel.
+      value: {event: offsite, month: '{month}', filing_deadline_days: '{n1}'}
+      numbers: {n1: [10, 30]}
+    - type: hard_constraint
+      content: Visitors to the {room} must sign in at reception.
+      value: {location: '{room}', visitor_sign_in: required}
+    - type: hard_constraint
+      content: Every change to the {doc} needs sign-off from a {role}.
+      value: {document: '{doc}', signoff_role: '{role}'}
+    - type: hard_constraint
+      content: Interviewers on the {team} team must submit feedback within {n1} hours.
+      value: {team: '{team}', feedback_deadline_hours: '{n1}'}
+      numbers: {n1: [24, 72]}
+    - type: unresolved_question
+      content: Who will host the {month} reading group? Nobody has volunteered yet.
+      value: {question: reading group host, month: '{month}', answer: null}
+    - type: unresolved_question
+      content: Will the {room} reopen before {month}? Facilities has not said.
+      value: {question: reopening date, location: '{room}', answer: null}
+      ref: renovation_source
+    - type: unresolved_question
+      content: Should the {team} team keep its {weekday} demo slot? Nobody has decided.
+      value: {question: keep demo slot, team: '{team}', answer: null}
+    - type: unresolved_question
+      content: Which {role} will look after {topic} next quarter is still open.
+      value: {question: '{topic} lead', answer: null}
+    - type: dependency
+      content: The {team} team's offsite travel depends on budget sign-off from the {team2} team.
+      value: {team: '{team}', requires: budget sign-off, from: '{team2}'}
+    - type: dependency
+      content: Publishing the new {doc} depends on a review by the {team} team.
+      value: {document: '{doc}', requires: review, reviewer: '{team}'}
+    - type: dependency
+      content: The {team} team's desk move depends on the {room} renovation finishing.
+      value: {team: '{team}', requires: renovation complete, location: '{room}'}
+    - type: artifact
+      content: The {doc} is kept in {tool}.
+      value: {document: '{doc}', location: '{tool}'}
+    - type: artifact
+      content: Slides from the {month} all-hands are stored in {tool}.
+      value: {artifact: all-hands slides, month: '{month}', location: '{tool}'}
+    - type: artifact
+      content: The {team} team's checklist for new hires is docs/new-hires/checklist-{n1}.md.
+      value: {team: '{team}', path: 'docs/new-hires/checklist-{n1}.md'}
+      numbers: {n1: [10, 99]}
+    - type: provenance
+      name: attendance_source
+      content: Attendance figures come from the calendar tool's RSVP export.
+      value: {source: calendar RSVP export, covers: attendance}
+    - type: provenance
+      name: ticket_source
+      content: Ticket counts come from the sprint reports in the issue tracker.
+      value: {source: sprint reports}
+    - type: provenance
+      name: renovation_source
+      content: The renovation schedule was shared by facilities in a {month} email.
+      value: {source: facilities email, month: '{month}'}
+    - type: provenance
+      name: build_source
+      content: Build times come from the CI dashboards.
+      value: {source: CI dashboards}
+    - type: acceptance_criterion
+      content: The {doc} rewrite is done when every section has a named maintainer.
+      value: {document: '{doc}', done_when: every section has a maintainer}
+    - type: acceptance_criterion
+      content: The {month} offsite plan is complete once the agenda, venue and travel budget are agreed.
+      value: {event: offsite, month: '{month}', done_when: [agenda, venue, travel budget]}
+    - type: acceptance_criterion
+      content: Onboarding on the {team} team is complete when a new hire ships a change within {n1} days.
+      value: {team: '{team}', done_when_days: '{n1}'}
+      numbers: {n1: [5, 15]}
+
+    - type: fact
+      content: The {team} team finished migrating its notes from {tool} to {tool2}.
+      value: {team: '{team}', from: '{tool}', to: '{tool2}'}
+    - type: fact
+      content: '{n1} new hires joined the {room} in {month}.'
+      value: {location: '{room}', new_hires: '{n1}', month: '{month}'}
+      numbers: {n1: [2, 25]}
+    - type: fact
+      content: The {team} team's retrospective identified {n1} follow-up actions.
+      value: {team: '{team}', follow_ups: '{n1}'}
+      numbers: {n1: [2, 11]}
+    - type: fact
+      content: The {role} guild meets every other {weekday}.
+      value: {guild: '{role}', cadence: biweekly, day: '{weekday}'}
+    - type: fact
+      content: The {team} team's internal survey had a {n1} percent response rate.
+      value: {team: '{team}', response_rate_percent: '{n1}'}
+      numbers: {n1: [35, 95]}
+      ref: survey_source
+    - type: provenance
+      name: survey_source
+      content: Survey results come from the people team's quarterly pulse report.
+      value: {source: quarterly pulse report}
+    - type: assumption
+      content: The {team} team expects to fill its open postings by {month}.
+      value: {team: '{team}', expected_filled_by: '{month}'}
+    - type: assumption
+      content: The {role} guild assumes interest will hold steady after its meeting day changes.
+      value: {guild: '{role}', expected_interest: steady}
+    - type: decision
+      content: The {team} and {team2} teams will share one {topic} rota from {month}.
+      value: {teams: ['{team}', '{team2}'], shared_rota: '{topic}', from: '{month}'}
+    - type: decision
+      content: The {room} will host a quarterly demo day starting in {month}.
+      value: {location: '{room}', event: quarterly demo day, from: '{month}'}
+    - type: decision
+      content: The {doc} will move from {tool} to {tool2}.
+      value: {document: '{doc}', from: '{tool}', to: '{tool2}'}
+    - type: preference
+      content: Staff at the {room} would like fewer all-hands meetings and more small-group sessions.
+      value: {location: '{room}', prefers: small-group sessions}
+    - type: preference
+      content: The {team} team prefers pairing new hires with a buddy for their first {n1} weeks.
+      value: {team: '{team}', buddy_weeks: '{n1}'}
+      numbers: {n1: [2, 6]}
+    - type: hard_constraint
+      content: Conference rooms at the {room} can be booked for at most {n1} hours at a time.
+      value: {location: '{room}', max_booking_hours: '{n1}'}
+      numbers: {n1: [2, 4]}
+    - type: hard_constraint
+      content: Every {team} team retrospective must end with a named person for each follow-up.
+      value: {team: '{team}', follow_ups_need_assignee: true}
+    - type: unresolved_question
+      content: Should the {doc} be translated for the {room}? Nobody has decided.
+      value: {question: translate document, document: '{doc}', location: '{room}', answer: null}
+    - type: unresolved_question
+      content: Can the {team} team borrow a {role} from the {team2} team next quarter? No answer yet.
+      value: {question: 'borrow a {role}', from: '{team2}', answer: null}
+    - type: dependency
+      content: The {month} demo day depends on the {room} audiovisual upgrade.
+      value: {event: demo day, month: '{month}', requires: audiovisual upgrade}
+    - type: dependency
+      content: The {team} team's move to {tool} waits on the {team2} team finishing its own move.
+      value: {team: '{team}', tool: '{tool}', requires: '{team2} move complete'}
+    - type: artifact
+      content: The {team} team's retrospective notes are in {tool} under "{month} retro".
+      value: {team: '{team}', location: '{tool}', title: '{month} retro'}
+    - type: artifact
+      content: The latest {doc} draft is docs/drafts/{n1}-draft.md.
+      value: {document: '{doc}', path: 'docs/drafts/{n1}-draft.md'}
+      numbers: {n1: [100, 999]}
+    - type: acceptance_criterion
+      content: The {topic} rota is ready when every week of {month} has two names on it.
+      value: {rota: '{topic}', month: '{month}', names_per_week: 2}
+    - type: acceptance_criterion
+      content: The {room} desk plan is final when every team has confirmed its seats.
+      value: {location: '{room}', done_when: all teams confirmed}
+
+  infrastructure:
+    - type: fact
+      content: '{service} had {n1} pages last month.'
+      value: {service: '{service}', pages_last_month: '{n1}'}
+      numbers: {n1: [0, 14]}
+    - type: decision
+      content: '{service} will switch to the shared ingress in {month}.'
+      value: {service: '{service}', shared_ingress: '{month}'}
+    - type: preference
+      content: The {team} team would like {service} alerts grouped into a daily digest.
+      value: {service: '{service}', alerts: daily digest}
+    - type: hard_constraint
+      content: '{cluster} upgrades must be announced {n1} days ahead.'
+      value: {cluster: '{cluster}', notice_days: '{n1}'}
+      numbers: {n1: [2, 7]}
+    - type: fact
+      content: '{service} p95 latency was {n1} ms during last week''s peak.'
+      value: {service: '{service}', p95_ms: '{n1}'}
+      numbers: {n1: [40, 900]}
+      ref: domain_source
+    - type: fact
+      content: '{cluster} is running at {n1} percent CPU utilization.'
+      value: {cluster: '{cluster}', cpu_percent: '{n1}'}
+      numbers: {n1: [30, 75]}
+    - type: fact
+      content: The {cluster} node pool was resized to {n1} nodes.
+      value: {cluster: '{cluster}', nodes: '{n1}'}
+      numbers: {n1: [12, 80]}
+    - type: fact
+      content: '{service} has {n1} open library upgrade pull requests.'
+      value: {service: '{service}', open_upgrade_prs: '{n1}'}
+      numbers: {n1: [2, 15]}
+    - type: decision
+      content: '{service} will move to {cluster} next quarter.'
+      value: {service: '{service}', target_cluster: '{cluster}'}
+    - type: hard_constraint
+      content: '{service} must keep at least {n1} healthy pods at all times.'
+      value: {service: '{service}', min_healthy_pods: '{n1}'}
+      numbers: {n1: [2, 6]}
+    - type: preference
+      content: The {team} team prefers blue-green deploys for {service}.
+      value: {service: '{service}', preferred_strategy: blue-green}
+    - type: assumption
+      content: '{service} traffic is expected to grow about {n1} percent next quarter.'
+      value: {service: '{service}', expected_growth_percent: '{n1}'}
+      numbers: {n1: [5, 40]}
+    - type: unresolved_question
+      content: Should {service} adopt the new structured logging library? No decision yet.
+      value: {question: adopt structured logging, service: '{service}', answer: null}
+    - type: dependency
+      content: '{service} reads its configuration from {service2}.'
+      value: {service: '{service}', requires: '{service2}'}
+    - type: artifact
+      content: '{service} dashboards are defined in dashboards/{service}.json.'
+      value: {service: '{service}', path: 'dashboards/{service}.json'}
+    - type: provenance
+      name: domain_source
+      content: Latency figures come from the tracing system's weekly report.
+      value: {source: tracing weekly report}
+    - type: acceptance_criterion
+      content: The {service} upgrade is complete when errors stay below {n1} per million requests for a week.
+      value: {service: '{service}', max_errors_per_million: '{n1}', duration: 1 week}
+      numbers: {n1: [50, 500]}
+
+  data:
+    - type: fact
+      content: The {pipeline} job retried {n1} times last week.
+      value: {job: '{pipeline}', retries_last_week: '{n1}'}
+      numbers: {n1: [0, 6]}
+    - type: decision
+      content: '{table} will drop its unused columns in {month}.'
+      value: {table: '{table}', drop_unused_columns: '{month}'}
+    - type: preference
+      content: The {team} team would like {pipeline} alerts routed to its own channel.
+      value: {job: '{pipeline}', alerts_to: '{team}'}
+    - type: artifact
+      content: The data dictionary entry for {table} is docs/data/{table}.md.
+      value: {table: '{table}', path: 'docs/data/{table}.md'}
+    - type: fact
+      content: '{table} holds about {n1} million rows.'
+      value: {table: '{table}', rows_millions: '{n1}'}
+      numbers: {n1: [3, 900]}
+      ref: domain_source
+    - type: fact
+      content: The {pipeline} job finished in {n1} minutes last night.
+      value: {job: '{pipeline}', runtime_minutes: '{n1}'}
+      numbers: {n1: [8, 95]}
+    - type: fact
+      content: '{n1} dashboards read from {table}.'
+      value: {table: '{table}', dashboards: '{n1}'}
+      numbers: {n1: [2, 40]}
+    - type: decision
+      content: '{table} will be clustered by customer segment starting in {month}.'
+      value: {table: '{table}', clustering: customer segment, from: '{month}'}
+    - type: hard_constraint
+      content: '{table} must not be queried from notebooks without a row limit.'
+      value: {table: '{table}', notebook_row_limit: required}
+    - type: preference
+      content: Analysts prefer {table} exposed as a view rather than a raw table.
+      value: {table: '{table}', preferred_interface: view}
+    - type: assumption
+      content: '{table} growth is assumed to stay flat through {month}.'
+      value: {table: '{table}', growth: flat, through: '{month}'}
+    - type: unresolved_question
+      content: Should {table} keep its legacy column names? Still open.
+      value: {question: keep legacy column names, table: '{table}', answer: null}
+    - type: dependency
+      content: The {pipeline} job waits for {table} to refresh first.
+      value: {job: '{pipeline}', requires: '{table} refresh'}
+    - type: artifact
+      content: The {pipeline} job is defined in jobs/{pipeline}.py.
+      value: {job: '{pipeline}', path: 'jobs/{pipeline}.py'}
+    - type: provenance
+      name: domain_source
+      content: Table sizes come from the warehouse information schema.
+      value: {source: warehouse information schema}
+    - type: acceptance_criterion
+      content: The {pipeline} rewrite is accepted when its output matches the old job for {n1} consecutive days.
+      value: {job: '{pipeline}', matching_days: '{n1}'}
+      numbers: {n1: [3, 14]}
+
+  finance:
+    - type: fact
+      content: The {team} team submitted {n1} expense reports for {account} this month.
+      value: {team: '{team}', account: '{account}', expense_reports: '{n1}'}
+      numbers: {n1: [2, 40]}
+    - type: decision
+      content: '{account} renewals will be reviewed every {month}.'
+      value: {account: '{account}', review_month: '{month}'}
+    - type: preference
+      content: The {team} team would like {account} charged to its own cost center.
+      value: {team: '{team}', account: '{account}'}
+    - type: hard_constraint
+      content: Receipts for {account} must be attached within {n1} days of purchase.
+      value: {account: '{account}', receipt_deadline_days: '{n1}'}
+      numbers: {n1: [7, 30]}
+    - type: fact
+      content: Spend on {account} was {n1} thousand dollars last quarter.
+      value: {account: '{account}', spend_thousands_usd: '{n1}'}
+      numbers: {n1: [5, 400]}
+      ref: domain_source
+    - type: fact
+      content: The {account} budget is {n1} percent consumed.
+      value: {account: '{account}', consumed_percent: '{n1}'}
+      numbers: {n1: [10, 95]}
+    - type: fact
+      content: '{n1} invoices for {account} are waiting for payment.'
+      value: {account: '{account}', invoices_waiting: '{n1}'}
+      numbers: {n1: [2, 30]}
+    - type: decision
+      content: Finance moved {account} to quarterly invoicing.
+      value: {account: '{account}', invoicing: quarterly}
+    - type: hard_constraint
+      content: Purchases under {account} above {n1} thousand dollars need two competing bids.
+      value: {account: '{account}', threshold_thousands_usd: '{n1}', bids_required: 2}
+      numbers: {n1: [5, 50]}
+    - type: preference
+      content: The {team} team prefers corporate cards for {account}.
+      value: {team: '{team}', account: '{account}', payment: corporate card}
+    - type: assumption
+      content: '{account} spend is expected to rise about {n1} percent next year.'
+      value: {account: '{account}', expected_rise_percent: '{n1}'}
+      numbers: {n1: [2, 20]}
+    - type: unresolved_question
+      content: Should {account} move to a different cost center? Undecided.
+      value: {question: move cost center, account: '{account}', answer: null}
+    - type: dependency
+      content: Renewing {account} contracts waits on the annual planning cycle.
+      value: {account: '{account}', requires: annual planning}
+    - type: artifact
+      content: The {account} spend report is finance/reports/spend-{n1}.xlsx.
+      value: {account: '{account}', path: 'finance/reports/spend-{n1}.xlsx'}
+      numbers: {n1: [100, 999]}
+    - type: provenance
+      name: domain_source
+      content: Spend figures come from the accounts payable system.
+      value: {source: accounts payable system}
+    - type: acceptance_criterion
+      content: The {account} audit is complete when every invoice has a matching receipt.
+      value: {account: '{account}', done_when: every invoice has a receipt}
+
+  security:
+    - type: fact
+      content: '{n1} laptops failed the {month} device inventory scan.'
+      value: {failed_devices: '{n1}', month: '{month}'}
+      numbers: {n1: [1, 40]}
+    - type: decision
+      content: The {system} will move behind {control} in {month}.
+      value: {system: '{system}', control: '{control}', from: '{month}'}
+    - type: preference
+      content: The {team} team would like {control} reminders sent weekly.
+      value: {team: '{team}', control: '{control}', reminders: weekly}
+    - type: hard_constraint
+      content: Shared accounts on the {system} must be reviewed every {n1} days.
+      value: {system: '{system}', review_days: '{n1}'}
+      numbers: {n1: [30, 90]}
+    - type: fact
+      content: '{n1} percent of staff have enrolled in {control}.'
+      value: {control: '{control}', enrolled_percent: '{n1}'}
+      numbers: {n1: [40, 99]}
+      ref: domain_source
+    - type: fact
+      content: The {system} passed its annual penetration test in {month}.
+      value: {system: '{system}', pentest_passed: '{month}'}
+    - type: fact
+      content: The {month} phishing simulation had a {n1} percent click rate.
+      value: {exercise: phishing simulation, month: '{month}', click_rate_percent: '{n1}'}
+      numbers: {n1: [2, 20]}
+    - type: decision
+      content: '{control} becomes mandatory for the {team} team in {month}.'
+      value: {control: '{control}', team: '{team}', mandatory_from: '{month}'}
+    - type: hard_constraint
+      content: The {system} must require {control}.
+      value: {system: '{system}', requires: '{control}'}
+    - type: preference
+      content: The IT team prefers {control} to be rolled out office by office.
+      value: {control: '{control}', preferred_rollout: office by office}
+    - type: assumption
+      content: Most {system} users are expected to finish {control} enrollment by {month}.
+      value: {system: '{system}', control: '{control}', expected_by: '{month}'}
+    - type: unresolved_question
+      content: Should contractors use {control} on the {system}? Undecided.
+      value: {question: contractor coverage, control: '{control}', system: '{system}', answer: null}
+    - type: dependency
+      content: Rolling out {control} to the {system} waits on a vendor integration.
+      value: {control: '{control}', system: '{system}', requires: vendor integration}
+    - type: artifact
+      content: The {control} policy is policies/sec-{n1}.md.
+      value: {control: '{control}', path: 'policies/sec-{n1}.md'}
+      numbers: {n1: [100, 999]}
+    - type: provenance
+      name: domain_source
+      content: Enrollment numbers come from the identity provider's admin report.
+      value: {source: identity provider admin report}
+    - type: acceptance_criterion
+      content: The {control} rollout is complete when {n1} percent of accounts are enrolled.
+      value: {control: '{control}', done_when_percent: '{n1}'}
+      numbers: {n1: [90, 100]}
+
+  ml:
+    - type: fact
+      content: '{model} serves about {n1} predictions per second at peak.'
+      value: {model: '{model}', peak_predictions_per_second: '{n1}'}
+      numbers: {n1: [50, 4000]}
+    - type: decision
+      content: '{model} will move to the shared feature store in {month}.'
+      value: {model: '{model}', feature_store: '{month}'}
+    - type: preference
+      content: The {team} team would like {model} dashboards to show weekly trends.
+      value: {model: '{model}', dashboard: weekly trends}
+    - type: hard_constraint
+      content: '{corpus} may only be used by teams listed in its data sheet.'
+      value: {corpus: '{corpus}', access: data sheet teams}
+    - type: fact
+      content: '{model} reached {n1} percent accuracy on its latest offline evaluation.'
+      value: {model: '{model}', accuracy_percent: '{n1}'}
+      numbers: {n1: [70, 97]}
+      ref: domain_source
+    - type: fact
+      content: Training {model} takes about {n1} GPU hours.
+      value: {model: '{model}', gpu_hours: '{n1}'}
+      numbers: {n1: [4, 300]}
+    - type: fact
+      content: '{corpus} contains {n1} thousand examples.'
+      value: {corpus: '{corpus}', examples_thousands: '{n1}'}
+      numbers: {n1: [20, 900]}
+    - type: decision
+      content: '{model} will be retrained monthly instead of weekly.'
+      value: {model: '{model}', retrain: monthly}
+    - type: hard_constraint
+      content: '{model} predictions must be logged for {n1} days.'
+      value: {model: '{model}', log_days: '{n1}'}
+      numbers: {n1: [30, 180]}
+    - type: preference
+      content: The {team} team prefers to serve {model} on CPU.
+      value: {model: '{model}', preferred_hardware: CPU}
+    - type: assumption
+      content: '{model} is assumed to be unaffected by the {month} catalog change.'
+      value: {model: '{model}', affected: false, basis: assumption}
+    - type: unresolved_question
+      content: Should {model} be distilled into a smaller model? Open.
+      value: {question: distill, model: '{model}', answer: null}
+    - type: dependency
+      content: '{model} uses features built from {corpus}.'
+      value: {model: '{model}', requires: '{corpus}'}
+    - type: artifact
+      content: '{model} weights are stored under models/{model}/latest.'
+      value: {model: '{model}', path: 'models/{model}/latest'}
+    - type: provenance
+      name: domain_source
+      content: Accuracy numbers come from the offline evaluation harness.
+      value: {source: offline evaluation harness}
+    - type: acceptance_criterion
+      content: The next {model} version is accepted when p99 inference stays under {n1} ms.
+      value: {model: '{model}', max_p99_ms: '{n1}'}
+      numbers: {n1: [5, 80]}
+
+  product:
+    - type: fact
+      content: '{feature} has a {n1} percent opt-out rate on the {surface}.'
+      value: {feature: '{feature}', surface: '{surface}', opt_out_percent: '{n1}'}
+      numbers: {n1: [1, 30]}
+    - type: decision
+      content: '{feature} will get a guided tour in {month}.'
+      value: {feature: '{feature}', guided_tour: '{month}'}
+    - type: preference
+      content: The {team} team would like {feature} and {feature2} in the same settings page.
+      value: {features: ['{feature}', '{feature2}'], prefers: same settings page}
+    - type: hard_constraint
+      content: '{feature} copy must pass the localization review.'
+      value: {feature: '{feature}', requires: localization review}
+    - type: fact
+      content: '{feature} is used weekly by {n1} percent of active accounts.'
+      value: {feature: '{feature}', weekly_use_percent: '{n1}'}
+      numbers: {n1: [2, 60]}
+      ref: domain_source
+    - type: fact
+      content: '{n1} support tickets mentioned {feature} last month.'
+      value: {feature: '{feature}', tickets: '{n1}'}
+      numbers: {n1: [5, 300]}
+    - type: fact
+      content: The {surface} release train ships every {n1} weeks.
+      value: {surface: '{surface}', release_every_weeks: '{n1}'}
+      numbers: {n1: [1, 4]}
+    - type: decision
+      content: '{feature} will ship on the {surface} first.'
+      value: {feature: '{feature}', first_surface: '{surface}'}
+    - type: hard_constraint
+      content: '{feature} must follow the design system spacing rules.'
+      value: {feature: '{feature}', requires: design system spacing}
+    - type: preference
+      content: Customers in interviews preferred {feature} over {feature2}.
+      value: {preferred: '{feature}', over: '{feature2}', source: interviews}
+    - type: assumption
+      content: '{feature} adoption is expected to double after the {month} release.'
+      value: {feature: '{feature}', expected_adoption: double, after: '{month}'}
+    - type: unresolved_question
+      content: Should {feature} be part of the free tier? Undecided.
+      value: {question: free tier inclusion, feature: '{feature}', answer: null}
+    - type: dependency
+      content: '{feature} on the {surface} waits on the new settings API.'
+      value: {feature: '{feature}', surface: '{surface}', requires: settings API}
+    - type: artifact
+      content: Designs for {feature} are in the design tool under the {team} project.
+      value: {feature: '{feature}', location: design tool, project: '{team}'}
+    - type: provenance
+      name: domain_source
+      content: Usage numbers come from the product analytics warehouse.
+      value: {source: product analytics warehouse}
+    - type: acceptance_criterion
+      content: '{feature} is done when it passes QA on the {surface}.'
+      value: {feature: '{feature}', done_when: 'QA passes on {surface}'}

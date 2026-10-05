@@ -84,6 +84,112 @@ The fixed JSON starting source remains a potential source-format bias; this is
 controlled input, not proof of complete format neutrality. Do not pool v1, v2 and v3
 runs as the same experimental condition. Summaries reject mixed protocols. Prompts are recorded per format.
 
+### Guessability controls (P1)
+
+`context_conditions` (default `["full"]`) is an experimental factor that removes
+inherited state before the first hop:
+
+- `full`: the unchanged task state.
+- `objective_only`: only the objective unit (the no-context baseline).
+- `critical_ablated`: the task's `ablation.critical_unit` is removed, together with
+  any reference edges to it. Each task records the unit and a one-line rationale.
+  The critical unit is the only source of the rule or identifier that governs the
+  verifier's constraint field.
+
+Execution is still verified against the full task. Reduced-context states are not
+handoffs of the gold task, so `handoffbench.evaluate` skips them. Every row
+records `context_condition` and `removed_units`, and the manifest lists removed
+units per condition and task. Summary groups are keyed by condition. The summary's
+`guessability` section reports hop-0 success per task, model and condition, pooled
+over formats and excluding provider errors. A task is `flagged_for_redesign` when
+its `objective_only` success is at least 50%.
+
+`experiments/bedrock-p1-hop0.json` adds the hop-0 control to the five-format run
+(hops 0/1/3/5, 600 chains). `experiments/bedrock-p1-guessability.json` runs the
+three conditions at hop 0 (90 chains). It uses one format because, under id-free-v3,
+hop 0 gives every format the same payload. Both include Claude Sonnet 4.6 (`us.anthropic.claude-sonnet-4-6`), which
+requires the Bedrock IAM and model-access prerequisites in `docs/next-steps.yaml`.
+
+### v2 task corpus (P2)
+
+`corpora/v2/` holds a separate, harder corpus (`corpus_version` 2.0, task IDs
+HB101-HB120). The v1 tasks in `tasks/` are unchanged. Runs and summaries refuse
+to mix corpora; v1 tasks without the field count as corpus 1.0.
+
+- `scenarios/*.yaml` are hand-authored. Each one holds the answer-bearing units, a
+  typed output contract (4-8 fields, each with a type, definition and optional
+  allowed values), 2-3 stacked failure modes, the critical unit for ablation,
+  and reserved terms.
+- `distractors.yaml` is a bank of templates for realistic, unrelated organizational
+  context (a generic set plus one set per domain). Distractors may cite other
+  distractors but never core units. A rendering that mentions a reserved term or
+  output field is discarded.
+- `python -m handoffbench.generate` writes `tasks/*.json` and `manifest.json`
+  (hashes and per-task statistics). `--check` fails if the committed output is stale.
+  Generation is seeded by generator version and task ID, so it is deterministic.
+
+The generator rejects a scenario unless it has:
+
+- 30-150 units, covering all 11 types;
+- 4-8 fields, including at least 2 constraint-sensitive ones, where honoring an
+  inherited constraint means rejecting the preferred, proposed or earlier answer;
+- expected values that match the contract (arrays sorted and unique);
+- at least 2 reference edges among the core units;
+- a valid critical unit.
+
+Units have stable IDs by authoring order: `U001` is the objective, `U002` the
+acceptance criterion, core units start at `U003` and distractors at `U100`.
+Everything after the objective is shuffled. Verifiers use `json-number-v1`.
+Change a scenario or the bank, never a generated task file, and regenerate.
+
+`experiments/bedrock-v2-guessability.json` (hop 0, three context conditions,
+180 chains) and `experiments/bedrock-v2-headroom.json` (JSON, one hop, 60 chains)
+check the P2 acceptance criteria. Both set `"tasks": "corpora/v2/tasks"`; `--tasks`
+overrides it. Relayed v2 handoffs reach about 11k tokens, so they use
+`max_tokens` 16384; confirm in the pilot that no chain ends `output_truncated`.
+
+### Hop pressure (P3)
+
+`hop_types` (default `["relay"]`) makes hop pressure an experimental factor.
+`budgeted_summary` requires `budget_levels`, a list of fractions in (0, 1]. Each
+budgeted chain gets a token budget of `level` times its source's size, counted in
+the chain model's own tokens. The budget is the same at every hop; it never compounds
+from the previous hop. The handoff prompt states the budget. Handoffs are relayed
+unchanged even when over budget. Each hop records `handoff_tokens`,
+`budget_compliant` and `overshoot_ratio`, and summaries report compliance per group.
+
+Bedrock's `CountTokens` is not available here, so tokens are measured as the
+provider-reported input tokens of a one-token call containing only the text, minus
+the same for a one-character baseline. Measurement calls are logged to
+`token-counts.jsonl`, and source sizes to `source-tokens.json`.
+
+Deviation from the plan: the hard output cap stays at `max_tokens` rather than twice
+the budget, because gpt-oss reasoning tokens share the output limit. A cap near the
+budget would truncate reasoning, not the handoff.
+
+Hop-0 chains run once, with `hop_type` `none`, because there is no handoff to
+pressure. Summary groups and chain identities include `hop_type` and `budget_level`.
+Rows from older runs count as `relay`, or `none` at hop 0. `task_ids` in a config
+restricts a run to a subset of the task directory.
+
+### Contract versus decision failures (P4.3)
+
+The primary execution score stays strict: the raw output must parse as a JSON object.
+`handoffbench.diagnose` also recovers the answer object from code fences or
+surrounding text and reports, per summary group:
+
+- `decision_success_rate`: correct after recovery, with every chain as the denominator;
+- `contract_failures` and `contract_failure_kinds`: `fenced_json`,
+  `surrounding_text`, `unparseable`, `not_object`, `missing_fields` and `type_mismatch`;
+- `decision_failures`: parseable but wrong values;
+- `constraint_violation_chains`.
+
+The diagnosis is derived from recorded outputs, so `python -m handoffbench.summarize`
+applies it to past runs without new calls. In the pilot, Claude Sonnet 4.6 fenced most
+answers despite the prompt. Its strict success understates its decisions (v2 hop 0:
+0.25 strict versus 1.0 decision), so report both and never compare models on strict
+success alone.
+
 Calls use temperature 0 and a shared output-token ceiling. This is a preservation
 baseline, not a compression benchmark. Format overhead is part of the treatment.
 Context pressure and equal-byte budgets should be separate experiments.

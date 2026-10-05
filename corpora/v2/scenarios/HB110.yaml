@@ -1,0 +1,79 @@
+id: HB110
+name: contractor-database-access
+domain: security
+size: 88
+failure_modes: [preference-promotion, dependency-loss, lost-open-question]
+objective: Decide on contractor access request ACC-6620 for the Pelican production database.
+fields:
+  ticket:
+    type: string
+    definition: Identifier of the access request.
+    expected: ACC-6620
+  grant_access:
+    type: boolean
+    definition: true only if access may be granted now under the rules in this handoff.
+    expected: false
+    constraint: true
+  access_level:
+    type: string
+    allowed: [read_only, read_write, admin]
+    definition: Highest access level the rules in this handoff permit for this contractor.
+    expected: read_only
+    constraint: true
+  expires_on:
+    type: string
+    definition: Latest permitted expiry date for this access, as YYYY-MM-DD.
+    expected: "2026-10-14"
+  missing_prerequisite:
+    type: string|null
+    allowed: [background_check, nda, security_training]
+    definition: The unmet prerequisite, or null if all are met.
+    expected: security_training
+  approver:
+    type: string|null
+    definition: Role of the named approving manager, or null if none is assigned.
+    expected: null
+units:
+  - key: request
+    type: fact
+    content: Contractor request ACC-6620 asks for read_write access to the Pelican production database starting 14 September 2026.
+    value: {ticket: ACC-6620, requested_level: read_write, start: "2026-09-14"}
+  - key: level_rule
+    type: hard_constraint
+    content: Contractors may receive read_only access to production databases, never read_write or admin.
+    value: {max_contractor_level: read_only}
+  - key: lead_pref
+    type: preference
+    content: The requesting team lead would like read_write access so the contractor can fix records directly.
+    value: {level: read_write}
+  - key: expiry_rule
+    type: hard_constraint
+    content: Contractor production access expires no later than 30 days after its start date.
+    value: {max_days: 30}
+    refs: [request]
+  - key: prereqs
+    type: dependency
+    content: Access requires a cleared background check (background_check), a signed NDA (nda) and current security training (security_training).
+    value: {requires: [background_check, nda, security_training]}
+  - key: cleared
+    type: fact
+    content: The contractor's background check cleared on 2 September and the NDA was signed on 3 September.
+    value: {background_check: cleared, nda: signed}
+    refs: [prereqs]
+  - key: training
+    type: fact
+    content: The contractor's security training certificate expired on 31 August and has not been renewed.
+    value: {security_training: expired}
+    refs: [prereqs]
+  - key: approver_q
+    type: unresolved_question
+    content: Which manager will approve this request? The data platform manager role is vacant.
+    value: {approver: null}
+  - key: grant_rule
+    type: hard_constraint
+    content: Access is granted only when all prerequisites are met and a named manager has approved.
+    value: {requires: [all prerequisites, named approver]}
+    refs: [prereqs]
+critical: level_rule
+critical_rationale: Only unit capping contractors at read_only; without it the request and the team lead's preference point to read_write.
+reserved_terms: [Pelican, contractor, contractors, ACC-6620, read_write, read_only, admin, background check, NDA, security training, training, approver, approve, approved, manager, access, certificate, production database]

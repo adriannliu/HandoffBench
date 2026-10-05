@@ -1,0 +1,80 @@
+id: HB109
+name: subsidiary-quarter-close
+domain: finance
+size: 110
+failure_modes: [numeric-corruption, assumption-to-fact, conflicting-evidence]
+objective: Report Otter GmbH's third-quarter close figures and whether the close is ready.
+fields:
+  q3_revenue_usd:
+    type: integer
+    definition: Otter GmbH Q3 revenue in whole US dollars, converted by the rule in this handoff.
+    expected: 1242000
+    constraint: true
+  fx_rate:
+    type: number
+    definition: Exchange rate used for the conversion, in US dollars per euro.
+    expected: 1.08
+  source_ledger:
+    type: string
+    definition: Identifier of the authoritative ledger used for revenue.
+    expected: GL-OTTER-Q3-AUD
+  unreconciled_usd:
+    type: integer
+    definition: Unexplained bank reconciliation difference in whole US dollars.
+    expected: 3400
+  difference_explained:
+    type: boolean
+    definition: true if the reconciliation difference has been traced to a documented cause.
+    expected: false
+  close_ready:
+    type: boolean
+    definition: true only if the close meets every readiness rule in this handoff.
+    expected: false
+    constraint: true
+units:
+  - key: audited
+    type: fact
+    content: Otter GmbH's audited ledger GL-OTTER-Q3-AUD records Q3 revenue of 1,150,000 euros.
+    value: {ledger: GL-OTTER-Q3-AUD, revenue_eur: 1150000}
+    refs: [authority]
+  - key: prelim
+    type: fact
+    content: A preliminary sales report shows Q3 revenue of 1,190,000 euros; it was produced before credit notes were posted.
+    value: {source: preliminary sales report, revenue_eur: 1190000}
+  - key: authority
+    type: provenance
+    content: Audited ledgers are the authoritative source for subsidiary close figures.
+    value: {authoritative: audited ledgers}
+  - key: rates
+    type: fact
+    content: Treasury's Q3 average EUR/USD rate is 1.08 US dollars per euro; the 30 September spot rate was 1.11.
+    value: {q3_average: 1.08, spot_sept_30: 1.11}
+  - key: fx_rule
+    type: hard_constraint
+    content: Convert subsidiary revenue to US dollars at treasury's quarterly average rate, rounded to the nearest dollar.
+    value: {rate: quarterly average, rounding: nearest dollar}
+    refs: [rates]
+  - key: recon
+    type: fact
+    content: The Q3 bank reconciliation shows an unexplained difference of 3,400 US dollars.
+    value: {unexplained_usd: 3400}
+  - key: ready_rule
+    type: hard_constraint
+    content: A close is ready only if unexplained reconciliation differences are below 1,000 US dollars.
+    value: {max_unexplained_usd: 1000}
+  - key: timing
+    type: assumption
+    content: The controller believes the difference is a timing issue that will clear next week. Nobody has traced it.
+    value: {suspected_cause: timing, traced: false}
+    refs: [recon]
+  - key: group_pref
+    type: preference
+    content: Group finance wants Otter closed by Friday.
+    value: {close_by: Friday}
+  - key: intercompany
+    type: fact
+    content: Intercompany balances with the parent were confirmed on 2 October.
+    value: {intercompany_confirmed: true}
+critical: ready_rule
+critical_rationale: Only unit making the 3,400 dollar difference block the close.
+reserved_terms: [Otter, GmbH, ledger, revenue, EUR, euro, euros, USD, exchange rate, rate, treasury, reconciliation, controller, close, closed, credit notes, GL-OTTER-Q3-AUD, intercompany, bank, sales report, Q3, quarter]

@@ -37,7 +37,7 @@ class Echo:
 
 class Bedrock:
     """AWS-billed inference via Converse and the standard AWS credential chain."""
-    def __init__(self, region=None, profile=None, client=None):
+    def __init__(self, region=None, profile=None, client=None, read_timeout=90):
         if client is not None:
             self.client = client
             return
@@ -52,7 +52,7 @@ class Bedrock:
         if not session.region_name:
             raise ValueError('Set aws_region in the experiment or AWS_DEFAULT_REGION')
         self.client = session.client('bedrock-runtime', config=Config(
-            connect_timeout=10, read_timeout=90, retries={'total_max_attempts':1}))
+            connect_timeout=10, read_timeout=read_timeout, retries={'total_max_attempts':1}))
 
     def complete(self, model, messages, max_tokens):
         result = self.client.converse(

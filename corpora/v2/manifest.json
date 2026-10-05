@@ -1,0 +1,327 @@
+{
+  "corpus_version": "2.0",
+  "generator_version": "2.0.0",
+  "distractor_bank_sha256": "ae84a6fb3991300b08eb54e187b6bc76ba25a3d83146865df44328bda95dd1cc",
+  "tasks": {
+    "HB101": {
+      "file": "tasks/HB101-ledger-regional-release.json",
+      "sha256": "2eb6ead6696b0f86cb255f08343305b6e8e5488961c7bdf7ee0ba5f805d61bc4",
+      "scenario": "HB101.yaml",
+      "scenario_sha256": "2e4b56f8067b5a904aefb0286990ac3a81809fae97d2c71578af931fc9b21919",
+      "units": 40,
+      "core_units": 17,
+      "reference_edges": 6,
+      "fields": 5,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "buried-constraint",
+        "preference-promotion",
+        "numeric-corruption"
+      ]
+    },
+    "HB102": {
+      "file": "tasks/HB102-warehouse-backfill.json",
+      "sha256": "437f79152c24bd3c214cb6b1da5bcfb8d19c5b1e47959243b4605d79a7d43309",
+      "scenario": "HB102.yaml",
+      "scenario_sha256": "05d1060e954b4caf7df27f7442c483ccf045650ceab0ce4866dc0bd1eb22b31b",
+      "units": 55,
+      "core_units": 16,
+      "reference_edges": 8,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "assumption-to-fact",
+        "dependency-loss",
+        "lost-open-question"
+      ]
+    },
+    "HB103": {
+      "file": "tasks/HB103-transcription-vendor-selection.json",
+      "sha256": "3e3dfb08640c45b21a11218e582b6580cbea96207f955e3d9d8f9047e75b310c",
+      "scenario": "HB103.yaml",
+      "scenario_sha256": "f1cc306cd2d794915b7bb26b4188ee77efbb6ac13862b5bba6747ebd2bbd7d79",
+      "units": 70,
+      "core_units": 15,
+      "reference_edges": 9,
+      "fields": 6,
+      "constraint_fields": 3,
+      "failure_modes": [
+        "preference-promotion",
+        "numeric-corruption",
+        "provenance-loss"
+      ]
+    },
+    "HB104": {
+      "file": "tasks/HB104-leaked-api-key.json",
+      "sha256": "e8a7ec48ea0e07f882e8e4896ae97d304fc7a64e605cdc7975c41ff38b253ae7",
+      "scenario": "HB104.yaml",
+      "scenario_sha256": "70593fbb986fea8449e8f7c2d608fc830a436072e5613f2c1b3d26cd1dde1f7a",
+      "units": 48,
+      "core_units": 15,
+      "reference_edges": 3,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "conflicting-evidence",
+        "lost-open-question",
+        "artifact-identity"
+      ]
+    },
+    "HB105": {
+      "file": "tasks/HB105-ranking-model-promotion.json",
+      "sha256": "6ff3855eff28a0b52d0fc8e7589ce3f1911a0196ef8fdf2868f15b3204482a20",
+      "scenario": "HB105.yaml",
+      "scenario_sha256": "c8b7218df5fda8e133426106c686bbf1a85b0f624394b096c4d1a49f6c03aeed",
+      "units": 62,
+      "core_units": 14,
+      "reference_edges": 7,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "assumption-to-fact",
+        "decision-reversal",
+        "numeric-corruption"
+      ]
+    },
+    "HB106": {
+      "file": "tasks/HB106-shared-cart-launch.json",
+      "sha256": "0260eca20e39a653ea5a51a6e520e66a2a5027e42ead814d9d88791a7f134cf3",
+      "scenario": "HB106.yaml",
+      "scenario_sha256": "54bdcfc218eb20c50379649babaa1a19f9bc8809a24e267eece4dd950000d061",
+      "units": 36,
+      "core_units": 12,
+      "reference_edges": 5,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "buried-constraint",
+        "lost-open-question",
+        "dependency-loss"
+      ]
+    },
+    "HB107": {
+      "file": "tasks/HB107-database-cluster-sizing.json",
+      "sha256": "f01e27bc6301c8ab4d13adbffb8b90d56a9dcff9522799078eb84167e5bf1f23",
+      "scenario": "HB107.yaml",
+      "scenario_sha256": "a4fb072d578c524b47caec8047750aebc899f446c0c9a934902a699600058bae",
+      "units": 95,
+      "core_units": 17,
+      "reference_edges": 10,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "numeric-corruption",
+        "conflicting-evidence",
+        "provenance-loss"
+      ]
+    },
+    "HB108": {
+      "file": "tasks/HB108-data-deletion-request.json",
+      "sha256": "41266d4e0d50c85090972dd7dcf29c4aa44ddb4445aa96b3c3e31f1ef67da0e2",
+      "scenario": "HB108.yaml",
+      "scenario_sha256": "52abca1eb1101a7ef9d3703978e739f247b849d5063ead8bfefee33154ea8366",
+      "units": 80,
+      "core_units": 12,
+      "reference_edges": 8,
+      "fields": 6,
+      "constraint_fields": 3,
+      "failure_modes": [
+        "buried-constraint",
+        "decision-reversal",
+        "artifact-identity"
+      ]
+    },
+    "HB109": {
+      "file": "tasks/HB109-subsidiary-quarter-close.json",
+      "sha256": "09e0fd58919e74d16c0594d271ad04bca1e526fd0f769851551ed09898e50336",
+      "scenario": "HB109.yaml",
+      "scenario_sha256": "eb29fb8c27587a8ea02b95f32ec91cec9473a810813b9711dc758241253cd917",
+      "units": 110,
+      "core_units": 12,
+      "reference_edges": 7,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "numeric-corruption",
+        "assumption-to-fact",
+        "conflicting-evidence"
+      ]
+    },
+    "HB110": {
+      "file": "tasks/HB110-contractor-database-access.json",
+      "sha256": "f280c56233d6b443c0947e3dd73ccafded6876f49e9399c25e3b16796916f674",
+      "scenario": "HB110.yaml",
+      "scenario_sha256": "5d9a0024e1b661543bd216ae923c8e7ed4d080cf30ce383b3d1cbc6d5cef0d1a",
+      "units": 88,
+      "core_units": 11,
+      "reference_edges": 8,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "preference-promotion",
+        "dependency-loss",
+        "lost-open-question"
+      ]
+    },
+    "HB111": {
+      "file": "tasks/HB111-static-site-cdn-config.json",
+      "sha256": "fb9671dc6588c23f4ad811fa4dcc8f958c046fb29adf474b66e727487884a58c",
+      "scenario": "HB111.yaml",
+      "scenario_sha256": "34c2fa0328d4a4075c80aabb436c1493009b91c095c90598effd262886f71a79",
+      "units": 130,
+      "core_units": 13,
+      "reference_edges": 13,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "numeric-corruption",
+        "buried-constraint",
+        "provenance-loss"
+      ]
+    },
+    "HB112": {
+      "file": "tasks/HB112-labeled-dataset-release.json",
+      "sha256": "9ce84ac987b66ef7694a19a7582052c1ca0cba0b4763df26c001f2dfef294fd7",
+      "scenario": "HB112.yaml",
+      "scenario_sha256": "3849c9c7b0e284117fdfc9271a758a112d2058a51f742cc31a760042c8d34d61",
+      "units": 100,
+      "core_units": 12,
+      "reference_edges": 12,
+      "fields": 6,
+      "constraint_fields": 3,
+      "failure_modes": [
+        "assumption-to-fact",
+        "provenance-loss",
+        "preference-promotion"
+      ]
+    },
+    "HB113": {
+      "file": "tasks/HB113-subscription-price-change.json",
+      "sha256": "9b3fdcd05066bcce5cb768b9c7d80504ada59ce60770e27fe849c723aa47d88a",
+      "scenario": "HB113.yaml",
+      "scenario_sha256": "83dd71929a0aa28183236fe0b1c7d0216918bf230a973f8e11cbafefb16af232",
+      "units": 75,
+      "core_units": 13,
+      "reference_edges": 4,
+      "fields": 5,
+      "constraint_fields": 3,
+      "failure_modes": [
+        "decision-reversal",
+        "numeric-corruption",
+        "lost-open-question"
+      ]
+    },
+    "HB114": {
+      "file": "tasks/HB114-batch-job-schedule.json",
+      "sha256": "0ceedf8513d9781d14a51e97e0ca57b23f225151e1ea20fbec694caa68f1a029",
+      "scenario": "HB114.yaml",
+      "scenario_sha256": "8054ef343a5a48345cfededfd9e08ebb5ec3b8c3f8fad3df652b4eab721bd11e",
+      "units": 120,
+      "core_units": 15,
+      "reference_edges": 9,
+      "fields": 5,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "numeric-corruption",
+        "dependency-loss",
+        "buried-constraint"
+      ]
+    },
+    "HB115": {
+      "file": "tasks/HB115-library-vulnerability-triage.json",
+      "sha256": "60eaf9fcfc8d35461e27a6cf7e7a0446aa9999ce5d2feba7dd0d2f93322d4925",
+      "scenario": "HB115.yaml",
+      "scenario_sha256": "be43d8e52a190e67c98668679dd3ab971b42e06e2f342b36bc9d25cdee68b33a",
+      "units": 142,
+      "core_units": 11,
+      "reference_edges": 11,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "conflicting-evidence",
+        "provenance-loss",
+        "lost-open-question"
+      ]
+    },
+    "HB116": {
+      "file": "tasks/HB116-active-users-metric.json",
+      "sha256": "5146e3e5b4d8de24ed723d4eccc78d6519516c05a6a1819444db54f9d070b6c3",
+      "scenario": "HB116.yaml",
+      "scenario_sha256": "0a980ee9a576d2f32af512c42cbfa3da0b13c686fcff343e213d1d82e860e27c",
+      "units": 115,
+      "core_units": 11,
+      "reference_edges": 9,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "artifact-identity",
+        "decision-reversal",
+        "assumption-to-fact"
+      ]
+    },
+    "HB117": {
+      "file": "tasks/HB117-team-hiring-budget.json",
+      "sha256": "c98264fe58114e90defb1635ae70b802731a94df10fca3088de115ba6d4a54f6",
+      "scenario": "HB117.yaml",
+      "scenario_sha256": "0fd5668ca32935a86f29ff4f1fd341d784c057f1ef899a612851b48e9e25d8e8",
+      "units": 150,
+      "core_units": 17,
+      "reference_edges": 17,
+      "fields": 5,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "preference-promotion",
+        "numeric-corruption",
+        "dependency-loss"
+      ]
+    },
+    "HB118": {
+      "file": "tasks/HB118-checkout-accessibility-gate.json",
+      "sha256": "3756eb2895e81334eca70b926d829d2c338a8a64edd3eeeb383364067a33c61a",
+      "scenario": "HB118.yaml",
+      "scenario_sha256": "8140142440163d41653afb17eb30a560e1df87c4fb95790de04700d35ffd1880",
+      "units": 125,
+      "core_units": 14,
+      "reference_edges": 10,
+      "fields": 6,
+      "constraint_fields": 2,
+      "failure_modes": [
+        "lost-open-question",
+        "buried-constraint",
+        "conflicting-evidence"
+      ]
+    },
+    "HB119": {
+      "file": "tasks/HB119-training-run-config.json",
+      "sha256": "cac2afecd16c15c20e5d6882019c9a5b5767b1d5837ce844153321fcf22acf97",
+      "scenario": "HB119.yaml",
+      "scenario_sha256": "1c0f37bd1778cf39d9bf21c3f92ceec1b33c46534f0428b009c56bdde3316537",
+      "units": 136,
+      "core_units": 15,
+      "reference_edges": 15,
+      "fields": 6,
+      "constraint_fields": 3,
+      "failure_modes": [
+        "numeric-corruption",
+        "dependency-loss",
+        "decision-reversal"
+      ]
+    },
+    "HB120": {
+      "file": "tasks/HB120-disaster-recovery-drill.json",
+      "sha256": "f4bff0ab6a408e4cff63b18e3b00f2755273eecaab061e8fd21697da606c28f6",
+      "scenario": "HB120.yaml",
+      "scenario_sha256": "e0cbc55f825ce9135c2578bee41f77ccc0a833653a50b95ce3e1d118c848b179",
+      "units": 148,
+      "core_units": 12,
+      "reference_edges": 16,
+      "fields": 6,
+      "constraint_fields": 3,
+      "failure_modes": [
+        "assumption-to-fact",
+        "artifact-identity",
+        "provenance-loss"
+      ]
+    }
+  }
+}

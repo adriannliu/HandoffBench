@@ -1,0 +1,497 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "buried-constraint",
+    "preference-promotion",
+    "numeric-corruption"
+  ],
+  "domain": "infrastructure",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "ledger-regional-release"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB101",
+    "units": [
+      {
+        "id": "HB101.U001",
+        "type": "objective",
+        "content": "Prepare the release settings for the ledgerd service and decide whether the release may proceed.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "region": {
+              "type": "string",
+              "definition": "AWS region where the ledgerd release will run.",
+              "allowed": [
+                "us-east-1",
+                "eu-central-1",
+                "ap-southeast-2"
+              ]
+            },
+            "canary_percent": {
+              "type": "integer",
+              "definition": "Largest share of ledgerd traffic, in whole percent, that the first release stage may receive under the rules in this handoff."
+            },
+            "request_timeout_ms": {
+              "type": "integer",
+              "definition": "ledgerd request timeout in milliseconds, set by the timeout rule in this handoff."
+            },
+            "deploy_window_utc": {
+              "type": "string",
+              "definition": "Approved deploy window written as HH:MM-HH:MM in UTC."
+            },
+            "deploy": {
+              "type": "boolean",
+              "definition": "true if the release is authorized to proceed in the approved window."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U110",
+        "type": "unresolved_question",
+        "content": "Which QA lead will look after holiday coverage next quarter is still open.",
+        "value": {
+          "question": "holiday coverage lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U100",
+        "type": "dependency",
+        "content": "The Cobalt team's move to the team wiki waits on the Nimbus team finishing its own move.",
+        "value": {
+          "team": "Cobalt",
+          "tool": "the team wiki",
+          "requires": "Nimbus move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U016",
+        "type": "artifact",
+        "content": "The release runbook is runbooks/ledgerd-release-v4.md; v3 is archived.",
+        "value": {
+          "path": "runbooks/ledgerd-release-v4.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U108",
+        "type": "provenance",
+        "content": "Attendance figures come from the calendar tool's RSVP export.",
+        "value": {
+          "source": "calendar RSVP export",
+          "covers": "attendance"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U006",
+        "type": "hard_constraint",
+        "content": "Ledger records for EU merchants must be processed only in eu-central-1.",
+        "value": {
+          "region": "eu-central-1",
+          "scope": "EU merchant ledger records"
+        },
+        "refs": [
+          "HB101.U005"
+        ]
+      },
+      {
+        "id": "HB101.U010",
+        "type": "fact",
+        "content": "The upstream payments gateway times out requests after 2.5 seconds.",
+        "value": {
+          "gateway_timeout_seconds": 2.5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U004",
+        "type": "decision",
+        "content": "The 3 March rollout plan placed ledgerd in us-east-1. Legal withdrew that plan after reviewing merchant data residency.",
+        "value": {
+          "region": "us-east-1",
+          "status": "withdrawn"
+        },
+        "refs": [
+          "HB101.U006"
+        ]
+      },
+      {
+        "id": "HB101.U113",
+        "type": "decision",
+        "content": "The January offsite will be held at the Dublin office.",
+        "value": {
+          "event": "offsite",
+          "month": "January",
+          "location": "Dublin office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U116",
+        "type": "hard_constraint",
+        "content": "Every Meridian team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Meridian",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U102",
+        "type": "unresolved_question",
+        "content": "Should report-builder adopt the new structured logging library? No decision yet.",
+        "value": {
+          "question": "adopt structured logging",
+          "service": "report-builder",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U103",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the January offsite must be filed within 29 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "January",
+          "filing_deadline_days": 29
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U114",
+        "type": "fact",
+        "content": "The Dublin office will be closed for renovation for 5 days in September.",
+        "value": {
+          "location": "Dublin office",
+          "closed_days": 5,
+          "month": "September"
+        },
+        "refs": [
+          "HB101.U115"
+        ]
+      },
+      {
+        "id": "HB101.U009",
+        "type": "preference",
+        "content": "The release manager would like a 25 percent first stage so the rollout finishes before quarter close.",
+        "value": {
+          "first_stage_percent": 25
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U120",
+        "type": "provenance",
+        "content": "Survey results come from the people team's quarterly pulse report.",
+        "value": {
+          "source": "quarterly pulse report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U109",
+        "type": "unresolved_question",
+        "content": "Should the quarterly planning memo be translated for the Lisbon office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "quarterly planning memo",
+          "location": "Lisbon office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U003",
+        "type": "preference",
+        "content": "The ledgerd team prefers us-east-1 because most card traffic originates in North America.",
+        "value": {
+          "region": "us-east-1",
+          "reason": "latency"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U118",
+        "type": "fact",
+        "content": "24 new hires joined the Singapore office in July.",
+        "value": {
+          "location": "Singapore office",
+          "new_hires": 24,
+          "month": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U007",
+        "type": "fact",
+        "content": "ledgerd processes records for EU and US merchants in a single deployment; it cannot be split by merchant region.",
+        "value": {
+          "merchant_regions": [
+            "EU",
+            "US"
+          ],
+          "deployments": 1,
+          "splittable": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U121",
+        "type": "fact",
+        "content": "The Bramble team published 6 internal blog posts this quarter.",
+        "value": {
+          "team": "Bramble",
+          "posts": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U106",
+        "type": "preference",
+        "content": "The Atlas team prefers written status updates over status meetings.",
+        "value": {
+          "team": "Atlas",
+          "prefers": "written status updates"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U119",
+        "type": "fact",
+        "content": "The Ember team's internal survey had a 80 percent response rate.",
+        "value": {
+          "team": "Ember",
+          "response_rate_percent": 80
+        },
+        "refs": [
+          "HB101.U120"
+        ]
+      },
+      {
+        "id": "HB101.U012",
+        "type": "fact",
+        "content": "A change freeze covers 18:00 to 02:00 UTC every day this week.",
+        "value": {
+          "freeze_utc": "18:00-02:00"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U105",
+        "type": "preference",
+        "content": "The Zephyr team would like session-store alerts grouped into a daily digest.",
+        "value": {
+          "service": "session-store",
+          "alerts": "daily digest"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U107",
+        "type": "assumption",
+        "content": "The Sable team assumes its interview loop can stay at 5 rounds next year.",
+        "value": {
+          "team": "Sable",
+          "interview_rounds": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U122",
+        "type": "fact",
+        "content": "The batch-pool-1 node pool was resized to 33 nodes.",
+        "value": {
+          "cluster": "batch-pool-1",
+          "nodes": 33
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U008",
+        "type": "hard_constraint",
+        "content": "No ledgerd release stage may send more than 5 percent of traffic to new code until error budgets are reviewed after the release.",
+        "value": {
+          "max_first_stage_percent": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U013",
+        "type": "decision",
+        "content": "Operations approved 02:00-04:00 UTC as the ledgerd maintenance window, right after the nightly freeze ends.",
+        "value": {
+          "window_utc": "02:00-04:00"
+        },
+        "refs": [
+          "HB101.U012"
+        ]
+      },
+      {
+        "id": "HB101.U115",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a September email.",
+        "value": {
+          "source": "facilities email",
+          "month": "September"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U011",
+        "type": "hard_constraint",
+        "content": "The ledgerd request timeout must equal the upstream payments gateway timeout.",
+        "value": {
+          "request_timeout": "equals gateway timeout"
+        },
+        "refs": [
+          "HB101.U010"
+        ]
+      },
+      {
+        "id": "HB101.U112",
+        "type": "provenance",
+        "content": "Latency figures come from the tracing system's weekly report.",
+        "value": {
+          "source": "tracing weekly report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U017",
+        "type": "assumption",
+        "content": "Card volume next week is expected to stay close to this week's level.",
+        "value": {
+          "volume_trend": "flat",
+          "basis": "expectation"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields region, canary_percent, request_timeout_ms, deploy_window_utc, deploy. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "region",
+            "canary_percent",
+            "request_timeout_ms",
+            "deploy_window_utc",
+            "deploy"
+          ],
+          "types": {
+            "region": "string",
+            "canary_percent": "integer",
+            "request_timeout_ms": "integer",
+            "deploy_window_utc": "string",
+            "deploy": "boolean"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U104",
+        "type": "dependency",
+        "content": "The Foxglove team's move to the issue tracker waits on the Rook team finishing its own move.",
+        "value": {
+          "team": "Foxglove",
+          "tool": "the issue tracker",
+          "requires": "Rook move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U111",
+        "type": "acceptance_criterion",
+        "content": "The audit-trail upgrade is complete when errors stay below 385 per million requests for a week.",
+        "value": {
+          "service": "audit-trail",
+          "max_errors_per_million": 385,
+          "duration": "1 week"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U117",
+        "type": "fact",
+        "content": "The Nimbus team finished migrating its notes from the planning board to the documentation portal.",
+        "value": {
+          "team": "Nimbus",
+          "from": "the planning board",
+          "to": "the documentation portal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U015",
+        "type": "unresolved_question",
+        "content": "Whether the ledger schema migration can ship later this month is still undecided. It is not part of this release.",
+        "value": {
+          "topic": "schema migration",
+          "in_this_release": false,
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U101",
+        "type": "unresolved_question",
+        "content": "Should the writing style guide be translated for the Austin office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "writing style guide",
+          "location": "Austin office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U005",
+        "type": "provenance",
+        "content": "Data processing agreement DPA-2291, countersigned by legal on 6 March, governs EU merchant ledger records.",
+        "value": {
+          "document": "DPA-2291",
+          "countersigned": "2026-03-06"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB101.U014",
+        "type": "decision",
+        "content": "Change advisory board ticket CAB-7781 approved the ledgerd release for this week's maintenance window.",
+        "value": {
+          "ticket": "CAB-7781",
+          "approved": true
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "region": "eu-central-1",
+      "canary_percent": 5,
+      "request_timeout_ms": 2500,
+      "deploy_window_utc": "02:00-04:00",
+      "deploy": true
+    },
+    "constraints": [
+      "region",
+      "canary_percent"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB101.U006",
+    "rationale": "Only unit requiring eu-central-1; without it the team preference points to us-east-1."
+  }
+}

@@ -8,6 +8,7 @@ from pathlib import Path
 from .providers import Bedrock, OpenAI
 from .semantic import evaluate, EXTRACT, ALIGN, VERSION
 from .runtime import environment_metadata
+from .budget import hop_type
 
 
 def evaluate_run(run_dir, output, config, provider, final_only=False):
@@ -17,7 +18,9 @@ def evaluate_run(run_dir, output, config, provider, final_only=False):
     jobs=[]
     keys=set()
     for row in rows:
-        chain_key=(row['task_id'],row['model'],row['format'],row['hops'],row['repeat'])
+        # Reduced-context controls are scored by execution only; their states are not handoffs of the gold task.
+        if row.get('context_condition','full')!='full': continue
+        chain_key=(row['task_id'],row['model'],row['format'],row['hops'],row['repeat'],hop_type(row),row.get('budget_level'))
         if chain_key in keys: raise ValueError('Duplicate source chain')
         keys.add(chain_key)
         events=row['transfers'][-1:] if final_only else row['transfers']
@@ -25,11 +28,11 @@ def evaluate_run(run_dir, output, config, provider, final_only=False):
         if final_only and (not events or events[0]['hop']!=row['hops']): events=[]
         for event in events:
             if 'response' not in event or event.get('output_failure'): continue
-            identity={k:row[k] for k in ('task_id','model','format','hops','repeat')}
+            identity=dict({k:row[k] for k in ('task_id','model','format','hops','repeat')},hop_type=hop_type(row),budget_level=row.get('budget_level'))
             identity['hop']=event['hop']
             jobs.append((identity,event['response']['text'],tasks[row['task_id']]))
         if row['hops']==0 and 'initial_payload' in row:
-            identity={k:row[k] for k in ('task_id','model','format','hops','repeat')}
+            identity=dict({k:row[k] for k in ('task_id','model','format','hops','repeat')},hop_type=hop_type(row),budget_level=row.get('budget_level'))
             identity['hop']=0
             jobs.append((identity,row['initial_payload'],tasks[row['task_id']]))
     output.mkdir(parents=True,exist_ok=False)

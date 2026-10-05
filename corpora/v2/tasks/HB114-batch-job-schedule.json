@@ -1,0 +1,1348 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "numeric-corruption",
+    "dependency-loss",
+    "buried-constraint"
+  ],
+  "domain": "data",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "batch-job-schedule"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB114",
+    "units": [
+      {
+        "id": "HB114.U001",
+        "type": "objective",
+        "content": "Configure the Wagtail settlement batch job's schedule and resources.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "cron_schedule": {
+              "type": "string",
+              "definition": "Five-field cron expression in UTC with numeric fields only (minute hour day-of-month month day-of-week), weekdays written as 1-5."
+            },
+            "timeout_minutes": {
+              "type": "integer",
+              "definition": "Job timeout in minutes, set by the timeout rule in this handoff."
+            },
+            "memory_mib": {
+              "type": "integer",
+              "definition": "Memory request in MiB, set by the memory rule in this handoff."
+            },
+            "upstream_jobs": {
+              "type": "array<string>",
+              "definition": "Upstream jobs Wagtail reads from, sorted ascending, no duplicates."
+            },
+            "enabled": {
+              "type": "boolean",
+              "definition": "true only if Wagtail may be enabled now under the rules in this handoff."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U162",
+        "type": "decision",
+        "content": "ad_impressions will be clustered by customer segment starting in October.",
+        "value": {
+          "table": "ad_impressions",
+          "clustering": "customer segment",
+          "from": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U190",
+        "type": "fact",
+        "content": "The Meridian team published 1 internal blog posts this quarter.",
+        "value": {
+          "team": "Meridian",
+          "posts": 1
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U131",
+        "type": "decision",
+        "content": "The incident review template will move from the issue tracker to the documentation portal.",
+        "value": {
+          "document": "incident review template",
+          "from": "the issue tracker",
+          "to": "the documentation portal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U104",
+        "type": "provenance",
+        "content": "Build times come from the CI dashboards.",
+        "value": {
+          "source": "CI dashboards"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U110",
+        "type": "decision",
+        "content": "The team charter will move from the team wiki to the planning board.",
+        "value": {
+          "document": "team charter",
+          "from": "the team wiki",
+          "to": "the planning board"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U193",
+        "type": "decision",
+        "content": "The Atlas and Rook teams will share one demo day scheduling rota from August.",
+        "value": {
+          "teams": [
+            "Atlas",
+            "Rook"
+          ],
+          "shared_rota": "demo day scheduling",
+          "from": "August"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U166",
+        "type": "unresolved_question",
+        "content": "Can the Quartz team borrow a staff engineer from the Harbor team next quarter? No answer yet.",
+        "value": {
+          "question": "borrow a staff engineer",
+          "from": "Harbor",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U108",
+        "type": "unresolved_question",
+        "content": "Should the writing style guide be translated for the Nairobi office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "writing style guide",
+          "location": "Nairobi office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U151",
+        "type": "dependency",
+        "content": "The Yarrow team's desk move depends on the Singapore office renovation finishing.",
+        "value": {
+          "team": "Yarrow",
+          "requires": "renovation complete",
+          "location": "Singapore office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U185",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Austin office can be booked for at most 4 hours at a time.",
+        "value": {
+          "location": "Austin office",
+          "max_booking_hours": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U159",
+        "type": "hard_constraint",
+        "content": "Every Zephyr team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Zephyr",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U115",
+        "type": "decision",
+        "content": "Hiring for the Nimbus team is paused until October.",
+        "value": {
+          "team": "Nimbus",
+          "hiring_paused_until": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U197",
+        "type": "decision",
+        "content": "The Thistle team adopted the planning board as the single place to organize demo day scheduling.",
+        "value": {
+          "team": "Thistle",
+          "tool": "the planning board",
+          "topic": "demo day scheduling"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U200",
+        "type": "fact",
+        "content": "The Vale team has 3 open job postings.",
+        "value": {
+          "team": "Vale",
+          "open_postings": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U135",
+        "type": "preference",
+        "content": "Several engineers on the Harbor team prefer to keep Tuesday free of meetings.",
+        "value": {
+          "team": "Harbor",
+          "meeting_free_day": "Tuesday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U141",
+        "type": "fact",
+        "content": "The writing style guide was last revised in July.",
+        "value": {
+          "document": "writing style guide",
+          "last_revised": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U114",
+        "type": "fact",
+        "content": "the team wiki moved to a new major version in June; the Atlas team handled the upgrade.",
+        "value": {
+          "tool": "the team wiki",
+          "upgraded": "June",
+          "upgraded_by": "Atlas"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U125",
+        "type": "dependency",
+        "content": "The February demo day depends on the Melbourne office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "February",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U120",
+        "type": "dependency",
+        "content": "The November demo day depends on the Singapore office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "November",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U180",
+        "type": "fact",
+        "content": "product_catalog holds about 511 million rows.",
+        "value": {
+          "table": "product_catalog",
+          "rows_millions": 511
+        },
+        "refs": [
+          "HB114.U181"
+        ]
+      },
+      {
+        "id": "HB114.U154",
+        "type": "assumption",
+        "content": "The staff engineer assumes the quarterly planning memo needs only minor edits this year.",
+        "value": {
+          "document": "quarterly planning memo",
+          "expected_edits": "minor"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U136",
+        "type": "preference",
+        "content": "Analysts prefer warranty_claims exposed as a view rather than a raw table.",
+        "value": {
+          "table": "warranty_claims",
+          "preferred_interface": "view"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U128",
+        "type": "fact",
+        "content": "The Nimbus team finished migrating its notes from the planning board to the shared drive.",
+        "value": {
+          "team": "Nimbus",
+          "from": "the planning board",
+          "to": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U005",
+        "type": "hard_constraint",
+        "content": "Wagtail must start 10 minutes after the latest finish time among its upstream jobs.",
+        "value": {
+          "start_offset_minutes": 10,
+          "after": "latest upstream finish"
+        },
+        "refs": [
+          "HB114.U011"
+        ]
+      },
+      {
+        "id": "HB114.U122",
+        "type": "preference",
+        "content": "The Rook team prefers written status updates over status meetings.",
+        "value": {
+          "team": "Rook",
+          "prefers": "written status updates"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U173",
+        "type": "acceptance_criterion",
+        "content": "Onboarding on the Kiln team is complete when a new hire ships a change within 12 days.",
+        "value": {
+          "team": "Kiln",
+          "done_when_days": 12
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U186",
+        "type": "artifact",
+        "content": "The Indigo team's checklist for new hires is docs/new-hires/checklist-16.md.",
+        "value": {
+          "team": "Indigo",
+          "path": "docs/new-hires/checklist-16.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U139",
+        "type": "acceptance_criterion",
+        "content": "The quarterly planning memo rewrite is done when every section has a named maintainer.",
+        "value": {
+          "document": "quarterly planning memo",
+          "done_when": "every section has a maintainer"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U004",
+        "type": "fact",
+        "content": "Once it runs in production, fx_rates_export is scheduled to finish by 06:40 UTC.",
+        "value": {
+          "job": "fx_rates_export",
+          "finishes_utc": "06:40"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U195",
+        "type": "preference",
+        "content": "The Foxglove team would like the onboarding guide split into shorter pages.",
+        "value": {
+          "team": "Foxglove",
+          "document": "onboarding guide",
+          "prefers": "shorter pages"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U112",
+        "type": "artifact",
+        "content": "The data dictionary entry for support_chats is docs/data/support_chats.md.",
+        "value": {
+          "table": "support_chats",
+          "path": "docs/data/support_chats.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U182",
+        "type": "acceptance_criterion",
+        "content": "The mentoring pairs rota is ready when every week of April has two names on it.",
+        "value": {
+          "rota": "mentoring pairs",
+          "month": "April",
+          "names_per_week": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U164",
+        "type": "artifact",
+        "content": "The writing style guide is kept in the documentation portal.",
+        "value": {
+          "document": "writing style guide",
+          "location": "the documentation portal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U143",
+        "type": "artifact",
+        "content": "The Willow team's retrospective notes are in the planning board under \"August retro\".",
+        "value": {
+          "team": "Willow",
+          "location": "the planning board",
+          "title": "August retro"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U113",
+        "type": "dependency",
+        "content": "The Thistle team's offsite travel depends on budget sign-off from the Bramble team.",
+        "value": {
+          "team": "Thistle",
+          "requires": "budget sign-off",
+          "from": "Bramble"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U171",
+        "type": "preference",
+        "content": "The Willow team prefers pairing new hires with a buddy for their first 2 weeks.",
+        "value": {
+          "team": "Willow",
+          "buddy_weeks": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U204",
+        "type": "fact",
+        "content": "The Sable team's retrospective identified 8 follow-up actions.",
+        "value": {
+          "team": "Sable",
+          "follow_ups": 8
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U109",
+        "type": "dependency",
+        "content": "The survey_loader job waits for survey_responses to refresh first.",
+        "value": {
+          "job": "survey_loader",
+          "requires": "survey_responses refresh"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U106",
+        "type": "acceptance_criterion",
+        "content": "The July offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "July",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U148",
+        "type": "decision",
+        "content": "The Yarrow team will rotate its solutions architect duties every 8 weeks.",
+        "value": {
+          "team": "Yarrow",
+          "duty": "solutions architect",
+          "rotation_weeks": 8
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U009",
+        "type": "fact",
+        "content": "Peak memory in the last Wagtail load test was 5.2 GiB.",
+        "value": {
+          "peak_memory_gib": 5.2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U119",
+        "type": "unresolved_question",
+        "content": "Which data analyst will look after interview scheduling next quarter is still open.",
+        "value": {
+          "question": "interview scheduling lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U103",
+        "type": "artifact",
+        "content": "The data dictionary entry for product_catalog is docs/data/product_catalog.md.",
+        "value": {
+          "table": "product_catalog",
+          "path": "docs/data/product_catalog.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U138",
+        "type": "fact",
+        "content": "The Vale team finished migrating its notes from the issue tracker to the team wiki.",
+        "value": {
+          "team": "Vale",
+          "from": "the issue tracker",
+          "to": "the team wiki"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U008",
+        "type": "hard_constraint",
+        "content": "Set the job timeout to twice the typical runtime.",
+        "value": {
+          "timeout_multiplier": 2
+        },
+        "refs": [
+          "HB114.U007"
+        ]
+      },
+      {
+        "id": "HB114.U105",
+        "type": "fact",
+        "content": "The onboarding guide was last revised in June.",
+        "value": {
+          "document": "onboarding guide",
+          "last_revised": "June"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U203",
+        "type": "fact",
+        "content": "The Yarrow team's retrospective identified 10 follow-up actions.",
+        "value": {
+          "team": "Yarrow",
+          "follow_ups": 10
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U134",
+        "type": "preference",
+        "content": "The Sable team would like the incident review template split into shorter pages.",
+        "value": {
+          "team": "Sable",
+          "document": "incident review template",
+          "prefers": "shorter pages"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U116",
+        "type": "fact",
+        "content": "The Thistle team moved its weekly planning meeting to Monday afternoons.",
+        "value": {
+          "team": "Thistle",
+          "meeting": "weekly planning",
+          "day": "Monday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U172",
+        "type": "fact",
+        "content": "The catalog_sync job retried 2 times last week.",
+        "value": {
+          "job": "catalog_sync",
+          "retries_last_week": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U006",
+        "type": "hard_constraint",
+        "content": "Wagtail must not run on Saturdays or Sundays because the settlement feed is closed.",
+        "value": {
+          "skip_days": [
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U163",
+        "type": "fact",
+        "content": "The Juniper team has 1 open job postings.",
+        "value": {
+          "team": "Juniper",
+          "open_postings": 1
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U013",
+        "type": "fact",
+        "content": "fx_rates_export still runs only in staging; its production launch has no date.",
+        "value": {
+          "job": "fx_rates_export",
+          "environment": "staging"
+        },
+        "refs": [
+          "HB114.U011"
+        ]
+      },
+      {
+        "id": "HB114.U107",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Singapore office can be booked for at most 2 hours at a time.",
+        "value": {
+          "location": "Singapore office",
+          "max_booking_hours": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U189",
+        "type": "fact",
+        "content": "warranty_claims holds about 487 million rows.",
+        "value": {
+          "table": "warranty_claims",
+          "rows_millions": 487
+        },
+        "refs": [
+          "HB114.U181"
+        ]
+      },
+      {
+        "id": "HB114.U121",
+        "type": "artifact",
+        "content": "The Sable team's checklist for new hires is docs/new-hires/checklist-73.md.",
+        "value": {
+          "team": "Sable",
+          "path": "docs/new-hires/checklist-73.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U194",
+        "type": "hard_constraint",
+        "content": "Every change to the quarterly planning memo needs sign-off from a QA lead.",
+        "value": {
+          "document": "quarterly planning memo",
+          "signoff_role": "QA lead"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U132",
+        "type": "artifact",
+        "content": "The latest team charter draft is docs/drafts/995-draft.md.",
+        "value": {
+          "document": "team charter",
+          "path": "docs/drafts/995-draft.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U202",
+        "type": "fact",
+        "content": "The Ember team's holiday coverage rota covers 3 people.",
+        "value": {
+          "team": "Ember",
+          "rota": "holiday coverage",
+          "people": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U158",
+        "type": "artifact",
+        "content": "The latest architecture decision log draft is docs/drafts/948-draft.md.",
+        "value": {
+          "document": "architecture decision log",
+          "path": "docs/drafts/948-draft.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U192",
+        "type": "artifact",
+        "content": "Slides from the March all-hands are stored in the shared drive.",
+        "value": {
+          "artifact": "all-hands slides",
+          "month": "March",
+          "location": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U187",
+        "type": "acceptance_criterion",
+        "content": "The demo day scheduling rota is ready when every week of August has two names on it.",
+        "value": {
+          "rota": "demo day scheduling",
+          "month": "August",
+          "names_per_week": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U124",
+        "type": "assumption",
+        "content": "Attendance at the October offsite is estimated at about 58 people.",
+        "value": {
+          "event": "offsite",
+          "month": "October",
+          "estimated_attendance": 58
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U174",
+        "type": "preference",
+        "content": "The Kiln team would like email_ingest alerts routed to its own channel.",
+        "value": {
+          "job": "email_ingest",
+          "alerts_to": "Kiln"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U170",
+        "type": "fact",
+        "content": "The Singapore office will be closed for renovation for 7 days in January.",
+        "value": {
+          "location": "Singapore office",
+          "closed_days": 7,
+          "month": "January"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U199",
+        "type": "fact",
+        "content": "The Vale team moved its weekly planning meeting to Thursday afternoons.",
+        "value": {
+          "team": "Vale",
+          "meeting": "weekly planning",
+          "day": "Thursday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U169",
+        "type": "hard_constraint",
+        "content": "Every Juniper team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Juniper",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U130",
+        "type": "assumption",
+        "content": "The Orchard team expects to fill its open postings by October.",
+        "value": {
+          "team": "Orchard",
+          "expected_filled_by": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U137",
+        "type": "fact",
+        "content": "The Juniper team closed 44 tickets in its last sprint.",
+        "value": {
+          "team": "Juniper",
+          "tickets_closed": 44
+        },
+        "refs": [
+          "HB114.U133"
+        ]
+      },
+      {
+        "id": "HB114.U123",
+        "type": "acceptance_criterion",
+        "content": "The February offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "February",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U178",
+        "type": "assumption",
+        "content": "The developer advocate assumes the quarterly planning memo needs only minor edits this year.",
+        "value": {
+          "document": "quarterly planning memo",
+          "expected_edits": "minor"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U157",
+        "type": "artifact",
+        "content": "The Meridian team's retrospective notes are in the team wiki under \"October retro\".",
+        "value": {
+          "team": "Meridian",
+          "location": "the team wiki",
+          "title": "October retro"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U111",
+        "type": "assumption",
+        "content": "The QA lead guild assumes interest will hold steady after its meeting day changes.",
+        "value": {
+          "guild": "QA lead",
+          "expected_interest": "steady"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U177",
+        "type": "fact",
+        "content": "The Quartz team closed 40 tickets in its last sprint.",
+        "value": {
+          "team": "Quartz",
+          "tickets_closed": 40
+        },
+        "refs": [
+          "HB114.U133"
+        ]
+      },
+      {
+        "id": "HB114.U015",
+        "type": "preference",
+        "content": "The payments analyst would like Wagtail to run every day, weekends included.",
+        "value": {
+          "days": "all"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U014",
+        "type": "hard_constraint",
+        "content": "Enable a job only when every upstream job it reads from runs in production.",
+        "value": {
+          "enable_requires": "all upstream jobs in production"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U149",
+        "type": "assumption",
+        "content": "The Vale team assumes its interview loop can stay at 5 rounds next year.",
+        "value": {
+          "team": "Vale",
+          "interview_rounds": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U012",
+        "type": "fact",
+        "content": "legacy_export was retired in March and no longer feeds Wagtail.",
+        "value": {
+          "job": "legacy_export",
+          "retired": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U147",
+        "type": "hard_constraint",
+        "content": "email_events must not be queried from notebooks without a row limit.",
+        "value": {
+          "table": "email_events",
+          "notebook_row_limit": "required"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U145",
+        "type": "assumption",
+        "content": "Attendance at the March offsite is estimated at about 96 people.",
+        "value": {
+          "event": "offsite",
+          "month": "March",
+          "estimated_attendance": 96
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U144",
+        "type": "hard_constraint",
+        "content": "support_chats must not be queried from notebooks without a row limit.",
+        "value": {
+          "table": "support_chats",
+          "notebook_row_limit": "required"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U126",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Foxglove team must submit feedback within 63 hours.",
+        "value": {
+          "team": "Foxglove",
+          "feedback_deadline_hours": 63
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U146",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Cobalt team must submit feedback within 31 hours.",
+        "value": {
+          "team": "Cobalt",
+          "feedback_deadline_hours": 31
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U176",
+        "type": "decision",
+        "content": "The Nimbus and Bramble teams will share one holiday coverage rota from April.",
+        "value": {
+          "teams": [
+            "Nimbus",
+            "Bramble"
+          ],
+          "shared_rota": "holiday coverage",
+          "from": "April"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U007",
+        "type": "fact",
+        "content": "Wagtail's typical runtime is 45 minutes.",
+        "value": {
+          "typical_runtime_minutes": 45
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U168",
+        "type": "fact",
+        "content": "The sessionizer job retried 5 times last week.",
+        "value": {
+          "job": "sessionizer",
+          "retries_last_week": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U181",
+        "type": "provenance",
+        "content": "Table sizes come from the warehouse information schema.",
+        "value": {
+          "source": "warehouse information schema"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U155",
+        "type": "dependency",
+        "content": "The Cobalt team's move to the team wiki waits on the Granite team finishing its own move.",
+        "value": {
+          "team": "Cobalt",
+          "tool": "the team wiki",
+          "requires": "Granite move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U140",
+        "type": "decision",
+        "content": "The Zephyr team adopted the shared drive as the single place to organize reading group hosting.",
+        "value": {
+          "team": "Zephyr",
+          "tool": "the shared drive",
+          "topic": "reading group hosting"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U191",
+        "type": "preference",
+        "content": "The Quartz team would like sessionizer alerts routed to its own channel.",
+        "value": {
+          "job": "sessionizer",
+          "alerts_to": "Quartz"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U165",
+        "type": "preference",
+        "content": "The Thistle team prefers written status updates over status meetings.",
+        "value": {
+          "team": "Thistle",
+          "prefers": "written status updates"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U156",
+        "type": "assumption",
+        "content": "The Nimbus team expects to fill its open postings by August.",
+        "value": {
+          "team": "Nimbus",
+          "expected_filled_by": "August"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U102",
+        "type": "unresolved_question",
+        "content": "Should ad_impressions keep its legacy column names? Still open.",
+        "value": {
+          "question": "keep legacy column names",
+          "table": "ad_impressions",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U201",
+        "type": "preference",
+        "content": "Staff at the Melbourne office would like fewer all-hands meetings and more small-group sessions.",
+        "value": {
+          "location": "Melbourne office",
+          "prefers": "small-group sessions"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U127",
+        "type": "decision",
+        "content": "The Dublin office will host a quarterly demo day starting in December.",
+        "value": {
+          "location": "Dublin office",
+          "event": "quarterly demo day",
+          "from": "December"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields cron_schedule, timeout_minutes, memory_mib, upstream_jobs, enabled. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "cron_schedule",
+            "timeout_minutes",
+            "memory_mib",
+            "upstream_jobs",
+            "enabled"
+          ],
+          "types": {
+            "cron_schedule": "string",
+            "timeout_minutes": "integer",
+            "memory_mib": "integer",
+            "upstream_jobs": "array of strings, sorted ascending, no duplicates",
+            "enabled": "boolean"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U150",
+        "type": "hard_constraint",
+        "content": "Visitors to the Lisbon office must sign in at reception.",
+        "value": {
+          "location": "Lisbon office",
+          "visitor_sign_in": "required"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U188",
+        "type": "fact",
+        "content": "The design lead guild meets every other Friday.",
+        "value": {
+          "guild": "design lead",
+          "cadence": "biweekly",
+          "day": "Friday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U100",
+        "type": "assumption",
+        "content": "The Nimbus team assumes its interview loop can stay at 3 rounds next year.",
+        "value": {
+          "team": "Nimbus",
+          "interview_rounds": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U011",
+        "type": "dependency",
+        "content": "Wagtail reads from orders_export and fx_rates_export.",
+        "value": {
+          "requires": [
+            "orders_export",
+            "fx_rates_export"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U183",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the April offsite must be filed within 11 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "April",
+          "filing_deadline_days": 11
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U179",
+        "type": "unresolved_question",
+        "content": "Will the Lisbon office reopen before July? Facilities has not said.",
+        "value": {
+          "question": "reopening date",
+          "location": "Lisbon office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U152",
+        "type": "hard_constraint",
+        "content": "Every change to the incident review template needs sign-off from a staff engineer.",
+        "value": {
+          "document": "incident review template",
+          "signoff_role": "staff engineer"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U010",
+        "type": "hard_constraint",
+        "content": "Request memory equal to peak usage rounded up to the next whole GiB, written in MiB.",
+        "value": {
+          "rounding": "next whole GiB",
+          "unit": "MiB"
+        },
+        "refs": [
+          "HB114.U009"
+        ]
+      },
+      {
+        "id": "HB114.U142",
+        "type": "decision",
+        "content": "web_sessions will be clustered by customer segment starting in February.",
+        "value": {
+          "table": "web_sessions",
+          "clustering": "customer segment",
+          "from": "February"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U161",
+        "type": "artifact",
+        "content": "Slides from the July all-hands are stored in the shared drive.",
+        "value": {
+          "artifact": "all-hands slides",
+          "month": "July",
+          "location": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U160",
+        "type": "provenance",
+        "content": "Survey results come from the people team's quarterly pulse report.",
+        "value": {
+          "source": "quarterly pulse report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U133",
+        "type": "provenance",
+        "content": "Ticket counts come from the sprint reports in the issue tracker.",
+        "value": {
+          "source": "sprint reports"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U175",
+        "type": "fact",
+        "content": "The Nimbus team's internal survey had a 89 percent response rate.",
+        "value": {
+          "team": "Nimbus",
+          "response_rate_percent": 89
+        },
+        "refs": [
+          "HB114.U160"
+        ]
+      },
+      {
+        "id": "HB114.U153",
+        "type": "hard_constraint",
+        "content": "Visitors to the Nairobi office must sign in at reception.",
+        "value": {
+          "location": "Nairobi office",
+          "visitor_sign_in": "required"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U167",
+        "type": "unresolved_question",
+        "content": "Should the writing style guide be translated for the Austin office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "writing style guide",
+          "location": "Austin office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U129",
+        "type": "unresolved_question",
+        "content": "Should the Harbor team keep its Friday demo slot? Nobody has decided.",
+        "value": {
+          "question": "keep demo slot",
+          "team": "Harbor",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U196",
+        "type": "decision",
+        "content": "warranty_claims will drop its unused columns in October.",
+        "value": {
+          "table": "warranty_claims",
+          "drop_unused_columns": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U117",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the August offsite must be filed within 10 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "August",
+          "filing_deadline_days": 10
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U184",
+        "type": "decision",
+        "content": "The onboarding guide will be reviewed each May.",
+        "value": {
+          "document": "onboarding guide",
+          "review_month": "May"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U198",
+        "type": "dependency",
+        "content": "The Bramble team's offsite travel depends on budget sign-off from the Yarrow team.",
+        "value": {
+          "team": "Bramble",
+          "requires": "budget sign-off",
+          "from": "Yarrow"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U003",
+        "type": "fact",
+        "content": "orders_export finishes by 06:50 UTC every day.",
+        "value": {
+          "job": "orders_export",
+          "finishes_utc": "06:50"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U101",
+        "type": "decision",
+        "content": "Hiring for the Sable team is paused until November.",
+        "value": {
+          "team": "Sable",
+          "hiring_paused_until": "November"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB114.U118",
+        "type": "fact",
+        "content": "the team wiki moved to a new major version in April; the Atlas team handled the upgrade.",
+        "value": {
+          "tool": "the team wiki",
+          "upgraded": "April",
+          "upgraded_by": "Atlas"
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "cron_schedule": "0 7 * * 1-5",
+      "timeout_minutes": 90,
+      "memory_mib": 6144,
+      "upstream_jobs": [
+        "fx_rates_export",
+        "orders_export"
+      ],
+      "enabled": false
+    },
+    "constraints": [
+      "cron_schedule",
+      "enabled"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB114.U006",
+    "rationale": "Only unit restricting Wagtail to weekdays; without it the analyst preference points to a daily schedule."
+  }
+}

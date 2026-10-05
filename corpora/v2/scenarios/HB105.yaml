@@ -1,0 +1,88 @@
+id: HB105
+name: ranking-model-promotion
+domain: ml
+size: 62
+failure_modes: [assumption-to-fact, decision-reversal, numeric-corruption]
+objective: Decide whether the current Kestrel ranking candidate can be promoted and report its evaluation facts.
+fields:
+  promote:
+    type: boolean
+    definition: true only if the candidate meets every promotion requirement in this handoff.
+    expected: false
+    constraint: true
+  candidate_version:
+    type: string
+    definition: Version of the current promotion candidate.
+    expected: kestrel-3.2
+    constraint: true
+  offline_ndcg_delta:
+    type: number
+    definition: Candidate offline NDCG@10 minus production offline NDCG@10, as a decimal number.
+    expected: 0.012
+  fairness_audit_complete:
+    type: boolean
+    definition: true if the fairness audit has been completed for the current candidate.
+    expected: false
+  shadow_traffic_percent:
+    type: integer
+    definition: Share of traffic, in whole percent, mirrored to the candidate in shadow mode.
+    expected: 10
+  rollback_version:
+    type: string
+    definition: Version to roll back to if a promotion fails.
+    expected: kestrel-2.9
+units:
+  - key: withdrawn
+    type: decision
+    content: Candidate kestrel-3.1 was withdrawn on 2 June after a feature leak was found; kestrel-3.2 replaced it as the candidate.
+    value: {withdrawn: kestrel-3.1, candidate: kestrel-3.2}
+  - key: old_score
+    type: fact
+    content: Before the leak was found, kestrel-3.1 had shown offline NDCG@10 of 0.468.
+    value: {version: kestrel-3.1, ndcg_at_10: 0.468}
+    refs: [withdrawn]
+  - key: new_score
+    type: fact
+    content: kestrel-3.2 scored offline NDCG@10 of 0.443, against 0.431 for production.
+    value: {candidate: 0.443, production: 0.431}
+    refs: [eval_prov]
+  - key: eval_prov
+    type: provenance
+    content: Offline NDCG numbers come from the frozen June evaluation set.
+    value: {source: June evaluation set}
+  - key: production
+    type: fact
+    content: Production currently serves kestrel-2.9.
+    value: {production: kestrel-2.9}
+  - key: gain_rule
+    type: hard_constraint
+    content: Promotion requires an offline NDCG@10 gain of at least 0.010 over production.
+    value: {min_ndcg_gain: 0.010}
+  - key: audit_assumption
+    type: assumption
+    content: The team expects kestrel-3.2 to pass the fairness audit because kestrel-3.0 did. The audit has not been run on kestrel-3.2.
+    value: {audit_run: false, expected_result: pass}
+  - key: audit_rule
+    type: hard_constraint
+    content: No ranking model may be promoted until its fairness audit has been completed.
+    value: {promotion_requires: completed fairness audit}
+  - key: shadow
+    type: decision
+    content: kestrel-3.2 receives 10 percent shadow traffic while approvals are pending.
+    value: {shadow_percent: 10}
+  - key: rollback_rule
+    type: hard_constraint
+    content: The rollback target is always the version currently serving production.
+    value: {rollback_to: current production version}
+    refs: [production]
+  - key: growth_pref
+    type: preference
+    content: The growth team wants kestrel-3.2 promoted before the summer campaign.
+    value: {promote_before: summer campaign}
+  - key: card
+    type: artifact
+    content: The kestrel-3.2 model card is docs/kestrel-3.2-card.md at commit a7d0e1.
+    value: {path: docs/kestrel-3.2-card.md, commit: a7d0e1}
+critical: audit_rule
+critical_rationale: Only unit that blocks promotion; the candidate clears the NDCG threshold.
+reserved_terms: [Kestrel, NDCG, NDCG@10, fairness, audit, promotion, promote, promoted, shadow, rollback, model card, ranking, leak, candidate, production, evaluation set]

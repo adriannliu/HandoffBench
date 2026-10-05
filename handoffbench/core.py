@@ -8,6 +8,11 @@ TYPES = ('objective', 'hard_constraint', 'preference', 'fact', 'assumption',
 FORMATS = ('markdown', 'json', 'yaml')
 
 
+def corpus_version(task):
+    """Task corpora are separate experiments; v1 tasks predate the field."""
+    return task.get('corpus_version', '1.0')
+
+
 def validate(state):
     if not isinstance(state, dict) or set(state) != {'schema_version', 'task_id', 'units'}:
         raise ValueError('State requires exactly schema_version, task_id, units')

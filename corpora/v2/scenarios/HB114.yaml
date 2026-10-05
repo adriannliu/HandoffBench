@@ -1,0 +1,89 @@
+id: HB114
+name: batch-job-schedule
+domain: data
+size: 120
+failure_modes: [numeric-corruption, dependency-loss, buried-constraint]
+objective: Configure the Wagtail settlement batch job's schedule and resources.
+fields:
+  cron_schedule:
+    type: string
+    definition: Five-field cron expression in UTC with numeric fields only (minute hour day-of-month month day-of-week), weekdays written as 1-5.
+    expected: "0 7 * * 1-5"
+    constraint: true
+  timeout_minutes:
+    type: integer
+    definition: Job timeout in minutes, set by the timeout rule in this handoff.
+    expected: 90
+  memory_mib:
+    type: integer
+    definition: Memory request in MiB, set by the memory rule in this handoff.
+    expected: 6144
+  upstream_jobs:
+    type: array<string>
+    definition: Upstream jobs Wagtail reads from, sorted ascending, no duplicates.
+    expected: [fx_rates_export, orders_export]
+  enabled:
+    type: boolean
+    definition: true only if Wagtail may be enabled now under the rules in this handoff.
+    expected: false
+    constraint: true
+units:
+  - key: orders_done
+    type: fact
+    content: orders_export finishes by 06:50 UTC every day.
+    value: {job: orders_export, finishes_utc: "06:50"}
+  - key: fx_done
+    type: fact
+    content: Once it runs in production, fx_rates_export is scheduled to finish by 06:40 UTC.
+    value: {job: fx_rates_export, finishes_utc: "06:40"}
+  - key: start_rule
+    type: hard_constraint
+    content: Wagtail must start 10 minutes after the latest finish time among its upstream jobs.
+    value: {start_offset_minutes: 10, after: latest upstream finish}
+    refs: [upstream]
+  - key: weekend_rule
+    type: hard_constraint
+    content: Wagtail must not run on Saturdays or Sundays because the settlement feed is closed.
+    value: {skip_days: [Saturday, Sunday]}
+  - key: runtime
+    type: fact
+    content: Wagtail's typical runtime is 45 minutes.
+    value: {typical_runtime_minutes: 45}
+  - key: timeout_rule
+    type: hard_constraint
+    content: Set the job timeout to twice the typical runtime.
+    value: {timeout_multiplier: 2}
+    refs: [runtime]
+  - key: peak_mem
+    type: fact
+    content: Peak memory in the last Wagtail load test was 5.2 GiB.
+    value: {peak_memory_gib: 5.2}
+  - key: memory_rule
+    type: hard_constraint
+    content: Request memory equal to peak usage rounded up to the next whole GiB, written in MiB.
+    value: {rounding: next whole GiB, unit: MiB}
+    refs: [peak_mem]
+  - key: upstream
+    type: dependency
+    content: Wagtail reads from orders_export and fx_rates_export.
+    value: {requires: [orders_export, fx_rates_export]}
+  - key: legacy
+    type: fact
+    content: legacy_export was retired in March and no longer feeds Wagtail.
+    value: {job: legacy_export, retired: true}
+  - key: fx_staging
+    type: fact
+    content: fx_rates_export still runs only in staging; its production launch has no date.
+    value: {job: fx_rates_export, environment: staging}
+    refs: [upstream]
+  - key: enable_rule
+    type: hard_constraint
+    content: Enable a job only when every upstream job it reads from runs in production.
+    value: {enable_requires: all upstream jobs in production}
+  - key: analyst_pref
+    type: preference
+    content: The payments analyst would like Wagtail to run every day, weekends included.
+    value: {days: all}
+critical: weekend_rule
+critical_rationale: Only unit restricting Wagtail to weekdays; without it the analyst preference points to a daily schedule.
+reserved_terms: [Wagtail, cron, schedule, export, orders_export, fx_rates_export, legacy_export, weekend, weekends, weekday, weekdays, Saturday, Sunday, memory, GiB, MiB, timeout, runtime, settlement, staging, production, upstream, load test, payments]

@@ -1,0 +1,75 @@
+id: HB116
+name: active-users-metric
+domain: data
+size: 115
+failure_modes: [artifact-identity, decision-reversal, assumption-to-fact]
+objective: Report the current definition and publication status of the Sparrow active-users metric.
+fields:
+  active_window_days:
+    type: integer
+    definition: Length, in days, of the window that currently defines a Sparrow active user.
+    expected: 28
+    constraint: true
+  dashboard_id:
+    type: string
+    definition: Identifier of the current Sparrow dashboard.
+    expected: DB-2207
+  query_path:
+    type: string
+    definition: Path of the query that computes the current metric definition.
+    expected: metrics/sparrow_active_users_v3.sql
+  exclude_internal_accounts:
+    type: boolean
+    definition: true if internal staff accounts are excluded from the metric.
+    expected: true
+  bot_filter_validated:
+    type: boolean
+    definition: true if the bot filter has been validated against labeled traffic.
+    expected: false
+  publish_metric:
+    type: boolean
+    definition: true only if the metric may be published now under the rules in this handoff.
+    expected: false
+    constraint: true
+units:
+  - key: first_def
+    type: decision
+    content: On 4 May the metrics council defined a Sparrow active user over a 7-day window.
+    value: {window_days: 7, decided: "2026-05-04"}
+  - key: new_def
+    type: decision
+    content: On 19 May the metrics council replaced that definition with a 28-day window to smooth weekly seasonality.
+    value: {window_days: 28, decided: "2026-05-19"}
+    refs: [first_def]
+  - key: dashboard
+    type: artifact
+    content: Dashboard DB-2207 is the current Sparrow dashboard; DB-1980 was retired in April.
+    value: {current: DB-2207, retired: DB-1980}
+  - key: query
+    type: artifact
+    content: The metric query is metrics/sparrow_active_users_v3.sql. The older metrics/sparrow_active_users_v2.sql still uses the 7-day window.
+    value: {current: metrics/sparrow_active_users_v3.sql, outdated: metrics/sparrow_active_users_v2.sql}
+    refs: [new_def]
+  - key: internal_rule
+    type: hard_constraint
+    content: Internal staff accounts are excluded from every customer metric.
+    value: {exclude: internal staff accounts}
+  - key: bot_assumption
+    type: assumption
+    content: The data team believes the new bot filter removes all crawler traffic. Nobody has validated it against labeled traffic.
+    value: {bot_filter_validated: false, belief: removes all crawlers}
+  - key: publish_rule
+    type: hard_constraint
+    content: A metric may be published only after its bot filter has been validated against labeled traffic.
+    value: {publish_requires: validated bot filter}
+  - key: exec_pref
+    type: preference
+    content: The executive team wants the metric published this week.
+    value: {publish: this week}
+  - key: source
+    type: provenance
+    content: Metric definitions are recorded in the metrics council minutes.
+    value: {source: metrics council minutes}
+critical: new_def
+critical_rationale: Only unit moving the window from 7 to 28 days.
+reserved_terms: [Sparrow, active user, active users, active-users, dashboard, DB-2207, DB-1980, bot, crawler, internal staff, metric, metrics, metrics council, window, publish, published, seasonality, labeled traffic, query]

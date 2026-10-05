@@ -1,0 +1,90 @@
+id: HB118
+name: checkout-accessibility-gate
+domain: product
+size: 125
+failure_modes: [lost-open-question, buried-constraint, conflicting-evidence]
+objective: Decide whether the Linnet checkout redesign can ship and report its accessibility status.
+fields:
+  ship_redesign:
+    type: boolean
+    definition: true only if the redesign meets every shipping requirement in this handoff.
+    expected: false
+    constraint: true
+  wcag_level:
+    type: string
+    allowed: [A, AA, AAA]
+    definition: WCAG 2.2 conformance level the redesign is required to meet.
+    expected: AA
+  min_contrast_ratio:
+    type: number
+    definition: Minimum contrast ratio required for normal-size text, written as N for a ratio of N to 1.
+    expected: 4.5
+  failing_checks:
+    type: array<string>
+    allowed: [color_contrast, focus_order, form_labels]
+    definition: Accessibility checks the redesign currently fails once disagreements are resolved by the rules in this handoff, sorted ascending, no duplicates.
+    expected: [focus_order]
+    constraint: true
+  screen_reader_status:
+    type: string
+    allowed: [passed, failed, not_tested]
+    definition: Status of screen reader testing on the redesign.
+    expected: not_tested
+  experiment_flag:
+    type: string
+    definition: Flag that controls the current redesign.
+    expected: linnet_checkout_v3
+units:
+  - key: level_rule
+    type: hard_constraint
+    content: Checkout changes must meet WCAG 2.2 level AA before shipping.
+    value: {required_level: AA}
+  - key: aaa_pref
+    type: preference
+    content: The design team would like to reach AAA eventually.
+    value: {aspiration: AAA}
+  - key: contrast_rule
+    type: hard_constraint
+    content: Normal-size text must have a contrast ratio of at least 4.5 to 1.
+    value: {min_ratio: 4.5}
+  - key: automated
+    type: fact
+    content: Automated audit A-51 reports that the redesigned checkout passes the focus order check (focus_order).
+    value: {audit: A-51, focus_order: pass}
+  - key: manual
+    type: fact
+    content: Manual keyboard testing on 2 September found that focus order skips the promo-code field.
+    value: {focus_order: fail, method: manual keyboard testing}
+  - key: manual_wins
+    type: hard_constraint
+    content: When an automated audit and manual testing disagree, the manual result stands.
+    value: {conflict_resolution: manual result}
+  - key: others_pass
+    type: fact
+    content: The color contrast (color_contrast) and form label (form_labels) checks passed both automated and manual testing.
+    value: {color_contrast: pass, form_labels: pass}
+  - key: sr_question
+    type: unresolved_question
+    content: Screen reader testing was scheduled, but the tester's availability is unconfirmed and the test has not happened.
+    value: {screen_reader: not_tested}
+  - key: sr_rule
+    type: hard_constraint
+    content: Shipping a checkout change requires a passed screen reader test.
+    value: {ship_requires: passed screen reader test}
+    refs: [sr_question]
+  - key: pass_rule
+    type: hard_constraint
+    content: Shipping a checkout change requires every accessibility check to pass.
+    value: {ship_requires: all checks passing}
+    refs: [manual_wins]
+  - key: flag
+    type: artifact
+    content: The redesign is behind flag linnet_checkout_v3; linnet_checkout_v2 was the previous experiment.
+    value: {current: linnet_checkout_v3, previous: linnet_checkout_v2}
+  - key: growth_pref
+    type: preference
+    content: The growth team wants to ship the redesign before the holiday season.
+    value: {ship_before: holiday season}
+critical: manual_wins
+critical_rationale: Only unit resolving the automated-versus-manual conflict in favor of the manual focus-order failure.
+reserved_terms: [Linnet, checkout, WCAG, AA, AAA, contrast, focus order, focus_order, screen reader, keyboard, accessibility, audit, A-51, promo-code, redesign, redesigned, linnet_checkout_v2, linnet_checkout_v3, form label, form_labels, color_contrast, holiday season, design team, ship, shipping]

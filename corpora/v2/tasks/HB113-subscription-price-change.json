@@ -1,0 +1,854 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "decision-reversal",
+    "numeric-corruption",
+    "lost-open-question"
+  ],
+  "domain": "product",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "subscription-price-change"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB113",
+    "units": [
+      {
+        "id": "HB113.U001",
+        "type": "objective",
+        "content": "Finalize the Heath subscription price change and whether its announcement can go out as scheduled.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "monthly_price_cents": {
+              "type": "integer",
+              "definition": "New monthly Heath price in US cents."
+            },
+            "annual_price_cents": {
+              "type": "integer",
+              "definition": "New annual Heath price in US cents, set by the annual pricing rule."
+            },
+            "effective_date": {
+              "type": "string",
+              "definition": "Earliest effective date for the new price that satisfies every rule in this handoff, as YYYY-MM-DD."
+            },
+            "grandfather_existing": {
+              "type": "boolean",
+              "definition": "true if existing subscribers keep their current price for a period."
+            },
+            "comms_ready": {
+              "type": "boolean",
+              "definition": "true only if the announcement may be sent as scheduled under the rules in this handoff."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U119",
+        "type": "artifact",
+        "content": "The Nimbus team's retrospective notes are in the shared drive under \"December retro\".",
+        "value": {
+          "team": "Nimbus",
+          "location": "the shared drive",
+          "title": "December retro"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U156",
+        "type": "fact",
+        "content": "The hiring rubric was last revised in July.",
+        "value": {
+          "document": "hiring rubric",
+          "last_revised": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields monthly_price_cents, annual_price_cents, effective_date, grandfather_existing, comms_ready. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "monthly_price_cents",
+            "annual_price_cents",
+            "effective_date",
+            "grandfather_existing",
+            "comms_ready"
+          ],
+          "types": {
+            "monthly_price_cents": "integer",
+            "annual_price_cents": "integer",
+            "effective_date": "string",
+            "grandfather_existing": "boolean",
+            "comms_ready": "boolean"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U145",
+        "type": "decision",
+        "content": "The Toronto office will host a quarterly demo day starting in June.",
+        "value": {
+          "location": "Toronto office",
+          "event": "quarterly demo day",
+          "from": "June"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U012",
+        "type": "hard_constraint",
+        "content": "Announcement copy requires legal review before it is sent.",
+        "value": {
+          "send_requires": "legal review"
+        },
+        "refs": [
+          "HB113.U011"
+        ]
+      },
+      {
+        "id": "HB113.U003",
+        "type": "decision",
+        "content": "On 1 October the pricing committee set the new Heath monthly price at 14.99 US dollars.",
+        "value": {
+          "monthly_usd": 14.99,
+          "decided": "2026-10-01"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U129",
+        "type": "provenance",
+        "content": "Attendance figures come from the calendar tool's RSVP export.",
+        "value": {
+          "source": "calendar RSVP export",
+          "covers": "attendance"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U148",
+        "type": "decision",
+        "content": "The Melbourne office will host a quarterly demo day starting in November.",
+        "value": {
+          "location": "Melbourne office",
+          "event": "quarterly demo day",
+          "from": "November"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U116",
+        "type": "fact",
+        "content": "the issue tracker moved to a new major version in March; the Vale team handled the upgrade.",
+        "value": {
+          "tool": "the issue tracker",
+          "upgraded": "March",
+          "upgraded_by": "Vale"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U108",
+        "type": "preference",
+        "content": "Staff at the Dublin office would like fewer all-hands meetings and more small-group sessions.",
+        "value": {
+          "location": "Dublin office",
+          "prefers": "small-group sessions"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U133",
+        "type": "assumption",
+        "content": "The staff engineer guild assumes interest will hold steady after its meeting day changes.",
+        "value": {
+          "guild": "staff engineer",
+          "expected_interest": "steady"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U136",
+        "type": "fact",
+        "content": "The Ember team's retrospective identified 8 follow-up actions.",
+        "value": {
+          "team": "Ember",
+          "follow_ups": 8
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U132",
+        "type": "artifact",
+        "content": "The Vale team's retrospective notes are in the documentation portal under \"September retro\".",
+        "value": {
+          "team": "Vale",
+          "location": "the documentation portal",
+          "title": "September retro"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U113",
+        "type": "fact",
+        "content": "The Orchard team's internal survey had a 74 percent response rate.",
+        "value": {
+          "team": "Orchard",
+          "response_rate_percent": 74
+        },
+        "refs": [
+          "HB113.U104"
+        ]
+      },
+      {
+        "id": "HB113.U106",
+        "type": "artifact",
+        "content": "Designs for bulk export are in the design tool under the Atlas project.",
+        "value": {
+          "feature": "bulk export",
+          "location": "design tool",
+          "project": "Atlas"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U114",
+        "type": "dependency",
+        "content": "The Nimbus team's offsite travel depends on budget sign-off from the Indigo team.",
+        "value": {
+          "team": "Nimbus",
+          "requires": "budget sign-off",
+          "from": "Indigo"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U109",
+        "type": "decision",
+        "content": "The Foxglove team adopted the planning board as the single place to organize desk booking.",
+        "value": {
+          "team": "Foxglove",
+          "tool": "the planning board",
+          "topic": "desk booking"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U154",
+        "type": "assumption",
+        "content": "The program manager assumes the team charter needs only minor edits this year.",
+        "value": {
+          "document": "team charter",
+          "expected_edits": "minor"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U143",
+        "type": "assumption",
+        "content": "The design lead guild assumes interest will hold steady after its meeting day changes.",
+        "value": {
+          "guild": "design lead",
+          "expected_interest": "steady"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U142",
+        "type": "provenance",
+        "content": "Usage numbers come from the product analytics warehouse.",
+        "value": {
+          "source": "product analytics warehouse"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U008",
+        "type": "decision",
+        "content": "Product proposed 1 December 2026 as the effective date.",
+        "value": {
+          "proposed_effective": "2026-12-01",
+          "status": "proposal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U141",
+        "type": "dependency",
+        "content": "usage alerts on the web app waits on the new settings API.",
+        "value": {
+          "feature": "usage alerts",
+          "surface": "web app",
+          "requires": "settings API"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U131",
+        "type": "unresolved_question",
+        "content": "Who will host the May reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "May",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U134",
+        "type": "dependency",
+        "content": "saved searches on the iOS app waits on the new settings API.",
+        "value": {
+          "feature": "saved searches",
+          "surface": "iOS app",
+          "requires": "settings API"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U157",
+        "type": "dependency",
+        "content": "The February demo day depends on the Austin office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "February",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U138",
+        "type": "hard_constraint",
+        "content": "Every change to the architecture decision log needs sign-off from a technical writer.",
+        "value": {
+          "document": "architecture decision log",
+          "signoff_role": "technical writer"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U120",
+        "type": "preference",
+        "content": "The Yarrow team prefers pairing new hires with a buddy for their first 5 weeks.",
+        "value": {
+          "team": "Yarrow",
+          "buddy_weeks": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U147",
+        "type": "decision",
+        "content": "The Nimbus and Willow teams will share one reading group hosting rota from July.",
+        "value": {
+          "teams": [
+            "Nimbus",
+            "Willow"
+          ],
+          "shared_rota": "reading group hosting",
+          "from": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U161",
+        "type": "assumption",
+        "content": "The Yarrow team expects the Nairobi office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Nairobi office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U150",
+        "type": "preference",
+        "content": "The design lead would rather hold the June demo day at the Toronto office.",
+        "value": {
+          "event": "demo day",
+          "month": "June",
+          "preferred_location": "Toronto office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U110",
+        "type": "unresolved_question",
+        "content": "Should the Willow team keep its Friday demo slot? Nobody has decided.",
+        "value": {
+          "question": "keep demo slot",
+          "team": "Willow",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U111",
+        "type": "unresolved_question",
+        "content": "Which engineering manager will look after documentation upkeep next quarter is still open.",
+        "value": {
+          "question": "documentation upkeep lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U009",
+        "type": "hard_constraint",
+        "content": "Annual Heath plans are priced at exactly ten times the monthly price.",
+        "value": {
+          "annual_multiplier": 10
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U152",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Orchard team must submit feedback within 69 hours.",
+        "value": {
+          "team": "Orchard",
+          "feedback_deadline_hours": 69
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U126",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the February offsite must be filed within 12 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "February",
+          "filing_deadline_days": 12
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U123",
+        "type": "fact",
+        "content": "The Harbor team moved its weekly planning meeting to Monday afternoons.",
+        "value": {
+          "team": "Harbor",
+          "meeting": "weekly planning",
+          "day": "Monday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U013",
+        "type": "fact",
+        "content": "The current Heath monthly price is 9.99 US dollars, so the change is an increase.",
+        "value": {
+          "current_monthly_usd": 9.99
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U130",
+        "type": "fact",
+        "content": "keyboard shortcuts has a 28 percent opt-out rate on the iOS app.",
+        "value": {
+          "feature": "keyboard shortcuts",
+          "surface": "iOS app",
+          "opt_out_percent": 28
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U159",
+        "type": "artifact",
+        "content": "The Indigo team's checklist for new hires is docs/new-hires/checklist-17.md.",
+        "value": {
+          "team": "Indigo",
+          "path": "docs/new-hires/checklist-17.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U135",
+        "type": "decision",
+        "content": "The August offsite will be held at the Lisbon office.",
+        "value": {
+          "event": "offsite",
+          "month": "August",
+          "location": "Lisbon office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U107",
+        "type": "unresolved_question",
+        "content": "Which technical writer will look after mentoring pairs next quarter is still open.",
+        "value": {
+          "question": "mentoring pairs lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U100",
+        "type": "preference",
+        "content": "The Indigo team prefers written status updates over status meetings.",
+        "value": {
+          "team": "Indigo",
+          "prefers": "written status updates"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U104",
+        "type": "provenance",
+        "content": "Survey results come from the people team's quarterly pulse report.",
+        "value": {
+          "source": "quarterly pulse report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U155",
+        "type": "fact",
+        "content": "The Harbor team published 9 internal blog posts this quarter.",
+        "value": {
+          "team": "Harbor",
+          "posts": 9
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U121",
+        "type": "acceptance_criterion",
+        "content": "The architecture decision log rewrite is done when every section has a named maintainer.",
+        "value": {
+          "document": "architecture decision log",
+          "done_when": "every section has a maintainer"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U137",
+        "type": "preference",
+        "content": "Several engineers on the Nimbus team prefer to keep Monday free of meetings.",
+        "value": {
+          "team": "Nimbus",
+          "meeting_free_day": "Monday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U101",
+        "type": "assumption",
+        "content": "Attendance at the December offsite is estimated at about 57 people.",
+        "value": {
+          "event": "offsite",
+          "month": "December",
+          "estimated_attendance": 57
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U151",
+        "type": "assumption",
+        "content": "file previews adoption is expected to double after the July release.",
+        "value": {
+          "feature": "file previews",
+          "expected_adoption": "double",
+          "after": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U127",
+        "type": "assumption",
+        "content": "bulk export adoption is expected to double after the June release.",
+        "value": {
+          "feature": "bulk export",
+          "expected_adoption": "double",
+          "after": "June"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U115",
+        "type": "fact",
+        "content": "24 new hires joined the Dublin office in August.",
+        "value": {
+          "location": "Dublin office",
+          "new_hires": 24,
+          "month": "August"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U153",
+        "type": "fact",
+        "content": "The Nimbus team's retrospective identified 7 follow-up actions.",
+        "value": {
+          "team": "Nimbus",
+          "follow_ups": 7
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U146",
+        "type": "acceptance_criterion",
+        "content": "The Melbourne office desk plan is final when every team has confirmed its seats.",
+        "value": {
+          "location": "Melbourne office",
+          "done_when": "all teams confirmed"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U105",
+        "type": "acceptance_criterion",
+        "content": "saved searches is done when it passes QA on the iOS app.",
+        "value": {
+          "feature": "saved searches",
+          "done_when": "QA passes on iOS app"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U122",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Nairobi office can be booked for at most 3 hours at a time.",
+        "value": {
+          "location": "Nairobi office",
+          "max_booking_hours": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U005",
+        "type": "hard_constraint",
+        "content": "Customers must receive at least 60 days' notice before a price increase takes effect.",
+        "value": {
+          "min_notice_days": 60
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U125",
+        "type": "dependency",
+        "content": "The Ember team's move to the team wiki waits on the Nimbus team finishing its own move.",
+        "value": {
+          "team": "Ember",
+          "tool": "the team wiki",
+          "requires": "Nimbus move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U006",
+        "type": "hard_constraint",
+        "content": "Heath price changes take effect only on the first day of a month.",
+        "value": {
+          "effective_day": 1
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U144",
+        "type": "dependency",
+        "content": "The Quartz team's desk move depends on the Austin office renovation finishing.",
+        "value": {
+          "team": "Quartz",
+          "requires": "renovation complete",
+          "location": "Austin office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U128",
+        "type": "preference",
+        "content": "Customers in interviews preferred keyboard shortcuts over saved searches.",
+        "value": {
+          "preferred": "keyboard shortcuts",
+          "over": "saved searches",
+          "source": "interviews"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U139",
+        "type": "fact",
+        "content": "The Juniper team closed 12 tickets in its last sprint.",
+        "value": {
+          "team": "Juniper",
+          "tickets_closed": 12
+        },
+        "refs": [
+          "HB113.U140"
+        ]
+      },
+      {
+        "id": "HB113.U112",
+        "type": "preference",
+        "content": "The Yarrow team would like the architecture decision log split into shorter pages.",
+        "value": {
+          "team": "Yarrow",
+          "document": "architecture decision log",
+          "prefers": "shorter pages"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U160",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Foxglove team must submit feedback within 42 hours.",
+        "value": {
+          "team": "Foxglove",
+          "feedback_deadline_hours": 42
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U010",
+        "type": "decision",
+        "content": "Existing Heath subscribers keep their current price for 12 months.",
+        "value": {
+          "grandfather_months": 12
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U011",
+        "type": "unresolved_question",
+        "content": "Legal has not yet reviewed the announcement copy, and no review date is set.",
+        "value": {
+          "legal_review": "not started"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U158",
+        "type": "fact",
+        "content": "The iOS app release train ships every 3 weeks.",
+        "value": {
+          "surface": "iOS app",
+          "release_every_weeks": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U117",
+        "type": "dependency",
+        "content": "Publishing the new quarterly planning memo depends on a review by the Cobalt team.",
+        "value": {
+          "document": "quarterly planning memo",
+          "requires": "review",
+          "reviewer": "Cobalt"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U149",
+        "type": "fact",
+        "content": "The Ember team finished migrating its notes from the shared drive to the issue tracker.",
+        "value": {
+          "team": "Ember",
+          "from": "the shared drive",
+          "to": "the issue tracker"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U102",
+        "type": "dependency",
+        "content": "The Meridian team's offsite travel depends on budget sign-off from the Kiln team.",
+        "value": {
+          "team": "Meridian",
+          "requires": "budget sign-off",
+          "from": "Kiln"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U004",
+        "type": "decision",
+        "content": "On 8 October the pricing committee replaced that price with 12.99 US dollars after churn modeling.",
+        "value": {
+          "monthly_usd": 12.99,
+          "decided": "2026-10-08"
+        },
+        "refs": [
+          "HB113.U003"
+        ]
+      },
+      {
+        "id": "HB113.U140",
+        "type": "provenance",
+        "content": "Ticket counts come from the sprint reports in the issue tracker.",
+        "value": {
+          "source": "sprint reports"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U118",
+        "type": "provenance",
+        "content": "Build times come from the CI dashboards.",
+        "value": {
+          "source": "CI dashboards"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U103",
+        "type": "artifact",
+        "content": "The Nimbus team's checklist for new hires is docs/new-hires/checklist-88.md.",
+        "value": {
+          "team": "Nimbus",
+          "path": "docs/new-hires/checklist-88.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U007",
+        "type": "fact",
+        "content": "The announcement email is scheduled to be sent on 15 October 2026.",
+        "value": {
+          "send_date": "2026-10-15"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB113.U124",
+        "type": "unresolved_question",
+        "content": "Should the meeting norms page be translated for the Austin office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "meeting norms page",
+          "location": "Austin office",
+          "answer": null
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "monthly_price_cents": 1299,
+      "annual_price_cents": 12990,
+      "effective_date": "2027-01-01",
+      "grandfather_existing": true,
+      "comms_ready": false
+    },
+    "constraints": [
+      "monthly_price_cents",
+      "effective_date",
+      "comms_ready"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB113.U005",
+    "rationale": "Only unit ruling out the proposed 1 December date."
+  }
+}

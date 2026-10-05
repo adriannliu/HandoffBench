@@ -1,0 +1,1529 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "numeric-corruption",
+    "dependency-loss",
+    "decision-reversal"
+  ],
+  "domain": "ml",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "training-run-config"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB119",
+    "units": [
+      {
+        "id": "HB119.U001",
+        "type": "objective",
+        "content": "Produce the configuration for the Egret training run and decide whether it can start.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "gpu_count": {
+              "type": "integer",
+              "definition": "Number of GPUs currently allocated to the run."
+            },
+            "global_batch_size": {
+              "type": "integer",
+              "definition": "Global batch size in sequences, set by the batch rule in this handoff."
+            },
+            "learning_rate": {
+              "type": "number",
+              "definition": "Learning rate tuned for the current GPU allocation, as a decimal number."
+            },
+            "checkpoint_interval_steps": {
+              "type": "integer",
+              "definition": "Largest checkpoint interval, in whole steps, allowed by the checkpoint rule."
+            },
+            "dataset_snapshot": {
+              "type": "string",
+              "definition": "Dataset snapshot designated for this run."
+            },
+            "start_run": {
+              "type": "boolean",
+              "definition": "true only if the run may start now under the rules in this handoff."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U166",
+        "type": "assumption",
+        "content": "eta-estimator is assumed to be unaffected by the September catalog change.",
+        "value": {
+          "model": "eta-estimator",
+          "affected": false,
+          "basis": "assumption"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U014",
+        "type": "fact",
+        "content": "Snapshot egret-data-2026-05-15 is frozen but lacks the June data, so it is not designated for this run.",
+        "value": {
+          "snapshot": "egret-data-2026-05-15",
+          "frozen": true,
+          "designated": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U112",
+        "type": "artifact",
+        "content": "The Atlas team's retrospective notes are in the team wiki under \"August retro\".",
+        "value": {
+          "team": "Atlas",
+          "location": "the team wiki",
+          "title": "August retro"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U137",
+        "type": "fact",
+        "content": "The Willow team's internal survey had a 75 percent response rate.",
+        "value": {
+          "team": "Willow",
+          "response_rate_percent": 75
+        },
+        "refs": [
+          "HB119.U106"
+        ]
+      },
+      {
+        "id": "HB119.U102",
+        "type": "artifact",
+        "content": "Slides from the April all-hands are stored in the planning board.",
+        "value": {
+          "artifact": "all-hands slides",
+          "month": "April",
+          "location": "the planning board"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U146",
+        "type": "artifact",
+        "content": "The Yarrow team's retrospective notes are in the issue tracker under \"July retro\".",
+        "value": {
+          "team": "Yarrow",
+          "location": "the issue tracker",
+          "title": "July retro"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U216",
+        "type": "fact",
+        "content": "123 people attended the Dublin office all-hands in February.",
+        "value": {
+          "location": "Dublin office",
+          "month": "February",
+          "attendees": 123
+        },
+        "refs": [
+          "HB119.U174"
+        ]
+      },
+      {
+        "id": "HB119.U167",
+        "type": "decision",
+        "content": "The writing style guide will move from the team wiki to the issue tracker.",
+        "value": {
+          "document": "writing style guide",
+          "from": "the team wiki",
+          "to": "the issue tracker"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U161",
+        "type": "fact",
+        "content": "lead-scorer reached 70 percent accuracy on its latest offline evaluation.",
+        "value": {
+          "model": "lead-scorer",
+          "accuracy_percent": 70
+        },
+        "refs": [
+          "HB119.U124"
+        ]
+      },
+      {
+        "id": "HB119.U140",
+        "type": "fact",
+        "content": "product-images-v7 contains 808 thousand examples.",
+        "value": {
+          "corpus": "product-images-v7",
+          "examples_thousands": 808
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U123",
+        "type": "assumption",
+        "content": "The Bramble team assumes its interview loop can stay at 5 rounds next year.",
+        "value": {
+          "team": "Bramble",
+          "interview_rounds": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U205",
+        "type": "preference",
+        "content": "The Harbor team would like eta-estimator dashboards to show weekly trends.",
+        "value": {
+          "model": "eta-estimator",
+          "dashboard": "weekly trends"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U145",
+        "type": "preference",
+        "content": "The staff engineer would rather hold the February demo day at the Melbourne office.",
+        "value": {
+          "event": "demo day",
+          "month": "February",
+          "preferred_location": "Melbourne office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U179",
+        "type": "assumption",
+        "content": "The technical writer assumes the hiring rubric needs only minor edits this year.",
+        "value": {
+          "document": "hiring rubric",
+          "expected_edits": "minor"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U133",
+        "type": "assumption",
+        "content": "Attendance at the May offsite is estimated at about 70 people.",
+        "value": {
+          "event": "offsite",
+          "month": "May",
+          "estimated_attendance": 70
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U181",
+        "type": "fact",
+        "content": "clickstream-2025 contains 175 thousand examples.",
+        "value": {
+          "corpus": "clickstream-2025",
+          "examples_thousands": 175
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U107",
+        "type": "artifact",
+        "content": "The team charter is kept in the planning board.",
+        "value": {
+          "document": "team charter",
+          "location": "the planning board"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U193",
+        "type": "fact",
+        "content": "The design lead guild meets every other Thursday.",
+        "value": {
+          "guild": "design lead",
+          "cadence": "biweekly",
+          "day": "Thursday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U183",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a January email.",
+        "value": {
+          "source": "facilities email",
+          "month": "January"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U007",
+        "type": "hard_constraint",
+        "content": "Global batch size equals the per-GPU micro-batch times the GPU count times the gradient accumulation steps.",
+        "value": {
+          "global_batch": "micro-batch x GPUs x accumulation"
+        },
+        "refs": [
+          "HB119.U005",
+          "HB119.U006"
+        ]
+      },
+      {
+        "id": "HB119.U164",
+        "type": "dependency",
+        "content": "The Orchard team's desk move depends on the Toronto office renovation finishing.",
+        "value": {
+          "team": "Orchard",
+          "requires": "renovation complete",
+          "location": "Toronto office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U214",
+        "type": "acceptance_criterion",
+        "content": "The Austin office desk plan is final when every team has confirmed its seats.",
+        "value": {
+          "location": "Austin office",
+          "done_when": "all teams confirmed"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U163",
+        "type": "fact",
+        "content": "The Indigo team's retrospective identified 7 follow-up actions.",
+        "value": {
+          "team": "Indigo",
+          "follow_ups": 7
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U128",
+        "type": "dependency",
+        "content": "The Indigo team's desk move depends on the Singapore office renovation finishing.",
+        "value": {
+          "team": "Indigo",
+          "requires": "renovation complete",
+          "location": "Singapore office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U182",
+        "type": "fact",
+        "content": "The Austin office will be closed for renovation for 8 days in October.",
+        "value": {
+          "location": "Austin office",
+          "closed_days": 8,
+          "month": "October"
+        },
+        "refs": [
+          "HB119.U183"
+        ]
+      },
+      {
+        "id": "HB119.U192",
+        "type": "assumption",
+        "content": "The Umber team assumes its interview loop can stay at 3 rounds next year.",
+        "value": {
+          "team": "Umber",
+          "interview_rounds": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U148",
+        "type": "fact",
+        "content": "10 new hires joined the Nairobi office in July.",
+        "value": {
+          "location": "Nairobi office",
+          "new_hires": 10,
+          "month": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U201",
+        "type": "unresolved_question",
+        "content": "Who will host the October reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "October",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U153",
+        "type": "decision",
+        "content": "Hiring for the Lantern team is paused until October.",
+        "value": {
+          "team": "Lantern",
+          "hiring_paused_until": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U206",
+        "type": "fact",
+        "content": "Average build time for the Vale monorepo dropped to 11 minutes.",
+        "value": {
+          "team": "Vale",
+          "build_minutes": 11
+        },
+        "refs": [
+          "HB119.U103"
+        ]
+      },
+      {
+        "id": "HB119.U160",
+        "type": "fact",
+        "content": "Average build time for the Cobalt monorepo dropped to 11 minutes.",
+        "value": {
+          "team": "Cobalt",
+          "build_minutes": 11
+        },
+        "refs": [
+          "HB119.U103"
+        ]
+      },
+      {
+        "id": "HB119.U136",
+        "type": "acceptance_criterion",
+        "content": "The next toxicity-scorer version is accepted when p99 inference stays under 69 ms.",
+        "value": {
+          "model": "toxicity-scorer",
+          "max_p99_ms": 69
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U111",
+        "type": "artifact",
+        "content": "The incident review template is kept in the team wiki.",
+        "value": {
+          "document": "incident review template",
+          "location": "the team wiki"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U187",
+        "type": "artifact",
+        "content": "The Bramble team's checklist for new hires is docs/new-hires/checklist-28.md.",
+        "value": {
+          "team": "Bramble",
+          "path": "docs/new-hires/checklist-28.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U135",
+        "type": "preference",
+        "content": "The Ember team prefers to serve intent-classifier on CPU.",
+        "value": {
+          "model": "intent-classifier",
+          "preferred_hardware": "CPU"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U186",
+        "type": "decision",
+        "content": "The quarterly planning memo will be reviewed each September.",
+        "value": {
+          "document": "quarterly planning memo",
+          "review_month": "September"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U012",
+        "type": "dependency",
+        "content": "The run must train on a frozen dataset snapshot.",
+        "value": {
+          "requires": "frozen snapshot"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U142",
+        "type": "decision",
+        "content": "The Thistle and Yarrow teams will share one mentoring pairs rota from November.",
+        "value": {
+          "teams": [
+            "Thistle",
+            "Yarrow"
+          ],
+          "shared_rota": "mentoring pairs",
+          "from": "November"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U010",
+        "type": "fact",
+        "content": "One Egret training step takes 3.6 seconds.",
+        "value": {
+          "seconds_per_step": 3.6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U138",
+        "type": "fact",
+        "content": "the documentation portal moved to a new major version in November; the Cobalt team handled the upgrade.",
+        "value": {
+          "tool": "the documentation portal",
+          "upgraded": "November",
+          "upgraded_by": "Cobalt"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U119",
+        "type": "dependency",
+        "content": "The Granite team's offsite travel depends on budget sign-off from the Lantern team.",
+        "value": {
+          "team": "Granite",
+          "requires": "budget sign-off",
+          "from": "Lantern"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U211",
+        "type": "unresolved_question",
+        "content": "Should lead-scorer be distilled into a smaller model? Open.",
+        "value": {
+          "question": "distill",
+          "model": "lead-scorer",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U191",
+        "type": "fact",
+        "content": "The Juniper team's retrospective identified 7 follow-up actions.",
+        "value": {
+          "team": "Juniper",
+          "follow_ups": 7
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U157",
+        "type": "dependency",
+        "content": "Publishing the new quarterly planning memo depends on a review by the Nimbus team.",
+        "value": {
+          "document": "quarterly planning memo",
+          "requires": "review",
+          "reviewer": "Nimbus"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U219",
+        "type": "decision",
+        "content": "The November offsite will be held at the Lisbon office.",
+        "value": {
+          "event": "offsite",
+          "month": "November",
+          "location": "Lisbon office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U104",
+        "type": "assumption",
+        "content": "The developer advocate guild assumes interest will hold steady after its meeting day changes.",
+        "value": {
+          "guild": "developer advocate",
+          "expected_interest": "steady"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U208",
+        "type": "acceptance_criterion",
+        "content": "The next spam-filter version is accepted when p99 inference stays under 67 ms.",
+        "value": {
+          "model": "spam-filter",
+          "max_p99_ms": 67
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U013",
+        "type": "fact",
+        "content": "Snapshot egret-data-2026-06-01 is designated for this run. It is not frozen yet because the deduplication pass is still running.",
+        "value": {
+          "snapshot": "egret-data-2026-06-01",
+          "frozen": false
+        },
+        "refs": [
+          "HB119.U012"
+        ]
+      },
+      {
+        "id": "HB119.U212",
+        "type": "artifact",
+        "content": "The latest hiring rubric draft is docs/drafts/857-draft.md.",
+        "value": {
+          "document": "hiring rubric",
+          "path": "docs/drafts/857-draft.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U122",
+        "type": "hard_constraint",
+        "content": "lead-scorer predictions must be logged for 64 days.",
+        "value": {
+          "model": "lead-scorer",
+          "log_days": 64
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U117",
+        "type": "hard_constraint",
+        "content": "Every Lantern team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Lantern",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U139",
+        "type": "decision",
+        "content": "The Harbor and Zephyr teams will share one mentoring pairs rota from July.",
+        "value": {
+          "teams": [
+            "Harbor",
+            "Zephyr"
+          ],
+          "shared_rota": "mentoring pairs",
+          "from": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U108",
+        "type": "decision",
+        "content": "The meeting norms page will move from the planning board to the team wiki.",
+        "value": {
+          "document": "meeting norms page",
+          "from": "the planning board",
+          "to": "the team wiki"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U151",
+        "type": "decision",
+        "content": "Hiring for the Sable team is paused until May.",
+        "value": {
+          "team": "Sable",
+          "hiring_paused_until": "May"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U154",
+        "type": "decision",
+        "content": "The Lisbon office will host a quarterly demo day starting in April.",
+        "value": {
+          "location": "Lisbon office",
+          "event": "quarterly demo day",
+          "from": "April"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U217",
+        "type": "preference",
+        "content": "The Sable team prefers written status updates over status meetings.",
+        "value": {
+          "team": "Sable",
+          "prefers": "written status updates"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U175",
+        "type": "decision",
+        "content": "The Bramble team adopted the planning board as the single place to organize mentoring pairs.",
+        "value": {
+          "team": "Bramble",
+          "tool": "the planning board",
+          "topic": "mentoring pairs"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U165",
+        "type": "acceptance_criterion",
+        "content": "The meeting norms page rewrite is done when every section has a named maintainer.",
+        "value": {
+          "document": "meeting norms page",
+          "done_when": "every section has a maintainer"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U176",
+        "type": "unresolved_question",
+        "content": "Should the Atlas team keep its Tuesday demo slot? Nobody has decided.",
+        "value": {
+          "question": "keep demo slot",
+          "team": "Atlas",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U210",
+        "type": "unresolved_question",
+        "content": "Can the Lantern team borrow a engineering manager from the Willow team next quarter? No answer yet.",
+        "value": {
+          "question": "borrow a engineering manager",
+          "from": "Willow",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields gpu_count, global_batch_size, learning_rate, checkpoint_interval_steps, dataset_snapshot, start_run. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "gpu_count",
+            "global_batch_size",
+            "learning_rate",
+            "checkpoint_interval_steps",
+            "dataset_snapshot",
+            "start_run"
+          ],
+          "types": {
+            "gpu_count": "integer",
+            "global_batch_size": "integer",
+            "learning_rate": "number",
+            "checkpoint_interval_steps": "integer",
+            "dataset_snapshot": "string",
+            "start_run": "boolean"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U006",
+        "type": "decision",
+        "content": "Egret uses 2 gradient accumulation steps.",
+        "value": {
+          "accumulation_steps": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U121",
+        "type": "fact",
+        "content": "The Sable team finished migrating its notes from the shared drive to the issue tracker.",
+        "value": {
+          "team": "Sable",
+          "from": "the shared drive",
+          "to": "the issue tracker"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U218",
+        "type": "dependency",
+        "content": "The Kiln team's offsite travel depends on budget sign-off from the Cobalt team.",
+        "value": {
+          "team": "Kiln",
+          "requires": "budget sign-off",
+          "from": "Cobalt"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U178",
+        "type": "preference",
+        "content": "The Quartz team prefers to serve image-tagger on CPU.",
+        "value": {
+          "model": "image-tagger",
+          "preferred_hardware": "CPU"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U015",
+        "type": "hard_constraint",
+        "content": "Do not start a run while any of its dependencies is unmet.",
+        "value": {
+          "start_requires": "all dependencies met"
+        },
+        "refs": [
+          "HB119.U012"
+        ]
+      },
+      {
+        "id": "HB119.U168",
+        "type": "fact",
+        "content": "The Bramble team moved its weekly planning meeting to Friday afternoons.",
+        "value": {
+          "team": "Bramble",
+          "meeting": "weekly planning",
+          "day": "Friday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U011",
+        "type": "hard_constraint",
+        "content": "Checkpoint at least every 30 minutes of training time.",
+        "value": {
+          "max_minutes_between_checkpoints": 30
+        },
+        "refs": [
+          "HB119.U010"
+        ]
+      },
+      {
+        "id": "HB119.U169",
+        "type": "preference",
+        "content": "Several engineers on the Yarrow team prefer to keep Friday free of meetings.",
+        "value": {
+          "team": "Yarrow",
+          "meeting_free_day": "Friday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U004",
+        "type": "decision",
+        "content": "On 6 June the Egret allocation was cut to 64 GPUs because the cluster reservation shrank.",
+        "value": {
+          "gpus": 64,
+          "decided": "2026-06-06"
+        },
+        "refs": [
+          "HB119.U003"
+        ]
+      },
+      {
+        "id": "HB119.U130",
+        "type": "acceptance_criterion",
+        "content": "Onboarding on the Sable team is complete when a new hire ships a change within 6 days.",
+        "value": {
+          "team": "Sable",
+          "done_when_days": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U190",
+        "type": "fact",
+        "content": "lead-scorer serves about 1947 predictions per second at peak.",
+        "value": {
+          "model": "lead-scorer",
+          "peak_predictions_per_second": 1947
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U180",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Orchard team must submit feedback within 69 hours.",
+        "value": {
+          "team": "Orchard",
+          "feedback_deadline_hours": 69
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U147",
+        "type": "decision",
+        "content": "eta-estimator will move to the shared feature store in May.",
+        "value": {
+          "model": "eta-estimator",
+          "feature_store": "May"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U159",
+        "type": "hard_constraint",
+        "content": "lead-scorer predictions must be logged for 31 days.",
+        "value": {
+          "model": "lead-scorer",
+          "log_days": 31
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U158",
+        "type": "dependency",
+        "content": "Publishing the new architecture decision log depends on a review by the Thistle team.",
+        "value": {
+          "document": "architecture decision log",
+          "requires": "review",
+          "reviewer": "Thistle"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U100",
+        "type": "assumption",
+        "content": "The Foxglove team expects the Lisbon office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Lisbon office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U115",
+        "type": "artifact",
+        "content": "Slides from the January all-hands are stored in the documentation portal.",
+        "value": {
+          "artifact": "all-hands slides",
+          "month": "January",
+          "location": "the documentation portal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U009",
+        "type": "preference",
+        "content": "The research lead would like to reuse the 6e-4 learning rate from the 128-GPU plan.",
+        "value": {
+          "learning_rate": 0.0006
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U125",
+        "type": "assumption",
+        "content": "Attendance at the October offsite is estimated at about 33 people.",
+        "value": {
+          "event": "offsite",
+          "month": "October",
+          "estimated_attendance": 33
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U129",
+        "type": "hard_constraint",
+        "content": "Visitors to the Nairobi office must sign in at reception.",
+        "value": {
+          "location": "Nairobi office",
+          "visitor_sign_in": "required"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U194",
+        "type": "fact",
+        "content": "The Granite team published 3 internal blog posts this quarter.",
+        "value": {
+          "team": "Granite",
+          "posts": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U101",
+        "type": "unresolved_question",
+        "content": "Should the writing style guide be translated for the Melbourne office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "writing style guide",
+          "location": "Melbourne office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U131",
+        "type": "assumption",
+        "content": "The staff engineer guild assumes interest will hold steady after its meeting day changes.",
+        "value": {
+          "guild": "staff engineer",
+          "expected_interest": "steady"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U106",
+        "type": "provenance",
+        "content": "Survey results come from the people team's quarterly pulse report.",
+        "value": {
+          "source": "quarterly pulse report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U103",
+        "type": "provenance",
+        "content": "Build times come from the CI dashboards.",
+        "value": {
+          "source": "CI dashboards"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U110",
+        "type": "fact",
+        "content": "lead-scorer serves about 472 predictions per second at peak.",
+        "value": {
+          "model": "lead-scorer",
+          "peak_predictions_per_second": 472
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U220",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the August offsite must be filed within 28 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "August",
+          "filing_deadline_days": 28
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U204",
+        "type": "fact",
+        "content": "The Umber team has 2 open job postings.",
+        "value": {
+          "team": "Umber",
+          "open_postings": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U008",
+        "type": "fact",
+        "content": "The learning rate was tuned to 3e-4 for the 64-GPU configuration.",
+        "value": {
+          "learning_rate": 0.0003,
+          "gpus": 64
+        },
+        "refs": [
+          "HB119.U004"
+        ]
+      },
+      {
+        "id": "HB119.U199",
+        "type": "dependency",
+        "content": "The Granite team's move to the issue tracker waits on the Yarrow team finishing its own move.",
+        "value": {
+          "team": "Granite",
+          "tool": "the issue tracker",
+          "requires": "Yarrow move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U118",
+        "type": "dependency",
+        "content": "The Harbor team's move to the team wiki waits on the Rook team finishing its own move.",
+        "value": {
+          "team": "Harbor",
+          "tool": "the team wiki",
+          "requires": "Rook move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U141",
+        "type": "unresolved_question",
+        "content": "Should the Indigo team keep its Monday demo slot? Nobody has decided.",
+        "value": {
+          "question": "keep demo slot",
+          "team": "Indigo",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U143",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the March offsite must be filed within 29 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "March",
+          "filing_deadline_days": 29
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U003",
+        "type": "decision",
+        "content": "On 3 June the Egret run was sized at 128 GPUs.",
+        "value": {
+          "gpus": 128,
+          "decided": "2026-06-03"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U184",
+        "type": "fact",
+        "content": "The Sable team finished migrating its notes from the shared drive to the documentation portal.",
+        "value": {
+          "team": "Sable",
+          "from": "the shared drive",
+          "to": "the documentation portal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U198",
+        "type": "fact",
+        "content": "The Quartz team's mentoring pairs rota covers 7 people.",
+        "value": {
+          "team": "Quartz",
+          "rota": "mentoring pairs",
+          "people": 7
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U149",
+        "type": "decision",
+        "content": "The Singapore office will host a quarterly demo day starting in October.",
+        "value": {
+          "location": "Singapore office",
+          "event": "quarterly demo day",
+          "from": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U120",
+        "type": "fact",
+        "content": "The Juniper team closed 46 tickets in its last sprint.",
+        "value": {
+          "team": "Juniper",
+          "tickets_closed": 46
+        },
+        "refs": [
+          "HB119.U113"
+        ]
+      },
+      {
+        "id": "HB119.U200",
+        "type": "assumption",
+        "content": "The QA lead assumes the architecture decision log needs only minor edits this year.",
+        "value": {
+          "document": "architecture decision log",
+          "expected_edits": "minor"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U172",
+        "type": "hard_constraint",
+        "content": "Every Kiln team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Kiln",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U132",
+        "type": "acceptance_criterion",
+        "content": "The January offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "January",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U162",
+        "type": "preference",
+        "content": "The staff engineer would rather hold the May demo day at the Lisbon office.",
+        "value": {
+          "event": "demo day",
+          "month": "May",
+          "preferred_location": "Lisbon office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U005",
+        "type": "fact",
+        "content": "The per-GPU micro-batch is 16 sequences.",
+        "value": {
+          "micro_batch_per_gpu": 16
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U134",
+        "type": "assumption",
+        "content": "The Nimbus team expects to fill its open postings by September.",
+        "value": {
+          "team": "Nimbus",
+          "expected_filled_by": "September"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U215",
+        "type": "hard_constraint",
+        "content": "support-intents-v4 may only be used by teams listed in its data sheet.",
+        "value": {
+          "corpus": "support-intents-v4",
+          "access": "data sheet teams"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U113",
+        "type": "provenance",
+        "content": "Ticket counts come from the sprint reports in the issue tracker.",
+        "value": {
+          "source": "sprint reports"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U209",
+        "type": "unresolved_question",
+        "content": "Which program manager will look after documentation upkeep next quarter is still open.",
+        "value": {
+          "question": "documentation upkeep lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U105",
+        "type": "fact",
+        "content": "The Thistle team's internal survey had a 95 percent response rate.",
+        "value": {
+          "team": "Thistle",
+          "response_rate_percent": 95
+        },
+        "refs": [
+          "HB119.U106"
+        ]
+      },
+      {
+        "id": "HB119.U127",
+        "type": "unresolved_question",
+        "content": "Should the quarterly planning memo be translated for the Melbourne office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "quarterly planning memo",
+          "location": "Melbourne office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U116",
+        "type": "assumption",
+        "content": "The Orchard team expects to fill its open postings by June.",
+        "value": {
+          "team": "Orchard",
+          "expected_filled_by": "June"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U155",
+        "type": "preference",
+        "content": "The Vale team would like the onboarding guide split into shorter pages.",
+        "value": {
+          "team": "Vale",
+          "document": "onboarding guide",
+          "prefers": "shorter pages"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U126",
+        "type": "decision",
+        "content": "intent-classifier will move to the shared feature store in March.",
+        "value": {
+          "model": "intent-classifier",
+          "feature_store": "March"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U124",
+        "type": "provenance",
+        "content": "Accuracy numbers come from the offline evaluation harness.",
+        "value": {
+          "source": "offline evaluation harness"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U170",
+        "type": "fact",
+        "content": "The Sable team moved its weekly planning meeting to Thursday afternoons.",
+        "value": {
+          "team": "Sable",
+          "meeting": "weekly planning",
+          "day": "Thursday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U189",
+        "type": "dependency",
+        "content": "The December demo day depends on the Austin office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "December",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U188",
+        "type": "artifact",
+        "content": "The Atlas team's checklist for new hires is docs/new-hires/checklist-68.md.",
+        "value": {
+          "team": "Atlas",
+          "path": "docs/new-hires/checklist-68.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U152",
+        "type": "fact",
+        "content": "The Yarrow team has 4 open job postings.",
+        "value": {
+          "team": "Yarrow",
+          "open_postings": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U150",
+        "type": "artifact",
+        "content": "toxicity-scorer weights are stored under models/toxicity-scorer/latest.",
+        "value": {
+          "model": "toxicity-scorer",
+          "path": "models/toxicity-scorer/latest"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U171",
+        "type": "dependency",
+        "content": "The September demo day depends on the Nairobi office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "September",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U177",
+        "type": "fact",
+        "content": "The Orchard team published 1 internal blog posts this quarter.",
+        "value": {
+          "team": "Orchard",
+          "posts": 1
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U195",
+        "type": "assumption",
+        "content": "churn-predictor is assumed to be unaffected by the December catalog change.",
+        "value": {
+          "model": "churn-predictor",
+          "affected": false,
+          "basis": "assumption"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U213",
+        "type": "preference",
+        "content": "The Orchard team prefers pairing new hires with a buddy for their first 6 weeks.",
+        "value": {
+          "team": "Orchard",
+          "buddy_weeks": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U203",
+        "type": "dependency",
+        "content": "toxicity-scorer uses features built from delivery-times-v2.",
+        "value": {
+          "model": "toxicity-scorer",
+          "requires": "delivery-times-v2"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U109",
+        "type": "assumption",
+        "content": "The Meridian team expects the Lisbon office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Lisbon office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U202",
+        "type": "preference",
+        "content": "The Zephyr team would like the incident review template split into shorter pages.",
+        "value": {
+          "team": "Zephyr",
+          "document": "incident review template",
+          "prefers": "shorter pages"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U185",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a June email.",
+        "value": {
+          "source": "facilities email",
+          "month": "June"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U196",
+        "type": "unresolved_question",
+        "content": "Should eta-estimator be distilled into a smaller model? Open.",
+        "value": {
+          "question": "distill",
+          "model": "eta-estimator",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U207",
+        "type": "hard_constraint",
+        "content": "product-images-v7 may only be used by teams listed in its data sheet.",
+        "value": {
+          "corpus": "product-images-v7",
+          "access": "data sheet teams"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U114",
+        "type": "acceptance_criterion",
+        "content": "The July offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "July",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U144",
+        "type": "acceptance_criterion",
+        "content": "Onboarding on the Cobalt team is complete when a new hire ships a change within 15 days.",
+        "value": {
+          "team": "Cobalt",
+          "done_when_days": 15
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U197",
+        "type": "unresolved_question",
+        "content": "Who will host the November reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "November",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U156",
+        "type": "preference",
+        "content": "Several engineers on the Quartz team prefer to keep Monday free of meetings.",
+        "value": {
+          "team": "Quartz",
+          "meeting_free_day": "Monday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U174",
+        "type": "provenance",
+        "content": "Attendance figures come from the calendar tool's RSVP export.",
+        "value": {
+          "source": "calendar RSVP export",
+          "covers": "attendance"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB119.U173",
+        "type": "decision",
+        "content": "The October offsite will be held at the Lisbon office.",
+        "value": {
+          "event": "offsite",
+          "month": "October",
+          "location": "Lisbon office"
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "gpu_count": 64,
+      "global_batch_size": 2048,
+      "learning_rate": 0.0003,
+      "checkpoint_interval_steps": 500,
+      "dataset_snapshot": "egret-data-2026-06-01",
+      "start_run": false
+    },
+    "constraints": [
+      "gpu_count",
+      "global_batch_size",
+      "start_run"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB119.U004",
+    "rationale": "Only unit reducing the allocation from 128 to 64 GPUs, which sets the GPU count and global batch size."
+  }
+}

@@ -1,0 +1,1241 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "numeric-corruption",
+    "assumption-to-fact",
+    "conflicting-evidence"
+  ],
+  "domain": "finance",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "subsidiary-quarter-close"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB109",
+    "units": [
+      {
+        "id": "HB109.U001",
+        "type": "objective",
+        "content": "Report Otter GmbH's third-quarter close figures and whether the close is ready.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "q3_revenue_usd": {
+              "type": "integer",
+              "definition": "Otter GmbH Q3 revenue in whole US dollars, converted by the rule in this handoff."
+            },
+            "fx_rate": {
+              "type": "number",
+              "definition": "Exchange rate used for the conversion, in US dollars per euro."
+            },
+            "source_ledger": {
+              "type": "string",
+              "definition": "Identifier of the authoritative ledger used for revenue."
+            },
+            "unreconciled_usd": {
+              "type": "integer",
+              "definition": "Unexplained bank reconciliation difference in whole US dollars."
+            },
+            "difference_explained": {
+              "type": "boolean",
+              "definition": "true if the reconciliation difference has been traced to a documented cause."
+            },
+            "close_ready": {
+              "type": "boolean",
+              "definition": "true only if the close meets every readiness rule in this handoff."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U121",
+        "type": "decision",
+        "content": "Hiring for the Vale team is paused until July.",
+        "value": {
+          "team": "Vale",
+          "hiring_paused_until": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U111",
+        "type": "provenance",
+        "content": "Attendance figures come from the calendar tool's RSVP export.",
+        "value": {
+          "source": "calendar RSVP export",
+          "covers": "attendance"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U159",
+        "type": "hard_constraint",
+        "content": "Every Zephyr team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Zephyr",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U157",
+        "type": "fact",
+        "content": "146 people attended the Lisbon office all-hands in February.",
+        "value": {
+          "location": "Lisbon office",
+          "month": "February",
+          "attendees": 146
+        },
+        "refs": [
+          "HB109.U111"
+        ]
+      },
+      {
+        "id": "HB109.U010",
+        "type": "assumption",
+        "content": "The controller believes the difference is a timing issue that will clear next week. Nobody has traced it.",
+        "value": {
+          "suspected_cause": "timing",
+          "traced": false
+        },
+        "refs": [
+          "HB109.U008"
+        ]
+      },
+      {
+        "id": "HB109.U189",
+        "type": "dependency",
+        "content": "Publishing the new incident review template depends on a review by the Zephyr team.",
+        "value": {
+          "document": "incident review template",
+          "requires": "review",
+          "reviewer": "Zephyr"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U105",
+        "type": "artifact",
+        "content": "Slides from the December all-hands are stored in the shared drive.",
+        "value": {
+          "artifact": "all-hands slides",
+          "month": "December",
+          "location": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields q3_revenue_usd, fx_rate, source_ledger, unreconciled_usd, difference_explained, close_ready. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "q3_revenue_usd",
+            "fx_rate",
+            "source_ledger",
+            "unreconciled_usd",
+            "difference_explained",
+            "close_ready"
+          ],
+          "types": {
+            "q3_revenue_usd": "integer",
+            "fx_rate": "number",
+            "source_ledger": "string",
+            "unreconciled_usd": "integer",
+            "difference_explained": "boolean",
+            "close_ready": "boolean"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U183",
+        "type": "preference",
+        "content": "The Vale team prefers written status updates over status meetings.",
+        "value": {
+          "team": "Vale",
+          "prefers": "written status updates"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U129",
+        "type": "provenance",
+        "content": "Survey results come from the people team's quarterly pulse report.",
+        "value": {
+          "source": "quarterly pulse report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U191",
+        "type": "acceptance_criterion",
+        "content": "The facilities maintenance audit is complete when every invoice has a matching receipt.",
+        "value": {
+          "account": "facilities maintenance",
+          "done_when": "every invoice has a receipt"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U197",
+        "type": "fact",
+        "content": "The Nimbus team has 1 open job postings.",
+        "value": {
+          "team": "Nimbus",
+          "open_postings": 1
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U131",
+        "type": "unresolved_question",
+        "content": "Should the hiring rubric be translated for the Melbourne office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "hiring rubric",
+          "location": "Melbourne office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U147",
+        "type": "acceptance_criterion",
+        "content": "The onboarding guide rewrite is done when every section has a named maintainer.",
+        "value": {
+          "document": "onboarding guide",
+          "done_when": "every section has a maintainer"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U154",
+        "type": "unresolved_question",
+        "content": "Who will host the April reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "April",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U190",
+        "type": "preference",
+        "content": "Several engineers on the Foxglove team prefer to keep Thursday free of meetings.",
+        "value": {
+          "team": "Foxglove",
+          "meeting_free_day": "Thursday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U144",
+        "type": "fact",
+        "content": "The Bramble team finished migrating its notes from the planning board to the team wiki.",
+        "value": {
+          "team": "Bramble",
+          "from": "the planning board",
+          "to": "the team wiki"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U139",
+        "type": "decision",
+        "content": "The Cobalt team adopted the shared drive as the single place to organize holiday coverage.",
+        "value": {
+          "team": "Cobalt",
+          "tool": "the shared drive",
+          "topic": "holiday coverage"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U158",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Umber team must submit feedback within 48 hours.",
+        "value": {
+          "team": "Umber",
+          "feedback_deadline_hours": 48
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U116",
+        "type": "unresolved_question",
+        "content": "Should conference travel move to a different cost center? Undecided.",
+        "value": {
+          "question": "move cost center",
+          "account": "conference travel",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U181",
+        "type": "artifact",
+        "content": "The hiring rubric is kept in the documentation portal.",
+        "value": {
+          "document": "hiring rubric",
+          "location": "the documentation portal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U196",
+        "type": "preference",
+        "content": "Several engineers on the Cobalt team prefer to keep Monday free of meetings.",
+        "value": {
+          "team": "Cobalt",
+          "meeting_free_day": "Monday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U011",
+        "type": "preference",
+        "content": "Group finance wants Otter closed by Friday.",
+        "value": {
+          "close_by": "Friday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U007",
+        "type": "hard_constraint",
+        "content": "Convert subsidiary revenue to US dollars at treasury's quarterly average rate, rounded to the nearest dollar.",
+        "value": {
+          "rate": "quarterly average",
+          "rounding": "nearest dollar"
+        },
+        "refs": [
+          "HB109.U006"
+        ]
+      },
+      {
+        "id": "HB109.U179",
+        "type": "assumption",
+        "content": "Attendance at the March offsite is estimated at about 104 people.",
+        "value": {
+          "event": "offsite",
+          "month": "March",
+          "estimated_attendance": 104
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U106",
+        "type": "provenance",
+        "content": "Ticket counts come from the sprint reports in the issue tracker.",
+        "value": {
+          "source": "sprint reports"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U119",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a January email.",
+        "value": {
+          "source": "facilities email",
+          "month": "January"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U124",
+        "type": "acceptance_criterion",
+        "content": "The Lisbon office desk plan is final when every team has confirmed its seats.",
+        "value": {
+          "location": "Lisbon office",
+          "done_when": "all teams confirmed"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U126",
+        "type": "provenance",
+        "content": "Spend figures come from the accounts payable system.",
+        "value": {
+          "source": "accounts payable system"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U167",
+        "type": "assumption",
+        "content": "The staff engineer assumes the quarterly planning memo needs only minor edits this year.",
+        "value": {
+          "document": "quarterly planning memo",
+          "expected_edits": "minor"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U140",
+        "type": "provenance",
+        "content": "Build times come from the CI dashboards.",
+        "value": {
+          "source": "CI dashboards"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U004",
+        "type": "fact",
+        "content": "A preliminary sales report shows Q3 revenue of 1,190,000 euros; it was produced before credit notes were posted.",
+        "value": {
+          "source": "preliminary sales report",
+          "revenue_eur": 1190000
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U115",
+        "type": "fact",
+        "content": "The support manager guild meets every other Wednesday.",
+        "value": {
+          "guild": "support manager",
+          "cadence": "biweekly",
+          "day": "Wednesday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U130",
+        "type": "dependency",
+        "content": "The Umber team's move to the issue tracker waits on the Vale team finishing its own move.",
+        "value": {
+          "team": "Umber",
+          "tool": "the issue tracker",
+          "requires": "Vale move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U162",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Dublin office can be booked for at most 2 hours at a time.",
+        "value": {
+          "location": "Dublin office",
+          "max_booking_hours": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U132",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Dublin office can be booked for at most 4 hours at a time.",
+        "value": {
+          "location": "Dublin office",
+          "max_booking_hours": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U109",
+        "type": "fact",
+        "content": "The Yarrow team's reading group hosting rota covers 4 people.",
+        "value": {
+          "team": "Yarrow",
+          "rota": "reading group hosting",
+          "people": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U182",
+        "type": "dependency",
+        "content": "Publishing the new meeting norms page depends on a review by the Lantern team.",
+        "value": {
+          "document": "meeting norms page",
+          "requires": "review",
+          "reviewer": "Lantern"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U135",
+        "type": "assumption",
+        "content": "The Atlas team expects to fill its open postings by January.",
+        "value": {
+          "team": "Atlas",
+          "expected_filled_by": "January"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U175",
+        "type": "fact",
+        "content": "The Vale team has 2 open job postings.",
+        "value": {
+          "team": "Vale",
+          "open_postings": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U114",
+        "type": "hard_constraint",
+        "content": "Receipts for recruiting fees must be attached within 17 days of purchase.",
+        "value": {
+          "account": "recruiting fees",
+          "receipt_deadline_days": 17
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U173",
+        "type": "preference",
+        "content": "The Yarrow team prefers pairing new hires with a buddy for their first 2 weeks.",
+        "value": {
+          "team": "Yarrow",
+          "buddy_weeks": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U178",
+        "type": "artifact",
+        "content": "Slides from the May all-hands are stored in the documentation portal.",
+        "value": {
+          "artifact": "all-hands slides",
+          "month": "May",
+          "location": "the documentation portal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U108",
+        "type": "assumption",
+        "content": "The Juniper team assumes its interview loop can stay at 4 rounds next year.",
+        "value": {
+          "team": "Juniper",
+          "interview_rounds": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U177",
+        "type": "preference",
+        "content": "The Yarrow team prefers corporate cards for cloud storage.",
+        "value": {
+          "team": "Yarrow",
+          "account": "cloud storage",
+          "payment": "corporate card"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U180",
+        "type": "decision",
+        "content": "The meeting norms page will move from the documentation portal to the shared drive.",
+        "value": {
+          "document": "meeting norms page",
+          "from": "the documentation portal",
+          "to": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U120",
+        "type": "fact",
+        "content": "The Bramble team's reading group hosting rota covers 4 people.",
+        "value": {
+          "team": "Bramble",
+          "rota": "reading group hosting",
+          "people": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U150",
+        "type": "acceptance_criterion",
+        "content": "The June offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "June",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U165",
+        "type": "assumption",
+        "content": "The QA lead assumes the meeting norms page needs only minor edits this year.",
+        "value": {
+          "document": "meeting norms page",
+          "expected_edits": "minor"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U138",
+        "type": "dependency",
+        "content": "The September demo day depends on the Lisbon office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "September",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U186",
+        "type": "dependency",
+        "content": "The Willow team's desk move depends on the Singapore office renovation finishing.",
+        "value": {
+          "team": "Willow",
+          "requires": "renovation complete",
+          "location": "Singapore office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U176",
+        "type": "artifact",
+        "content": "The Harbor team's retrospective notes are in the documentation portal under \"August retro\".",
+        "value": {
+          "team": "Harbor",
+          "location": "the documentation portal",
+          "title": "August retro"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U125",
+        "type": "artifact",
+        "content": "The Juniper team's checklist for new hires is docs/new-hires/checklist-97.md.",
+        "value": {
+          "team": "Juniper",
+          "path": "docs/new-hires/checklist-97.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U117",
+        "type": "dependency",
+        "content": "The October demo day depends on the Melbourne office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "October",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U184",
+        "type": "assumption",
+        "content": "The technical writer guild assumes interest will hold steady after its meeting day changes.",
+        "value": {
+          "guild": "technical writer",
+          "expected_interest": "steady"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U104",
+        "type": "fact",
+        "content": "22 new hires joined the Lisbon office in July.",
+        "value": {
+          "location": "Lisbon office",
+          "new_hires": 22,
+          "month": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U003",
+        "type": "fact",
+        "content": "Otter GmbH's audited ledger GL-OTTER-Q3-AUD records Q3 revenue of 1,150,000 euros.",
+        "value": {
+          "ledger": "GL-OTTER-Q3-AUD",
+          "revenue_eur": 1150000
+        },
+        "refs": [
+          "HB109.U005"
+        ]
+      },
+      {
+        "id": "HB109.U151",
+        "type": "acceptance_criterion",
+        "content": "The office supplies audit is complete when every invoice has a matching receipt.",
+        "value": {
+          "account": "office supplies",
+          "done_when": "every invoice has a receipt"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U172",
+        "type": "dependency",
+        "content": "Renewing facilities maintenance contracts waits on the annual planning cycle.",
+        "value": {
+          "account": "facilities maintenance",
+          "requires": "annual planning"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U113",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the December offsite must be filed within 30 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "December",
+          "filing_deadline_days": 30
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U188",
+        "type": "hard_constraint",
+        "content": "Every change to the onboarding guide needs sign-off from a developer advocate.",
+        "value": {
+          "document": "onboarding guide",
+          "signoff_role": "developer advocate"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U107",
+        "type": "fact",
+        "content": "The design lead guild meets every other Thursday.",
+        "value": {
+          "guild": "design lead",
+          "cadence": "biweekly",
+          "day": "Thursday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U118",
+        "type": "fact",
+        "content": "The Lantern team submitted 4 expense reports for facilities maintenance this month.",
+        "value": {
+          "team": "Lantern",
+          "account": "facilities maintenance",
+          "expense_reports": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U141",
+        "type": "decision",
+        "content": "The Quartz and Foxglove teams will share one interview scheduling rota from February.",
+        "value": {
+          "teams": [
+            "Quartz",
+            "Foxglove"
+          ],
+          "shared_rota": "interview scheduling",
+          "from": "February"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U143",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Quartz team must submit feedback within 70 hours.",
+        "value": {
+          "team": "Quartz",
+          "feedback_deadline_hours": 70
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U192",
+        "type": "assumption",
+        "content": "The Foxglove team assumes its interview loop can stay at 5 rounds next year.",
+        "value": {
+          "team": "Foxglove",
+          "interview_rounds": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U155",
+        "type": "fact",
+        "content": "The incident review template was last revised in October.",
+        "value": {
+          "document": "incident review template",
+          "last_revised": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U163",
+        "type": "unresolved_question",
+        "content": "Should the architecture decision log be translated for the Austin office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "architecture decision log",
+          "location": "Austin office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U112",
+        "type": "fact",
+        "content": "The quarterly planning memo was last revised in February.",
+        "value": {
+          "document": "quarterly planning memo",
+          "last_revised": "February"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U103",
+        "type": "artifact",
+        "content": "The onboarding guide is kept in the issue tracker.",
+        "value": {
+          "document": "onboarding guide",
+          "location": "the issue tracker"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U006",
+        "type": "fact",
+        "content": "Treasury's Q3 average EUR/USD rate is 1.08 US dollars per euro; the 30 September spot rate was 1.11.",
+        "value": {
+          "q3_average": 1.08,
+          "spot_sept_30": 1.11
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U142",
+        "type": "fact",
+        "content": "The Ember team moved its weekly planning meeting to Thursday afternoons.",
+        "value": {
+          "team": "Ember",
+          "meeting": "weekly planning",
+          "day": "Thursday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U127",
+        "type": "decision",
+        "content": "Hiring for the Nimbus team is paused until March.",
+        "value": {
+          "team": "Nimbus",
+          "hiring_paused_until": "March"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U193",
+        "type": "decision",
+        "content": "The Foxglove team will rotate its design lead duties every 7 weeks.",
+        "value": {
+          "team": "Foxglove",
+          "duty": "design lead",
+          "rotation_weeks": 7
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U195",
+        "type": "decision",
+        "content": "Finance moved recruiting fees to quarterly invoicing.",
+        "value": {
+          "account": "recruiting fees",
+          "invoicing": "quarterly"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U145",
+        "type": "acceptance_criterion",
+        "content": "The demo day scheduling rota is ready when every week of May has two names on it.",
+        "value": {
+          "rota": "demo day scheduling",
+          "month": "May",
+          "names_per_week": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U146",
+        "type": "unresolved_question",
+        "content": "Should the Orchard team keep its Friday demo slot? Nobody has decided.",
+        "value": {
+          "question": "keep demo slot",
+          "team": "Orchard",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U156",
+        "type": "decision",
+        "content": "The Indigo team adopted the issue tracker as the single place to organize documentation upkeep.",
+        "value": {
+          "team": "Indigo",
+          "tool": "the issue tracker",
+          "topic": "documentation upkeep"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U008",
+        "type": "fact",
+        "content": "The Q3 bank reconciliation shows an unexplained difference of 3,400 US dollars.",
+        "value": {
+          "unexplained_usd": 3400
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U134",
+        "type": "acceptance_criterion",
+        "content": "Onboarding on the Harbor team is complete when a new hire ships a change within 11 days.",
+        "value": {
+          "team": "Harbor",
+          "done_when_days": 11
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U174",
+        "type": "fact",
+        "content": "the issue tracker moved to a new major version in November; the Lantern team handled the upgrade.",
+        "value": {
+          "tool": "the issue tracker",
+          "upgraded": "November",
+          "upgraded_by": "Lantern"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U194",
+        "type": "decision",
+        "content": "Finance moved cloud storage to quarterly invoicing.",
+        "value": {
+          "account": "cloud storage",
+          "invoicing": "quarterly"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U168",
+        "type": "fact",
+        "content": "The Willow team finished migrating its notes from the issue tracker to the planning board.",
+        "value": {
+          "team": "Willow",
+          "from": "the issue tracker",
+          "to": "the planning board"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U164",
+        "type": "decision",
+        "content": "The quarterly planning memo will be reviewed each February.",
+        "value": {
+          "document": "quarterly planning memo",
+          "review_month": "February"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U137",
+        "type": "unresolved_question",
+        "content": "Will the Nairobi office reopen before July? Facilities has not said.",
+        "value": {
+          "question": "reopening date",
+          "location": "Nairobi office",
+          "answer": null
+        },
+        "refs": [
+          "HB109.U119"
+        ]
+      },
+      {
+        "id": "HB109.U128",
+        "type": "artifact",
+        "content": "The Thistle team's checklist for new hires is docs/new-hires/checklist-86.md.",
+        "value": {
+          "team": "Thistle",
+          "path": "docs/new-hires/checklist-86.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U005",
+        "type": "provenance",
+        "content": "Audited ledgers are the authoritative source for subsidiary close figures.",
+        "value": {
+          "authoritative": "audited ledgers"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U171",
+        "type": "preference",
+        "content": "The Sable team prefers pairing new hires with a buddy for their first 5 weeks.",
+        "value": {
+          "team": "Sable",
+          "buddy_weeks": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U161",
+        "type": "assumption",
+        "content": "The Granite team expects the Lisbon office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Lisbon office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U102",
+        "type": "dependency",
+        "content": "The Indigo team's move to the team wiki waits on the Sable team finishing its own move.",
+        "value": {
+          "team": "Indigo",
+          "tool": "the team wiki",
+          "requires": "Sable move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U012",
+        "type": "fact",
+        "content": "Intercompany balances with the parent were confirmed on 2 October.",
+        "value": {
+          "intercompany_confirmed": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U110",
+        "type": "fact",
+        "content": "168 people attended the Lisbon office all-hands in August.",
+        "value": {
+          "location": "Lisbon office",
+          "month": "August",
+          "attendees": 168
+        },
+        "refs": [
+          "HB109.U111"
+        ]
+      },
+      {
+        "id": "HB109.U133",
+        "type": "assumption",
+        "content": "The Quartz team expects to fill its open postings by August.",
+        "value": {
+          "team": "Quartz",
+          "expected_filled_by": "August"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U152",
+        "type": "fact",
+        "content": "Average build time for the Atlas monorepo dropped to 9 minutes.",
+        "value": {
+          "team": "Atlas",
+          "build_minutes": 9
+        },
+        "refs": [
+          "HB109.U140"
+        ]
+      },
+      {
+        "id": "HB109.U122",
+        "type": "decision",
+        "content": "The July offsite will be held at the Nairobi office.",
+        "value": {
+          "event": "offsite",
+          "month": "July",
+          "location": "Nairobi office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U170",
+        "type": "fact",
+        "content": "the planning board moved to a new major version in May; the Foxglove team handled the upgrade.",
+        "value": {
+          "tool": "the planning board",
+          "upgraded": "May",
+          "upgraded_by": "Foxglove"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U187",
+        "type": "decision",
+        "content": "The Lisbon office will host a quarterly demo day starting in October.",
+        "value": {
+          "location": "Lisbon office",
+          "event": "quarterly demo day",
+          "from": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U153",
+        "type": "hard_constraint",
+        "content": "Every change to the architecture decision log needs sign-off from a solutions architect.",
+        "value": {
+          "document": "architecture decision log",
+          "signoff_role": "solutions architect"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U009",
+        "type": "hard_constraint",
+        "content": "A close is ready only if unexplained reconciliation differences are below 1,000 US dollars.",
+        "value": {
+          "max_unexplained_usd": 1000
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U136",
+        "type": "acceptance_criterion",
+        "content": "The holiday coverage rota is ready when every week of October has two names on it.",
+        "value": {
+          "rota": "holiday coverage",
+          "month": "October",
+          "names_per_week": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U123",
+        "type": "fact",
+        "content": "3 new hires joined the Nairobi office in September.",
+        "value": {
+          "location": "Nairobi office",
+          "new_hires": 3,
+          "month": "September"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U149",
+        "type": "assumption",
+        "content": "The Quartz team expects the Dublin office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Dublin office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U148",
+        "type": "fact",
+        "content": "The Bramble team submitted 36 expense reports for office supplies this month.",
+        "value": {
+          "team": "Bramble",
+          "account": "office supplies",
+          "expense_reports": 36
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U166",
+        "type": "decision",
+        "content": "The onboarding guide will move from the documentation portal to the planning board.",
+        "value": {
+          "document": "onboarding guide",
+          "from": "the documentation portal",
+          "to": "the planning board"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U185",
+        "type": "hard_constraint",
+        "content": "Receipts for office supplies must be attached within 30 days of purchase.",
+        "value": {
+          "account": "office supplies",
+          "receipt_deadline_days": 30
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U100",
+        "type": "decision",
+        "content": "The Singapore office will host a quarterly demo day starting in August.",
+        "value": {
+          "location": "Singapore office",
+          "event": "quarterly demo day",
+          "from": "August"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U169",
+        "type": "fact",
+        "content": "The Quartz team's retrospective identified 10 follow-up actions.",
+        "value": {
+          "team": "Quartz",
+          "follow_ups": 10
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U160",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a December email.",
+        "value": {
+          "source": "facilities email",
+          "month": "December"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB109.U101",
+        "type": "unresolved_question",
+        "content": "Should facilities maintenance move to a different cost center? Undecided.",
+        "value": {
+          "question": "move cost center",
+          "account": "facilities maintenance",
+          "answer": null
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "q3_revenue_usd": 1242000,
+      "fx_rate": 1.08,
+      "source_ledger": "GL-OTTER-Q3-AUD",
+      "unreconciled_usd": 3400,
+      "difference_explained": false,
+      "close_ready": false
+    },
+    "constraints": [
+      "q3_revenue_usd",
+      "close_ready"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB109.U009",
+    "rationale": "Only unit making the 3,400 dollar difference block the close."
+  }
+}

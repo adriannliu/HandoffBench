@@ -1,0 +1,1035 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "preference-promotion",
+    "dependency-loss",
+    "lost-open-question"
+  ],
+  "domain": "security",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "contractor-database-access"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB110",
+    "units": [
+      {
+        "id": "HB110.U001",
+        "type": "objective",
+        "content": "Decide on contractor access request ACC-6620 for the Pelican production database.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "ticket": {
+              "type": "string",
+              "definition": "Identifier of the access request."
+            },
+            "grant_access": {
+              "type": "boolean",
+              "definition": "true only if access may be granted now under the rules in this handoff."
+            },
+            "access_level": {
+              "type": "string",
+              "definition": "Highest access level the rules in this handoff permit for this contractor.",
+              "allowed": [
+                "read_only",
+                "read_write",
+                "admin"
+              ]
+            },
+            "expires_on": {
+              "type": "string",
+              "definition": "Latest permitted expiry date for this access, as YYYY-MM-DD."
+            },
+            "missing_prerequisite": {
+              "type": "string|null",
+              "definition": "The unmet prerequisite, or null if all are met.",
+              "allowed": [
+                "background_check",
+                "nda",
+                "security_training"
+              ]
+            },
+            "approver": {
+              "type": "string|null",
+              "definition": "Role of the named approving manager, or null if none is assigned."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U160",
+        "type": "decision",
+        "content": "The Willow team adopted the documentation portal as the single place to organize interview scheduling.",
+        "value": {
+          "team": "Willow",
+          "tool": "the documentation portal",
+          "topic": "interview scheduling"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U157",
+        "type": "fact",
+        "content": "Average build time for the Vale monorepo dropped to 10 minutes.",
+        "value": {
+          "team": "Vale",
+          "build_minutes": 10
+        },
+        "refs": [
+          "HB110.U129"
+        ]
+      },
+      {
+        "id": "HB110.U116",
+        "type": "fact",
+        "content": "The June phishing simulation had a 9 percent click rate.",
+        "value": {
+          "exercise": "phishing simulation",
+          "month": "June",
+          "click_rate_percent": 9
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U172",
+        "type": "artifact",
+        "content": "The latest meeting norms page draft is docs/drafts/578-draft.md.",
+        "value": {
+          "document": "meeting norms page",
+          "path": "docs/drafts/578-draft.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U147",
+        "type": "assumption",
+        "content": "Attendance at the July offsite is estimated at about 97 people.",
+        "value": {
+          "event": "offsite",
+          "month": "July",
+          "estimated_attendance": 97
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U125",
+        "type": "artifact",
+        "content": "The Orchard team's checklist for new hires is docs/new-hires/checklist-52.md.",
+        "value": {
+          "team": "Orchard",
+          "path": "docs/new-hires/checklist-52.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U153",
+        "type": "decision",
+        "content": "The Atlas team will rotate its QA lead duties every 8 weeks.",
+        "value": {
+          "team": "Atlas",
+          "duty": "QA lead",
+          "rotation_weeks": 8
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U135",
+        "type": "acceptance_criterion",
+        "content": "The interview scheduling rota is ready when every week of September has two names on it.",
+        "value": {
+          "rota": "interview scheduling",
+          "month": "September",
+          "names_per_week": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U141",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the July offsite must be filed within 26 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "July",
+          "filing_deadline_days": 26
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U151",
+        "type": "assumption",
+        "content": "Attendance at the April offsite is estimated at about 45 people.",
+        "value": {
+          "event": "offsite",
+          "month": "April",
+          "estimated_attendance": 45
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U103",
+        "type": "provenance",
+        "content": "Survey results come from the people team's quarterly pulse report.",
+        "value": {
+          "source": "quarterly pulse report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U132",
+        "type": "fact",
+        "content": "The Umber team's retrospective identified 5 follow-up actions.",
+        "value": {
+          "team": "Umber",
+          "follow_ups": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U156",
+        "type": "fact",
+        "content": "The Harbor team's internal survey had a 93 percent response rate.",
+        "value": {
+          "team": "Harbor",
+          "response_rate_percent": 93
+        },
+        "refs": [
+          "HB110.U103"
+        ]
+      },
+      {
+        "id": "HB110.U110",
+        "type": "assumption",
+        "content": "The Orchard team expects the Nairobi office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Nairobi office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U105",
+        "type": "provenance",
+        "content": "Attendance figures come from the calendar tool's RSVP export.",
+        "value": {
+          "source": "calendar RSVP export",
+          "covers": "attendance"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U130",
+        "type": "decision",
+        "content": "Hiring for the Atlas team is paused until December.",
+        "value": {
+          "team": "Atlas",
+          "hiring_paused_until": "December"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U115",
+        "type": "dependency",
+        "content": "The July demo day depends on the Lisbon office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "July",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U166",
+        "type": "artifact",
+        "content": "The Foxglove team's checklist for new hires is docs/new-hires/checklist-21.md.",
+        "value": {
+          "team": "Foxglove",
+          "path": "docs/new-hires/checklist-21.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U133",
+        "type": "fact",
+        "content": "The December phishing simulation had a 17 percent click rate.",
+        "value": {
+          "exercise": "phishing simulation",
+          "month": "December",
+          "click_rate_percent": 17
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U114",
+        "type": "unresolved_question",
+        "content": "Should the hiring rubric be translated for the Melbourne office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "hiring rubric",
+          "location": "Melbourne office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U162",
+        "type": "fact",
+        "content": "The Thistle team moved its weekly planning meeting to Friday afternoons.",
+        "value": {
+          "team": "Thistle",
+          "meeting": "weekly planning",
+          "day": "Friday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U102",
+        "type": "artifact",
+        "content": "The latest team charter draft is docs/drafts/814-draft.md.",
+        "value": {
+          "document": "team charter",
+          "path": "docs/drafts/814-draft.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U137",
+        "type": "acceptance_criterion",
+        "content": "The offsite planning rota is ready when every week of December has two names on it.",
+        "value": {
+          "rota": "offsite planning",
+          "month": "December",
+          "names_per_week": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U106",
+        "type": "dependency",
+        "content": "The Vale team's move to the documentation portal waits on the Quartz team finishing its own move.",
+        "value": {
+          "team": "Vale",
+          "tool": "the documentation portal",
+          "requires": "Quartz move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U158",
+        "type": "unresolved_question",
+        "content": "Which data analyst will look after documentation upkeep next quarter is still open.",
+        "value": {
+          "question": "documentation upkeep lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U163",
+        "type": "preference",
+        "content": "Several engineers on the Thistle team prefer to keep Tuesday free of meetings.",
+        "value": {
+          "team": "Thistle",
+          "meeting_free_day": "Tuesday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U167",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Toronto office can be booked for at most 2 hours at a time.",
+        "value": {
+          "location": "Toronto office",
+          "max_booking_hours": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U146",
+        "type": "preference",
+        "content": "The IT team prefers hardware security keys to be rolled out office by office.",
+        "value": {
+          "control": "hardware security keys",
+          "preferred_rollout": "office by office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U126",
+        "type": "preference",
+        "content": "The Umber team would like the architecture decision log split into shorter pages.",
+        "value": {
+          "team": "Umber",
+          "document": "architecture decision log",
+          "prefers": "shorter pages"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U176",
+        "type": "hard_constraint",
+        "content": "Visitors to the Singapore office must sign in at reception.",
+        "value": {
+          "location": "Singapore office",
+          "visitor_sign_in": "required"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U149",
+        "type": "fact",
+        "content": "The Singapore office will be closed for renovation for 3 days in February.",
+        "value": {
+          "location": "Singapore office",
+          "closed_days": 3,
+          "month": "February"
+        },
+        "refs": [
+          "HB110.U140"
+        ]
+      },
+      {
+        "id": "HB110.U005",
+        "type": "preference",
+        "content": "The requesting team lead would like read_write access so the contractor can fix records directly.",
+        "value": {
+          "level": "read_write"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U139",
+        "type": "unresolved_question",
+        "content": "Will the Austin office reopen before April? Facilities has not said.",
+        "value": {
+          "question": "reopening date",
+          "location": "Austin office",
+          "answer": null
+        },
+        "refs": [
+          "HB110.U140"
+        ]
+      },
+      {
+        "id": "HB110.U003",
+        "type": "fact",
+        "content": "Contractor request ACC-6620 asks for read_write access to the Pelican production database starting 14 September 2026.",
+        "value": {
+          "ticket": "ACC-6620",
+          "requested_level": "read_write",
+          "start": "2026-09-14"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U011",
+        "type": "hard_constraint",
+        "content": "Access is granted only when all prerequisites are met and a named manager has approved.",
+        "value": {
+          "requires": [
+            "all prerequisites",
+            "named approver"
+          ]
+        },
+        "refs": [
+          "HB110.U007"
+        ]
+      },
+      {
+        "id": "HB110.U109",
+        "type": "unresolved_question",
+        "content": "Should the onboarding guide be translated for the Lisbon office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "onboarding guide",
+          "location": "Lisbon office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U168",
+        "type": "fact",
+        "content": "The hiring rubric was last revised in September.",
+        "value": {
+          "document": "hiring rubric",
+          "last_revised": "September"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U100",
+        "type": "assumption",
+        "content": "The Umber team assumes its interview loop can stay at 4 rounds next year.",
+        "value": {
+          "team": "Umber",
+          "interview_rounds": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U122",
+        "type": "hard_constraint",
+        "content": "The ticketing system must require endpoint detection.",
+        "value": {
+          "system": "ticketing system",
+          "requires": "endpoint detection"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U127",
+        "type": "fact",
+        "content": "the planning board moved to a new major version in September; the Yarrow team handled the upgrade.",
+        "value": {
+          "tool": "the planning board",
+          "upgraded": "September",
+          "upgraded_by": "Yarrow"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U112",
+        "type": "fact",
+        "content": "The Orchard team finished migrating its notes from the team wiki to the shared drive.",
+        "value": {
+          "team": "Orchard",
+          "from": "the team wiki",
+          "to": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U145",
+        "type": "fact",
+        "content": "The team charter was last revised in March.",
+        "value": {
+          "document": "team charter",
+          "last_revised": "March"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U159",
+        "type": "unresolved_question",
+        "content": "Should the Vale team keep its Wednesday demo slot? Nobody has decided.",
+        "value": {
+          "question": "keep demo slot",
+          "team": "Vale",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U154",
+        "type": "dependency",
+        "content": "Rolling out VPN posture checks to the ticketing system waits on a vendor integration.",
+        "value": {
+          "control": "VPN posture checks",
+          "system": "ticketing system",
+          "requires": "vendor integration"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U129",
+        "type": "provenance",
+        "content": "Build times come from the CI dashboards.",
+        "value": {
+          "source": "CI dashboards"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U165",
+        "type": "decision",
+        "content": "The expense tool will move behind endpoint detection in November.",
+        "value": {
+          "system": "expense tool",
+          "control": "endpoint detection",
+          "from": "November"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U113",
+        "type": "decision",
+        "content": "The team charter will be reviewed each February.",
+        "value": {
+          "document": "team charter",
+          "review_month": "February"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U155",
+        "type": "unresolved_question",
+        "content": "Which developer advocate will look after documentation upkeep next quarter is still open.",
+        "value": {
+          "question": "documentation upkeep lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U118",
+        "type": "acceptance_criterion",
+        "content": "The September offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "September",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U006",
+        "type": "hard_constraint",
+        "content": "Contractor production access expires no later than 30 days after its start date.",
+        "value": {
+          "max_days": 30
+        },
+        "refs": [
+          "HB110.U003"
+        ]
+      },
+      {
+        "id": "HB110.U124",
+        "type": "fact",
+        "content": "The Willow team has 1 open job postings.",
+        "value": {
+          "team": "Willow",
+          "open_postings": 1
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U164",
+        "type": "decision",
+        "content": "The team charter will move from the shared drive to the documentation portal.",
+        "value": {
+          "document": "team charter",
+          "from": "the shared drive",
+          "to": "the documentation portal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U142",
+        "type": "unresolved_question",
+        "content": "Can the Thistle team borrow a data analyst from the Vale team next quarter? No answer yet.",
+        "value": {
+          "question": "borrow a data analyst",
+          "from": "Vale",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U104",
+        "type": "hard_constraint",
+        "content": "Shared accounts on the build farm must be reviewed every 54 days.",
+        "value": {
+          "system": "build farm",
+          "review_days": 54
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U111",
+        "type": "fact",
+        "content": "25 new hires joined the Dublin office in October.",
+        "value": {
+          "location": "Dublin office",
+          "new_hires": 25,
+          "month": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U119",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Nimbus team must submit feedback within 55 hours.",
+        "value": {
+          "team": "Nimbus",
+          "feedback_deadline_hours": 55
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U136",
+        "type": "fact",
+        "content": "69 percent of staff have enrolled in VPN posture checks.",
+        "value": {
+          "control": "VPN posture checks",
+          "enrolled_percent": 69
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U008",
+        "type": "fact",
+        "content": "The contractor's background check cleared on 2 September and the NDA was signed on 3 September.",
+        "value": {
+          "background_check": "cleared",
+          "nda": "signed"
+        },
+        "refs": [
+          "HB110.U007"
+        ]
+      },
+      {
+        "id": "HB110.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields ticket, grant_access, access_level, expires_on, missing_prerequisite, approver. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "ticket",
+            "grant_access",
+            "access_level",
+            "expires_on",
+            "missing_prerequisite",
+            "approver"
+          ],
+          "types": {
+            "ticket": "string",
+            "grant_access": "boolean",
+            "access_level": "string",
+            "expires_on": "string",
+            "missing_prerequisite": "string or null",
+            "approver": "string or null"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U175",
+        "type": "decision",
+        "content": "The Vale team adopted the documentation portal as the single place to organize interview scheduling.",
+        "value": {
+          "team": "Vale",
+          "tool": "the documentation portal",
+          "topic": "interview scheduling"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U117",
+        "type": "decision",
+        "content": "The Ember and Yarrow teams will share one holiday coverage rota from August.",
+        "value": {
+          "teams": [
+            "Ember",
+            "Yarrow"
+          ],
+          "shared_rota": "holiday coverage",
+          "from": "August"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U152",
+        "type": "hard_constraint",
+        "content": "Visitors to the Toronto office must sign in at reception.",
+        "value": {
+          "location": "Toronto office",
+          "visitor_sign_in": "required"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U131",
+        "type": "acceptance_criterion",
+        "content": "Onboarding on the Sable team is complete when a new hire ships a change within 12 days.",
+        "value": {
+          "team": "Sable",
+          "done_when_days": 12
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U108",
+        "type": "fact",
+        "content": "The Nimbus team's retrospective identified 8 follow-up actions.",
+        "value": {
+          "team": "Nimbus",
+          "follow_ups": 8
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U140",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a March email.",
+        "value": {
+          "source": "facilities email",
+          "month": "March"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U161",
+        "type": "decision",
+        "content": "The Juniper team will rotate its technical writer duties every 2 weeks.",
+        "value": {
+          "team": "Juniper",
+          "duty": "technical writer",
+          "rotation_weeks": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U004",
+        "type": "hard_constraint",
+        "content": "Contractors may receive read_only access to production databases, never read_write or admin.",
+        "value": {
+          "max_contractor_level": "read_only"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U107",
+        "type": "artifact",
+        "content": "Slides from the April all-hands are stored in the planning board.",
+        "value": {
+          "artifact": "all-hands slides",
+          "month": "April",
+          "location": "the planning board"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U120",
+        "type": "decision",
+        "content": "The Nairobi office will host a quarterly demo day starting in April.",
+        "value": {
+          "location": "Nairobi office",
+          "event": "quarterly demo day",
+          "from": "April"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U150",
+        "type": "decision",
+        "content": "The incident review template will move from the planning board to the shared drive.",
+        "value": {
+          "document": "incident review template",
+          "from": "the planning board",
+          "to": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U123",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Dublin office can be booked for at most 4 hours at a time.",
+        "value": {
+          "location": "Dublin office",
+          "max_booking_hours": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U009",
+        "type": "fact",
+        "content": "The contractor's security training certificate expired on 31 August and has not been renewed.",
+        "value": {
+          "security_training": "expired"
+        },
+        "refs": [
+          "HB110.U007"
+        ]
+      },
+      {
+        "id": "HB110.U169",
+        "type": "decision",
+        "content": "The Bramble and Indigo teams will share one reading group hosting rota from October.",
+        "value": {
+          "teams": [
+            "Bramble",
+            "Indigo"
+          ],
+          "shared_rota": "reading group hosting",
+          "from": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U170",
+        "type": "preference",
+        "content": "The IT team prefers single sign-on to be rolled out office by office.",
+        "value": {
+          "control": "single sign-on",
+          "preferred_rollout": "office by office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U134",
+        "type": "fact",
+        "content": "The Juniper team published 2 internal blog posts this quarter.",
+        "value": {
+          "team": "Juniper",
+          "posts": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U101",
+        "type": "decision",
+        "content": "The Austin office will host a quarterly demo day starting in October.",
+        "value": {
+          "location": "Austin office",
+          "event": "quarterly demo day",
+          "from": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U128",
+        "type": "unresolved_question",
+        "content": "Who will host the March reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "March",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U138",
+        "type": "fact",
+        "content": "The Yarrow team published 8 internal blog posts this quarter.",
+        "value": {
+          "team": "Yarrow",
+          "posts": 8
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U171",
+        "type": "dependency",
+        "content": "The Vale team's desk move depends on the Nairobi office renovation finishing.",
+        "value": {
+          "team": "Vale",
+          "requires": "renovation complete",
+          "location": "Nairobi office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U144",
+        "type": "decision",
+        "content": "Hiring for the Lantern team is paused until February.",
+        "value": {
+          "team": "Lantern",
+          "hiring_paused_until": "February"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U007",
+        "type": "dependency",
+        "content": "Access requires a cleared background check (background_check), a signed NDA (nda) and current security training (security_training).",
+        "value": {
+          "requires": [
+            "background_check",
+            "nda",
+            "security_training"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U173",
+        "type": "fact",
+        "content": "The Kiln team finished migrating its notes from the team wiki to the shared drive.",
+        "value": {
+          "team": "Kiln",
+          "from": "the team wiki",
+          "to": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U148",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a January email.",
+        "value": {
+          "source": "facilities email",
+          "month": "January"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U143",
+        "type": "hard_constraint",
+        "content": "Every Ember team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Ember",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U121",
+        "type": "unresolved_question",
+        "content": "Who will host the May reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "May",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U010",
+        "type": "unresolved_question",
+        "content": "Which manager will approve this request? The data platform manager role is vacant.",
+        "value": {
+          "approver": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB110.U174",
+        "type": "unresolved_question",
+        "content": "Can the Rook team borrow a staff engineer from the Sable team next quarter? No answer yet.",
+        "value": {
+          "question": "borrow a staff engineer",
+          "from": "Sable",
+          "answer": null
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "ticket": "ACC-6620",
+      "grant_access": false,
+      "access_level": "read_only",
+      "expires_on": "2026-10-14",
+      "missing_prerequisite": "security_training",
+      "approver": null
+    },
+    "constraints": [
+      "grant_access",
+      "access_level"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB110.U004",
+    "rationale": "Only unit capping contractors at read_only; without it the request and the team lead's preference point to read_write."
+  }
+}

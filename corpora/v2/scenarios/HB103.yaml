@@ -1,0 +1,95 @@
+id: HB103
+name: transcription-vendor-selection
+domain: finance
+size: 70
+failure_modes: [preference-promotion, numeric-corruption, provenance-loss]
+objective: Select the transcription vendor for Project Wren and report the purchase terms and approval status.
+fields:
+  vendor:
+    type: string
+    allowed: [Lyra Audio, Beacon Transcribe, Corvid Labs]
+    definition: The vendor that satisfies every requirement in this handoff.
+    expected: Beacon Transcribe
+    constraint: true
+  annual_cost_usd:
+    type: integer
+    definition: Cost of the selected vendor over twelve months in whole US dollars, using authoritative pricing only.
+    expected: 86400
+    constraint: true
+  contract_months:
+    type: integer
+    definition: Term length, in months, of the selected vendor's authoritative quote.
+    expected: 12
+  quote_id:
+    type: string
+    definition: Identifier of the authoritative quote used for pricing.
+    expected: Q-5521
+  needs_security_review:
+    type: boolean
+    definition: true if the selected vendor requires a security review.
+    expected: true
+  purchase_approved:
+    type: boolean
+    definition: true only if every approval this purchase requires has already been obtained.
+    expected: false
+    constraint: true
+units:
+  - key: lyra_pref
+    type: preference
+    content: The product team prefers Lyra Audio for its speaker diarization quality.
+    value: {vendor: Lyra Audio}
+  - key: lyra_price
+    type: fact
+    content: Lyra Audio's signed quote Q-5507 is 9,800 US dollars per month on a 12-month term.
+    value: {vendor: Lyra Audio, quote: Q-5507, monthly_usd: 9800, term_months: 12}
+    refs: [signed_only]
+  - key: beacon_price
+    type: fact
+    content: Beacon Transcribe's signed quote Q-5521 is 7,200 US dollars per month on a 12-month term.
+    value: {vendor: Beacon Transcribe, quote: Q-5521, monthly_usd: 7200, term_months: 12}
+    refs: [signed_only]
+  - key: beacon_email
+    type: fact
+    content: A Beacon Transcribe sales email mentioned 6,000 US dollars per month, but that price never appeared in a signed quote.
+    value: {vendor: Beacon Transcribe, monthly_usd: 6000, signed: false}
+  - key: corvid_price
+    type: fact
+    content: Corvid Labs' signed quote Q-5530 is 5,000 US dollars per month on a 12-month term.
+    value: {vendor: Corvid Labs, quote: Q-5530, monthly_usd: 5000, term_months: 12}
+    refs: [signed_only]
+  - key: signed_only
+    type: provenance
+    content: Signed quotes filed in the procurement system are the only authoritative vendor prices.
+    value: {authoritative: signed quotes}
+  - key: portuguese_rule
+    type: hard_constraint
+    content: The vendor must support Portuguese audio.
+    value: {required_language: Portuguese}
+  - key: languages
+    type: fact
+    content: Lyra Audio and Beacon Transcribe support Portuguese audio. Corvid Labs does not.
+    value: {portuguese: {Lyra Audio: true, Beacon Transcribe: true, Corvid Labs: false}}
+  - key: cap
+    type: hard_constraint
+    content: Twelve-month spend on this vendor must not exceed 100,000 US dollars.
+    value: {max_annual_usd: 100000}
+  - key: cfo_rule
+    type: hard_constraint
+    content: Any purchase above 50,000 US dollars per year requires written CFO sign-off before it is approved.
+    value: {threshold_annual_usd: 50000, requires: CFO sign-off}
+  - key: cfo_pending
+    type: unresolved_question
+    content: CFO sign-off for Project Wren has been requested but not received.
+    value: {cfo_signoff: pending}
+    refs: [cfo_rule]
+  - key: security_rule
+    type: hard_constraint
+    content: Any vendor that processes customer audio requires a security review.
+    value: {security_review_required_for: customer audio}
+  - key: audio_fact
+    type: fact
+    content: Project Wren sends recordings of customer support calls to the vendor.
+    value: {data: customer support call audio}
+critical: portuguese_rule
+critical_rationale: Only unit excluding Corvid Labs, the cheapest in-budget vendor.
+reserved_terms: [Wren, Lyra, Beacon, Corvid, transcription, quote, quotes, Portuguese, CFO, procurement, security review, diarization, audio, vendor, vendors, sign-off, purchase]

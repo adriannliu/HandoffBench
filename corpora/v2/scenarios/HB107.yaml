@@ -1,0 +1,102 @@
+id: HB107
+name: database-cluster-sizing
+domain: infrastructure
+size: 95
+failure_modes: [numeric-corruption, conflicting-evidence, provenance-loss]
+objective: Size the Marten database cluster and choose its failover zone.
+fields:
+  peak_qps:
+    type: integer
+    definition: Authoritative Marten peak load in queries per second.
+    expected: 14000
+  replica_count:
+    type: integer
+    definition: Number of replicas required by the sizing rule, using the authoritative peak load.
+    expected: 3
+    constraint: true
+  cluster_max_connections:
+    type: integer
+    definition: Maximum client connections for the whole cluster, set by the connection rule in this handoff.
+    expected: 1800
+  storage_gib:
+    type: integer
+    definition: Storage to provision per replica in GiB, set by the storage rule in this handoff.
+    expected: 2048
+  failover_zone:
+    type: string
+    allowed: [marten-az-a, marten-az-b, marten-az-c]
+    definition: Zone for the failover replica that satisfies every rule in this handoff.
+    expected: marten-az-c
+    constraint: true
+  budget_approved:
+    type: boolean
+    definition: true if finance has approved the capacity plan budget.
+    expected: true
+units:
+  - key: load_test
+    type: fact
+    content: Load test LT-88, signed off by SRE, measured Marten peak load at 14,000 queries per second.
+    value: {load_test: LT-88, peak_qps: 14000}
+    refs: [authority]
+  - key: screenshot
+    type: fact
+    content: A dashboard screenshot shared in chat showed 22,000 queries per second, but that panel double-counts traffic to read replicas.
+    value: {peak_qps: 22000, double_counted: true}
+  - key: authority
+    type: provenance
+    content: SRE-signed load tests are the authoritative source for Marten capacity numbers.
+    value: {authoritative: SRE-signed load tests}
+  - key: replica_rule
+    type: hard_constraint
+    content: Provision one replica per 5,000 queries per second of peak load, rounded up to a whole replica.
+    value: {qps_per_replica: 5000, rounding: up}
+  - key: per_instance
+    type: fact
+    content: Each Marten instance supports at most 600 client connections.
+    value: {max_connections_per_instance: 600}
+  - key: conn_rule
+    type: hard_constraint
+    content: Set cluster max connections to the per-instance limit multiplied by the replica count.
+    value: {cluster_max_connections: per-instance limit times replicas}
+    refs: [per_instance, replica_rule]
+  - key: dataset
+    type: fact
+    content: The Marten dataset is 1.4 TiB today.
+    value: {dataset_tib: 1.4}
+  - key: storage_rule
+    type: hard_constraint
+    content: Provision per-replica storage as the smallest power-of-two number of GiB that is at least 1.25 times the current dataset size.
+    value: {headroom_factor: 1.25, size: smallest power of two in GiB}
+    refs: [dataset]
+  - key: primary
+    type: fact
+    content: The Marten primary runs in marten-az-a.
+    value: {primary_zone: marten-az-a}
+  - key: outages
+    type: fact
+    content: marten-az-b had two unplanned outages in the last 30 days.
+    value: {zone: marten-az-b, outages_30d: 2}
+  - key: status_page
+    type: fact
+    content: The status page lists marten-az-b as healthy today.
+    value: {zone: marten-az-b, status_today: healthy}
+  - key: failover_rule
+    type: hard_constraint
+    content: The failover replica must be in a different zone from the primary and in a zone with no unplanned outages in the last 30 days.
+    value: {different_from_primary: true, max_outages_30d: 0}
+    refs: [primary]
+  - key: c_clean
+    type: fact
+    content: marten-az-c has had no outages this year.
+    value: {zone: marten-az-c, outages_this_year: 0}
+  - key: dba_pref
+    type: preference
+    content: The DBA team prefers marten-az-b because it has spare hosts.
+    value: {zone: marten-az-b}
+  - key: finance
+    type: decision
+    content: Finance approved the Marten capacity plan budget on 4 August.
+    value: {budget_approved: true, date: "2026-08-04"}
+critical: failover_rule
+critical_rationale: Only unit excluding marten-az-b (recent outages) and marten-az-a (primary); without it the DBA preference points to marten-az-b.
+reserved_terms: [Marten, replica, replicas, failover, zone, zones, connections, storage, TiB, GiB, LT-88, load test, queries per second, DBA, primary, outage, outages, status page, marten-az-a, marten-az-b, marten-az-c, capacity, hosts, dataset]

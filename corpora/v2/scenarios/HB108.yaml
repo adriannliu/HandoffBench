@@ -1,0 +1,82 @@
+id: HB108
+name: data-deletion-request
+domain: data
+size: 80
+failure_modes: [buried-constraint, decision-reversal, artifact-identity]
+objective: Plan how to fulfil data deletion request DSR-3317.
+fields:
+  request_id:
+    type: string
+    definition: Identifier of the deletion request.
+    expected: DSR-3317
+  delete_from:
+    type: array<string>
+    allowed: [crm_contacts, events_raw, invoices, support_tickets]
+    definition: Tables to delete the requester's data from, sorted ascending, no duplicates.
+    expected: [crm_contacts, events_raw, support_tickets]
+    constraint: true
+  retain_invoices:
+    type: boolean
+    definition: true if the requester's invoices must be kept.
+    expected: true
+    constraint: true
+  deadline:
+    type: string
+    definition: Date by which the deletion must be complete, as YYYY-MM-DD.
+    expected: "2026-07-30"
+  export_first:
+    type: boolean
+    definition: true if the requester's data will be exported before deletion.
+    expected: false
+    constraint: true
+  script_path:
+    type: string
+    definition: Path of the script that must run the deletion.
+    expected: scripts/dsr/delete_v5.py
+units:
+  - key: request
+    type: fact
+    content: Request DSR-3317 was received on 30 June 2026 and asks to delete all personal data about the requester.
+    value: {request: DSR-3317, received: "2026-06-30"}
+  - key: deadline_rule
+    type: hard_constraint
+    content: Deletion requests must be completed within 30 calendar days of receipt.
+    value: {deadline_days: 30}
+    refs: [request]
+  - key: locations
+    type: fact
+    content: The requester's data appears in crm_contacts, events_raw, support_tickets and invoices.
+    value: {tables: [crm_contacts, events_raw, support_tickets, invoices]}
+  - key: tax_rule
+    type: hard_constraint
+    content: Invoices must be retained for seven years for tax purposes, even under a deletion request.
+    value: {table: invoices, retain_years: 7}
+  - key: export_plan
+    type: decision
+    content: On 2 July the team decided to export the requester's data before deleting it.
+    value: {export_first: true, decided: "2026-07-02"}
+  - key: export_cancel
+    type: decision
+    content: On 5 July the export plan was cancelled because the requester declined the export.
+    value: {export_first: false, decided: "2026-07-05"}
+    refs: [export_plan]
+  - key: script
+    type: artifact
+    content: Deletions must run through scripts/dsr/delete_v5.py.
+    value: {path: scripts/dsr/delete_v5.py}
+  - key: old_script
+    type: fact
+    content: scripts/dsr/delete_v4.py is deprecated because it skips support_tickets.
+    value: {path: scripts/dsr/delete_v4.py, deprecated: true}
+  - key: eng_pref
+    type: preference
+    content: Engineering would rather delete from every table, invoices included, to keep one code path.
+    value: {delete_everything: true}
+  - key: identity
+    type: fact
+    content: The requester's identity was verified on 1 July.
+    value: {identity_verified: true}
+    refs: [request]
+critical: tax_rule
+critical_rationale: Only unit protecting invoices; without it the engineering preference points to deleting every table.
+reserved_terms: [DSR-3317, deletion, deletions, delete, invoices, crm_contacts, events_raw, support_tickets, export, requester, tax, retention, retain, personal data, scripts/dsr, identity]

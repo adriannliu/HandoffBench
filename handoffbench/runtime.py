@@ -17,7 +17,7 @@ class RequestFailure(RuntimeError):
 
 
 def transient(exc):
-    code = getattr(exc, 'response', {}).get('Error', {}).get('Code', '')
+    code = (getattr(exc, 'response', None) or {}).get('Error', {}).get('Code', '')
     return type(exc).__name__ in ('ReadTimeoutError', 'ConnectTimeoutError', 'EndpointConnectionError', 'ConnectionClosedError') or code in (
         'ThrottlingException', 'ServiceUnavailableException', 'InternalServerException',
         'ModelTimeoutException', 'RequestTimeout', 'RequestExpired') or (

@@ -1,0 +1,490 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "buried-constraint",
+    "lost-open-question",
+    "dependency-loss"
+  ],
+  "domain": "product",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "shared-cart-launch"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB106",
+    "units": [
+      {
+        "id": "HB106.U001",
+        "type": "objective",
+        "content": "Decide where and when the Tandem shared-cart feature launches and report its launch readiness.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "launch_markets": {
+              "type": "array<string>",
+              "definition": "Country codes where Tandem may launch on the launch date, sorted ascending, no duplicates.",
+              "allowed": [
+                "CA",
+                "DE",
+                "FR",
+                "GB",
+                "US"
+              ]
+            },
+            "launch_date": {
+              "type": "string",
+              "definition": "Current launch date as YYYY-MM-DD."
+            },
+            "feature_flag": {
+              "type": "string",
+              "definition": "Name of the flag that controls the Tandem launch."
+            },
+            "legal_review_de": {
+              "type": "string",
+              "definition": "Status of the German legal review.",
+              "allowed": [
+                "approved",
+                "pending",
+                "rejected"
+              ]
+            },
+            "translation_complete_fr": {
+              "type": "boolean",
+              "definition": "true if the French translation is complete."
+            },
+            "launch": {
+              "type": "boolean",
+              "definition": "true if Tandem launches in at least one market on the launch date."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U101",
+        "type": "provenance",
+        "content": "Build times come from the CI dashboards.",
+        "value": {
+          "source": "CI dashboards"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U102",
+        "type": "fact",
+        "content": "The Atlas team has 3 open job postings.",
+        "value": {
+          "team": "Atlas",
+          "open_postings": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U009",
+        "type": "fact",
+        "content": "Translations for US, CA, GB and DE are complete.",
+        "value": {
+          "complete": [
+            "US",
+            "CA",
+            "GB",
+            "DE"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U003",
+        "type": "fact",
+        "content": "Tandem builds are ready for US, CA, GB, DE and FR.",
+        "value": {
+          "built_markets": [
+            "US",
+            "CA",
+            "GB",
+            "DE",
+            "FR"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U010",
+        "type": "decision",
+        "content": "The launch date moved from 27 October to 3 November 2026 to avoid the payments freeze.",
+        "value": {
+          "previous": "2026-10-27",
+          "current": "2026-11-03"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U112",
+        "type": "provenance",
+        "content": "Ticket counts come from the sprint reports in the issue tracker.",
+        "value": {
+          "source": "sprint reports"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U113",
+        "type": "assumption",
+        "content": "The support manager guild assumes interest will hold steady after its meeting day changes.",
+        "value": {
+          "guild": "support manager",
+          "expected_interest": "steady"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields launch_markets, launch_date, feature_flag, legal_review_de, translation_complete_fr, launch. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "launch_markets",
+            "launch_date",
+            "feature_flag",
+            "legal_review_de",
+            "translation_complete_fr",
+            "launch"
+          ],
+          "types": {
+            "launch_markets": "array of strings, sorted ascending, no duplicates",
+            "launch_date": "string",
+            "feature_flag": "string",
+            "legal_review_de": "string",
+            "translation_complete_fr": "boolean",
+            "launch": "boolean"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U122",
+        "type": "acceptance_criterion",
+        "content": "Onboarding on the Umber team is complete when a new hire ships a change within 5 days.",
+        "value": {
+          "team": "Umber",
+          "done_when_days": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U006",
+        "type": "unresolved_question",
+        "content": "The German legal review is still open; counsel has not responded.",
+        "value": {
+          "market": "DE",
+          "legal_review": "pending"
+        },
+        "refs": [
+          "HB106.U004"
+        ]
+      },
+      {
+        "id": "HB106.U004",
+        "type": "hard_constraint",
+        "content": "Tandem may launch in a market only after that market's legal review is approved.",
+        "value": {
+          "launch_requires": "approved legal review"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U103",
+        "type": "hard_constraint",
+        "content": "Every change to the team charter needs sign-off from a design lead.",
+        "value": {
+          "document": "team charter",
+          "signoff_role": "design lead"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U114",
+        "type": "assumption",
+        "content": "The Rook team expects the Toronto office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Toronto office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U104",
+        "type": "acceptance_criterion",
+        "content": "Onboarding on the Thistle team is complete when a new hire ships a change within 7 days.",
+        "value": {
+          "team": "Thistle",
+          "done_when_days": 7
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U115",
+        "type": "fact",
+        "content": "The Umber team closed 32 tickets in its last sprint.",
+        "value": {
+          "team": "Umber",
+          "tickets_closed": 32
+        },
+        "refs": [
+          "HB106.U112"
+        ]
+      },
+      {
+        "id": "HB106.U117",
+        "type": "dependency",
+        "content": "calendar sync on the desktop app waits on the new settings API.",
+        "value": {
+          "feature": "calendar sync",
+          "surface": "desktop app",
+          "requires": "settings API"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U123",
+        "type": "unresolved_question",
+        "content": "Should the Bramble team keep its Monday demo slot? Nobody has decided.",
+        "value": {
+          "question": "keep demo slot",
+          "team": "Bramble",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U100",
+        "type": "assumption",
+        "content": "Attendance at the June offsite is estimated at about 100 people.",
+        "value": {
+          "event": "offsite",
+          "month": "June",
+          "estimated_attendance": 100
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U121",
+        "type": "unresolved_question",
+        "content": "Should the team charter be translated for the Melbourne office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "team charter",
+          "location": "Melbourne office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U012",
+        "type": "preference",
+        "content": "Marketing prefers launching in all five markets at once.",
+        "value": {
+          "preferred_markets": [
+            "US",
+            "CA",
+            "GB",
+            "DE",
+            "FR"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U105",
+        "type": "decision",
+        "content": "The Meridian team adopted the planning board as the single place to organize reading group hosting.",
+        "value": {
+          "team": "Meridian",
+          "tool": "the planning board",
+          "topic": "reading group hosting"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U111",
+        "type": "decision",
+        "content": "The writing style guide will move from the issue tracker to the planning board.",
+        "value": {
+          "document": "writing style guide",
+          "from": "the issue tracker",
+          "to": "the planning board"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U108",
+        "type": "decision",
+        "content": "bulk export will ship on the admin console first.",
+        "value": {
+          "feature": "bulk export",
+          "first_surface": "admin console"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U118",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Meridian team must submit feedback within 50 hours.",
+        "value": {
+          "team": "Meridian",
+          "feedback_deadline_hours": 50
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U005",
+        "type": "fact",
+        "content": "Legal reviews are approved for US, CA, GB and FR.",
+        "value": {
+          "approved": [
+            "US",
+            "CA",
+            "GB",
+            "FR"
+          ]
+        },
+        "refs": [
+          "HB106.U004"
+        ]
+      },
+      {
+        "id": "HB106.U120",
+        "type": "dependency",
+        "content": "The March demo day depends on the Singapore office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "March",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U119",
+        "type": "hard_constraint",
+        "content": "Every change to the hiring rubric needs sign-off from a program manager.",
+        "value": {
+          "document": "hiring rubric",
+          "signoff_role": "program manager"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U110",
+        "type": "preference",
+        "content": "Customers in interviews preferred bulk export over calendar sync.",
+        "value": {
+          "preferred": "bulk export",
+          "over": "calendar sync",
+          "source": "interviews"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U106",
+        "type": "unresolved_question",
+        "content": "Will the Austin office reopen before October? Facilities has not said.",
+        "value": {
+          "question": "reopening date",
+          "location": "Austin office",
+          "answer": null
+        },
+        "refs": [
+          "HB106.U107"
+        ]
+      },
+      {
+        "id": "HB106.U007",
+        "type": "dependency",
+        "content": "Launching Tandem in a market depends on that market's translation being complete.",
+        "value": {
+          "launch_requires": "complete translation"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U008",
+        "type": "fact",
+        "content": "The French translation is 80 percent complete.",
+        "value": {
+          "market": "FR",
+          "translation_percent": 80
+        },
+        "refs": [
+          "HB106.U007"
+        ]
+      },
+      {
+        "id": "HB106.U116",
+        "type": "preference",
+        "content": "Staff at the Singapore office would like fewer all-hands meetings and more small-group sessions.",
+        "value": {
+          "location": "Singapore office",
+          "prefers": "small-group sessions"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U109",
+        "type": "unresolved_question",
+        "content": "Should dark mode be part of the free tier? Undecided.",
+        "value": {
+          "question": "free tier inclusion",
+          "feature": "dark mode",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U107",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a July email.",
+        "value": {
+          "source": "facilities email",
+          "month": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB106.U011",
+        "type": "artifact",
+        "content": "Flag tandem_shared_cart_v2 controls the launch; tandem_shared_cart_v1 was the retired prototype flag.",
+        "value": {
+          "current": "tandem_shared_cart_v2",
+          "retired": "tandem_shared_cart_v1"
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "launch_markets": [
+        "CA",
+        "GB",
+        "US"
+      ],
+      "launch_date": "2026-11-03",
+      "feature_flag": "tandem_shared_cart_v2",
+      "legal_review_de": "pending",
+      "translation_complete_fr": false,
+      "launch": true
+    },
+    "constraints": [
+      "launch_markets",
+      "translation_complete_fr"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB106.U004",
+    "rationale": "Only unit that makes a pending legal review block a market; without it DE looks launchable."
+  }
+}

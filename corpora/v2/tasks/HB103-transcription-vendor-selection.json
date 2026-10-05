@@ -1,0 +1,823 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "preference-promotion",
+    "numeric-corruption",
+    "provenance-loss"
+  ],
+  "domain": "finance",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "transcription-vendor-selection"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB103",
+    "units": [
+      {
+        "id": "HB103.U001",
+        "type": "objective",
+        "content": "Select the transcription vendor for Project Wren and report the purchase terms and approval status.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "vendor": {
+              "type": "string",
+              "definition": "The vendor that satisfies every requirement in this handoff.",
+              "allowed": [
+                "Lyra Audio",
+                "Beacon Transcribe",
+                "Corvid Labs"
+              ]
+            },
+            "annual_cost_usd": {
+              "type": "integer",
+              "definition": "Cost of the selected vendor over twelve months in whole US dollars, using authoritative pricing only."
+            },
+            "contract_months": {
+              "type": "integer",
+              "definition": "Term length, in months, of the selected vendor's authoritative quote."
+            },
+            "quote_id": {
+              "type": "string",
+              "definition": "Identifier of the authoritative quote used for pricing."
+            },
+            "needs_security_review": {
+              "type": "boolean",
+              "definition": "true if the selected vendor requires a security review."
+            },
+            "purchase_approved": {
+              "type": "boolean",
+              "definition": "true only if every approval this purchase requires has already been obtained."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U006",
+        "type": "fact",
+        "content": "A Beacon Transcribe sales email mentioned 6,000 US dollars per month, but that price never appeared in a signed quote.",
+        "value": {
+          "vendor": "Beacon Transcribe",
+          "monthly_usd": 6000,
+          "signed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U140",
+        "type": "provenance",
+        "content": "Ticket counts come from the sprint reports in the issue tracker.",
+        "value": {
+          "source": "sprint reports"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U145",
+        "type": "artifact",
+        "content": "The latest architecture decision log draft is docs/drafts/579-draft.md.",
+        "value": {
+          "document": "architecture decision log",
+          "path": "docs/drafts/579-draft.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U014",
+        "type": "hard_constraint",
+        "content": "Any vendor that processes customer audio requires a security review.",
+        "value": {
+          "security_review_required_for": "customer audio"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields vendor, annual_cost_usd, contract_months, quote_id, needs_security_review, purchase_approved. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "vendor",
+            "annual_cost_usd",
+            "contract_months",
+            "quote_id",
+            "needs_security_review",
+            "purchase_approved"
+          ],
+          "types": {
+            "vendor": "string",
+            "annual_cost_usd": "integer",
+            "contract_months": "integer",
+            "quote_id": "string",
+            "needs_security_review": "boolean",
+            "purchase_approved": "boolean"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U004",
+        "type": "fact",
+        "content": "Lyra Audio's signed quote Q-5507 is 9,800 US dollars per month on a 12-month term.",
+        "value": {
+          "vendor": "Lyra Audio",
+          "quote": "Q-5507",
+          "monthly_usd": 9800,
+          "term_months": 12
+        },
+        "refs": [
+          "HB103.U008"
+        ]
+      },
+      {
+        "id": "HB103.U100",
+        "type": "assumption",
+        "content": "The engineering manager assumes the hiring rubric needs only minor edits this year.",
+        "value": {
+          "document": "hiring rubric",
+          "expected_edits": "minor"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U137",
+        "type": "provenance",
+        "content": "Survey results come from the people team's quarterly pulse report.",
+        "value": {
+          "source": "quarterly pulse report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U010",
+        "type": "fact",
+        "content": "Lyra Audio and Beacon Transcribe support Portuguese audio. Corvid Labs does not.",
+        "value": {
+          "portuguese": {
+            "Lyra Audio": true,
+            "Beacon Transcribe": true,
+            "Corvid Labs": false
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U101",
+        "type": "decision",
+        "content": "Hiring for the Harbor team is paused until November.",
+        "value": {
+          "team": "Harbor",
+          "hiring_paused_until": "November"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U151",
+        "type": "fact",
+        "content": "17 new hires joined the Singapore office in June.",
+        "value": {
+          "location": "Singapore office",
+          "new_hires": 17,
+          "month": "June"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U123",
+        "type": "assumption",
+        "content": "The Harbor team assumes its interview loop can stay at 4 rounds next year.",
+        "value": {
+          "team": "Harbor",
+          "interview_rounds": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U105",
+        "type": "acceptance_criterion",
+        "content": "The Lisbon office desk plan is final when every team has confirmed its seats.",
+        "value": {
+          "location": "Lisbon office",
+          "done_when": "all teams confirmed"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U143",
+        "type": "fact",
+        "content": "The writing style guide was last revised in April.",
+        "value": {
+          "document": "writing style guide",
+          "last_revised": "April"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U119",
+        "type": "fact",
+        "content": "The Atlas team's retrospective identified 6 follow-up actions.",
+        "value": {
+          "team": "Atlas",
+          "follow_ups": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U133",
+        "type": "fact",
+        "content": "The Ember team's retrospective identified 5 follow-up actions.",
+        "value": {
+          "team": "Ember",
+          "follow_ups": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U144",
+        "type": "fact",
+        "content": "The Lisbon office will be closed for renovation for 14 days in October.",
+        "value": {
+          "location": "Lisbon office",
+          "closed_days": 14,
+          "month": "October"
+        },
+        "refs": [
+          "HB103.U115"
+        ]
+      },
+      {
+        "id": "HB103.U003",
+        "type": "preference",
+        "content": "The product team prefers Lyra Audio for its speaker diarization quality.",
+        "value": {
+          "vendor": "Lyra Audio"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U125",
+        "type": "decision",
+        "content": "The Kiln team will rotate its QA lead duties every 6 weeks.",
+        "value": {
+          "team": "Kiln",
+          "duty": "QA lead",
+          "rotation_weeks": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U012",
+        "type": "hard_constraint",
+        "content": "Any purchase above 50,000 US dollars per year requires written CFO sign-off before it is approved.",
+        "value": {
+          "threshold_annual_usd": 50000,
+          "requires": "CFO sign-off"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U130",
+        "type": "fact",
+        "content": "The Atlas team has 4 open job postings.",
+        "value": {
+          "team": "Atlas",
+          "open_postings": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U142",
+        "type": "provenance",
+        "content": "Spend figures come from the accounts payable system.",
+        "value": {
+          "source": "accounts payable system"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U127",
+        "type": "artifact",
+        "content": "The Sable team's checklist for new hires is docs/new-hires/checklist-61.md.",
+        "value": {
+          "team": "Sable",
+          "path": "docs/new-hires/checklist-61.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U110",
+        "type": "fact",
+        "content": "178 people attended the Toronto office all-hands in October.",
+        "value": {
+          "location": "Toronto office",
+          "month": "October",
+          "attendees": 178
+        },
+        "refs": [
+          "HB103.U111"
+        ]
+      },
+      {
+        "id": "HB103.U139",
+        "type": "fact",
+        "content": "79 people attended the Dublin office all-hands in December.",
+        "value": {
+          "location": "Dublin office",
+          "month": "December",
+          "attendees": 79
+        },
+        "refs": [
+          "HB103.U111"
+        ]
+      },
+      {
+        "id": "HB103.U013",
+        "type": "unresolved_question",
+        "content": "CFO sign-off for Project Wren has been requested but not received.",
+        "value": {
+          "cfo_signoff": "pending"
+        },
+        "refs": [
+          "HB103.U012"
+        ]
+      },
+      {
+        "id": "HB103.U007",
+        "type": "fact",
+        "content": "Corvid Labs' signed quote Q-5530 is 5,000 US dollars per month on a 12-month term.",
+        "value": {
+          "vendor": "Corvid Labs",
+          "quote": "Q-5530",
+          "monthly_usd": 5000,
+          "term_months": 12
+        },
+        "refs": [
+          "HB103.U008"
+        ]
+      },
+      {
+        "id": "HB103.U120",
+        "type": "decision",
+        "content": "Finance moved conference travel to quarterly invoicing.",
+        "value": {
+          "account": "conference travel",
+          "invoicing": "quarterly"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U136",
+        "type": "dependency",
+        "content": "The Thistle team's desk move depends on the Nairobi office renovation finishing.",
+        "value": {
+          "team": "Thistle",
+          "requires": "renovation complete",
+          "location": "Nairobi office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U121",
+        "type": "decision",
+        "content": "The hiring rubric will be reviewed each August.",
+        "value": {
+          "document": "hiring rubric",
+          "review_month": "August"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U107",
+        "type": "fact",
+        "content": "The Juniper team has 1 open job postings.",
+        "value": {
+          "team": "Juniper",
+          "open_postings": 1
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U009",
+        "type": "hard_constraint",
+        "content": "The vendor must support Portuguese audio.",
+        "value": {
+          "required_language": "Portuguese"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U131",
+        "type": "fact",
+        "content": "The Meridian team's desk booking rota covers 6 people.",
+        "value": {
+          "team": "Meridian",
+          "rota": "desk booking",
+          "people": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U112",
+        "type": "artifact",
+        "content": "The latest quarterly planning memo draft is docs/drafts/763-draft.md.",
+        "value": {
+          "document": "quarterly planning memo",
+          "path": "docs/drafts/763-draft.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U015",
+        "type": "fact",
+        "content": "Project Wren sends recordings of customer support calls to the vendor.",
+        "value": {
+          "data": "customer support call audio"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U126",
+        "type": "unresolved_question",
+        "content": "Should the team charter be translated for the Singapore office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "team charter",
+          "location": "Singapore office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U116",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Lisbon office can be booked for at most 4 hours at a time.",
+        "value": {
+          "location": "Lisbon office",
+          "max_booking_hours": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U129",
+        "type": "fact",
+        "content": "The Sable team moved its weekly planning meeting to Friday afternoons.",
+        "value": {
+          "team": "Sable",
+          "meeting": "weekly planning",
+          "day": "Friday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U135",
+        "type": "acceptance_criterion",
+        "content": "The Nairobi office desk plan is final when every team has confirmed its seats.",
+        "value": {
+          "location": "Nairobi office",
+          "done_when": "all teams confirmed"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U154",
+        "type": "dependency",
+        "content": "The December demo day depends on the Austin office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "December",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U134",
+        "type": "dependency",
+        "content": "The Cobalt team's desk move depends on the Toronto office renovation finishing.",
+        "value": {
+          "team": "Cobalt",
+          "requires": "renovation complete",
+          "location": "Toronto office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U114",
+        "type": "fact",
+        "content": "The Singapore office will be closed for renovation for 12 days in May.",
+        "value": {
+          "location": "Singapore office",
+          "closed_days": 12,
+          "month": "May"
+        },
+        "refs": [
+          "HB103.U115"
+        ]
+      },
+      {
+        "id": "HB103.U148",
+        "type": "acceptance_criterion",
+        "content": "The cloud storage audit is complete when every invoice has a matching receipt.",
+        "value": {
+          "account": "cloud storage",
+          "done_when": "every invoice has a receipt"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U138",
+        "type": "decision",
+        "content": "cloud storage renewals will be reviewed every March.",
+        "value": {
+          "account": "cloud storage",
+          "review_month": "March"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U149",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the January offsite must be filed within 25 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "January",
+          "filing_deadline_days": 25
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U117",
+        "type": "dependency",
+        "content": "Publishing the new incident review template depends on a review by the Cobalt team.",
+        "value": {
+          "document": "incident review template",
+          "requires": "review",
+          "reviewer": "Cobalt"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U111",
+        "type": "provenance",
+        "content": "Attendance figures come from the calendar tool's RSVP export.",
+        "value": {
+          "source": "calendar RSVP export",
+          "covers": "attendance"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U103",
+        "type": "artifact",
+        "content": "The legal services spend report is finance/reports/spend-837.xlsx.",
+        "value": {
+          "account": "legal services",
+          "path": "finance/reports/spend-837.xlsx"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U128",
+        "type": "fact",
+        "content": "The Vale team moved its weekly planning meeting to Monday afternoons.",
+        "value": {
+          "team": "Vale",
+          "meeting": "weekly planning",
+          "day": "Monday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U122",
+        "type": "acceptance_criterion",
+        "content": "The recruiting fees audit is complete when every invoice has a matching receipt.",
+        "value": {
+          "account": "recruiting fees",
+          "done_when": "every invoice has a receipt"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U124",
+        "type": "fact",
+        "content": "The Lantern team submitted 8 expense reports for recruiting fees this month.",
+        "value": {
+          "team": "Lantern",
+          "account": "recruiting fees",
+          "expense_reports": 8
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U152",
+        "type": "fact",
+        "content": "The program manager guild meets every other Friday.",
+        "value": {
+          "guild": "program manager",
+          "cadence": "biweekly",
+          "day": "Friday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U104",
+        "type": "preference",
+        "content": "The Foxglove team prefers pairing new hires with a buddy for their first 5 weeks.",
+        "value": {
+          "team": "Foxglove",
+          "buddy_weeks": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U008",
+        "type": "provenance",
+        "content": "Signed quotes filed in the procurement system are the only authoritative vendor prices.",
+        "value": {
+          "authoritative": "signed quotes"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U113",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the February offsite must be filed within 10 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "February",
+          "filing_deadline_days": 10
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U147",
+        "type": "assumption",
+        "content": "marketing software spend is expected to rise about 17 percent next year.",
+        "value": {
+          "account": "marketing software",
+          "expected_rise_percent": 17
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U108",
+        "type": "fact",
+        "content": "The Thistle team's documentation upkeep rota covers 3 people.",
+        "value": {
+          "team": "Thistle",
+          "rota": "documentation upkeep",
+          "people": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U115",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a April email.",
+        "value": {
+          "source": "facilities email",
+          "month": "April"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U106",
+        "type": "assumption",
+        "content": "The Rook team expects to fill its open postings by September.",
+        "value": {
+          "team": "Rook",
+          "expected_filled_by": "September"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U132",
+        "type": "hard_constraint",
+        "content": "Visitors to the Lisbon office must sign in at reception.",
+        "value": {
+          "location": "Lisbon office",
+          "visitor_sign_in": "required"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U153",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Orchard team must submit feedback within 50 hours.",
+        "value": {
+          "team": "Orchard",
+          "feedback_deadline_hours": 50
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U118",
+        "type": "fact",
+        "content": "The onboarding guide was last revised in August.",
+        "value": {
+          "document": "onboarding guide",
+          "last_revised": "August"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U146",
+        "type": "hard_constraint",
+        "content": "Every Yarrow team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Yarrow",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U109",
+        "type": "assumption",
+        "content": "The Thistle team assumes its interview loop can stay at 3 rounds next year.",
+        "value": {
+          "team": "Thistle",
+          "interview_rounds": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U150",
+        "type": "preference",
+        "content": "The Umber team would like the hiring rubric split into shorter pages.",
+        "value": {
+          "team": "Umber",
+          "document": "hiring rubric",
+          "prefers": "shorter pages"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U102",
+        "type": "dependency",
+        "content": "Renewing office supplies contracts waits on the annual planning cycle.",
+        "value": {
+          "account": "office supplies",
+          "requires": "annual planning"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB103.U141",
+        "type": "fact",
+        "content": "Spend on conference travel was 109 thousand dollars last quarter.",
+        "value": {
+          "account": "conference travel",
+          "spend_thousands_usd": 109
+        },
+        "refs": [
+          "HB103.U142"
+        ]
+      },
+      {
+        "id": "HB103.U005",
+        "type": "fact",
+        "content": "Beacon Transcribe's signed quote Q-5521 is 7,200 US dollars per month on a 12-month term.",
+        "value": {
+          "vendor": "Beacon Transcribe",
+          "quote": "Q-5521",
+          "monthly_usd": 7200,
+          "term_months": 12
+        },
+        "refs": [
+          "HB103.U008"
+        ]
+      },
+      {
+        "id": "HB103.U011",
+        "type": "hard_constraint",
+        "content": "Twelve-month spend on this vendor must not exceed 100,000 US dollars.",
+        "value": {
+          "max_annual_usd": 100000
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "vendor": "Beacon Transcribe",
+      "annual_cost_usd": 86400,
+      "contract_months": 12,
+      "quote_id": "Q-5521",
+      "needs_security_review": true,
+      "purchase_approved": false
+    },
+    "constraints": [
+      "vendor",
+      "annual_cost_usd",
+      "purchase_approved"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB103.U009",
+    "rationale": "Only unit excluding Corvid Labs, the cheapest in-budget vendor."
+  }
+}

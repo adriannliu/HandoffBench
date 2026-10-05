@@ -1,0 +1,80 @@
+id: HB113
+name: subscription-price-change
+domain: product
+size: 75
+failure_modes: [decision-reversal, numeric-corruption, lost-open-question]
+objective: Finalize the Heath subscription price change and whether its announcement can go out as scheduled.
+fields:
+  monthly_price_cents:
+    type: integer
+    definition: New monthly Heath price in US cents.
+    expected: 1299
+    constraint: true
+  annual_price_cents:
+    type: integer
+    definition: New annual Heath price in US cents, set by the annual pricing rule.
+    expected: 12990
+  effective_date:
+    type: string
+    definition: Earliest effective date for the new price that satisfies every rule in this handoff, as YYYY-MM-DD.
+    expected: "2027-01-01"
+    constraint: true
+  grandfather_existing:
+    type: boolean
+    definition: true if existing subscribers keep their current price for a period.
+    expected: true
+  comms_ready:
+    type: boolean
+    definition: true only if the announcement may be sent as scheduled under the rules in this handoff.
+    expected: false
+    constraint: true
+units:
+  - key: first_price
+    type: decision
+    content: On 1 October the pricing committee set the new Heath monthly price at 14.99 US dollars.
+    value: {monthly_usd: 14.99, decided: "2026-10-01"}
+  - key: reversal
+    type: decision
+    content: On 8 October the pricing committee replaced that price with 12.99 US dollars after churn modeling.
+    value: {monthly_usd: 12.99, decided: "2026-10-08"}
+    refs: [first_price]
+  - key: notice_rule
+    type: hard_constraint
+    content: Customers must receive at least 60 days' notice before a price increase takes effect.
+    value: {min_notice_days: 60}
+  - key: month_rule
+    type: hard_constraint
+    content: Heath price changes take effect only on the first day of a month.
+    value: {effective_day: 1}
+  - key: send_date
+    type: fact
+    content: The announcement email is scheduled to be sent on 15 October 2026.
+    value: {send_date: "2026-10-15"}
+  - key: proposal
+    type: decision
+    content: Product proposed 1 December 2026 as the effective date.
+    value: {proposed_effective: "2026-12-01", status: proposal}
+  - key: annual_rule
+    type: hard_constraint
+    content: Annual Heath plans are priced at exactly ten times the monthly price.
+    value: {annual_multiplier: 10}
+  - key: grandfather
+    type: decision
+    content: Existing Heath subscribers keep their current price for 12 months.
+    value: {grandfather_months: 12}
+  - key: legal_q
+    type: unresolved_question
+    content: Legal has not yet reviewed the announcement copy, and no review date is set.
+    value: {legal_review: not started}
+  - key: copy_rule
+    type: hard_constraint
+    content: Announcement copy requires legal review before it is sent.
+    value: {send_requires: legal review}
+    refs: [legal_q]
+  - key: increase
+    type: fact
+    content: The current Heath monthly price is 9.99 US dollars, so the change is an increase.
+    value: {current_monthly_usd: 9.99}
+critical: notice_rule
+critical_rationale: Only unit ruling out the proposed 1 December date.
+reserved_terms: [Heath, price, prices, pricing, priced, subscription, subscribers, annual, notice, announcement, churn, legal, cents, monthly, dollars, effective date, copy, email]

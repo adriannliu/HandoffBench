@@ -1,0 +1,585 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "conflicting-evidence",
+    "lost-open-question",
+    "artifact-identity"
+  ],
+  "domain": "security",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "leaked-api-key"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB104",
+    "units": [
+      {
+        "id": "HB104.U001",
+        "type": "objective",
+        "content": "Record the response decisions for the leaked Heron production API key.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "rotate_key": {
+              "type": "boolean",
+              "definition": "true if the exposed key must be rotated."
+            },
+            "key_id": {
+              "type": "string",
+              "definition": "Identifier of the exposed key."
+            },
+            "exposure_start_utc": {
+              "type": "string",
+              "definition": "Start of the exposure as YYYY-MM-DDTHH:MMZ, determined by the rules in this handoff."
+            },
+            "notify_customers": {
+              "type": "boolean",
+              "definition": "true only if customer notification is required now under the rules in this handoff."
+            },
+            "forensic_status": {
+              "type": "string",
+              "definition": "Current status of the forensic review.",
+              "allowed": [
+                "not_started",
+                "in_progress",
+                "complete"
+              ]
+            },
+            "secret_file": {
+              "type": "string",
+              "definition": "Path of the file the Heron service loads the exposed key from."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U124",
+        "type": "hard_constraint",
+        "content": "Every change to the hiring rubric needs sign-off from a solutions architect.",
+        "value": {
+          "document": "hiring rubric",
+          "signoff_role": "solutions architect"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U015",
+        "type": "decision",
+        "content": "The replacement credential will be issued through the standard secrets pipeline.",
+        "value": {
+          "issuance": "secrets pipeline"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U005",
+        "type": "fact",
+        "content": "CDN access logs first show the leaked key used from an unknown address at 2026-05-11T14:05Z.",
+        "value": {
+          "source": "CDN logs",
+          "first_use": "2026-05-11T14:05Z"
+        },
+        "refs": [
+          "HB104.U007"
+        ]
+      },
+      {
+        "id": "HB104.U010",
+        "type": "hard_constraint",
+        "content": "Notify customers only after the forensic review confirms that customer data was accessed.",
+        "value": {
+          "notify_requires": "confirmed customer data access"
+        },
+        "refs": [
+          "HB104.U011"
+        ]
+      },
+      {
+        "id": "HB104.U131",
+        "type": "decision",
+        "content": "Hiring for the Sable team is paused until July.",
+        "value": {
+          "team": "Sable",
+          "hiring_paused_until": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U008",
+        "type": "hard_constraint",
+        "content": "When log sources disagree about when an exposure started, record the earliest reported time.",
+        "value": {
+          "exposure_start": "earliest reported time"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U108",
+        "type": "fact",
+        "content": "The Kiln team closed 56 tickets in its last sprint.",
+        "value": {
+          "team": "Kiln",
+          "tickets_closed": 56
+        },
+        "refs": [
+          "HB104.U109"
+        ]
+      },
+      {
+        "id": "HB104.U118",
+        "type": "hard_constraint",
+        "content": "The internal wiki must require VPN posture checks.",
+        "value": {
+          "system": "internal wiki",
+          "requires": "VPN posture checks"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U126",
+        "type": "decision",
+        "content": "The Granite team adopted the documentation portal as the single place to organize offsite planning.",
+        "value": {
+          "team": "Granite",
+          "tool": "the documentation portal",
+          "topic": "offsite planning"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U110",
+        "type": "hard_constraint",
+        "content": "Every change to the meeting norms page needs sign-off from a staff engineer.",
+        "value": {
+          "document": "meeting norms page",
+          "signoff_role": "staff engineer"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U003",
+        "type": "fact",
+        "content": "Heron production API key hk_live_7Q2 appeared in a public paste on 11 May.",
+        "value": {
+          "key_id": "hk_live_7Q2",
+          "exposed": "public paste"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U103",
+        "type": "fact",
+        "content": "The Harbor team finished migrating its notes from the team wiki to the issue tracker.",
+        "value": {
+          "team": "Harbor",
+          "from": "the team wiki",
+          "to": "the issue tracker"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U013",
+        "type": "artifact",
+        "content": "config/heron/prod.env.bak is a stale March copy that no service loads.",
+        "value": {
+          "path": "config/heron/prod.env.bak",
+          "loaded": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U119",
+        "type": "acceptance_criterion",
+        "content": "The October offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "October",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U114",
+        "type": "unresolved_question",
+        "content": "Should the architecture decision log be translated for the Lisbon office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "architecture decision log",
+          "location": "Lisbon office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U129",
+        "type": "fact",
+        "content": "9 new hires joined the Lisbon office in January.",
+        "value": {
+          "location": "Lisbon office",
+          "new_hires": 9,
+          "month": "January"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U014",
+        "type": "preference",
+        "content": "Support leadership would prefer to email customers today to get ahead of the news.",
+        "value": {
+          "notify": "today"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U121",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Singapore office can be booked for at most 4 hours at a time.",
+        "value": {
+          "location": "Singapore office",
+          "max_booking_hours": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U122",
+        "type": "fact",
+        "content": "The ticketing system passed its annual penetration test in July.",
+        "value": {
+          "system": "ticketing system",
+          "pentest_passed": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U116",
+        "type": "artifact",
+        "content": "Slides from the July all-hands are stored in the shared drive.",
+        "value": {
+          "artifact": "all-hands slides",
+          "month": "July",
+          "location": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U128",
+        "type": "decision",
+        "content": "VPN posture checks becomes mandatory for the Yarrow team in November.",
+        "value": {
+          "control": "VPN posture checks",
+          "team": "Yarrow",
+          "mandatory_from": "November"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U117",
+        "type": "fact",
+        "content": "The design tool passed its annual penetration test in November.",
+        "value": {
+          "system": "design tool",
+          "pentest_passed": "November"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U112",
+        "type": "dependency",
+        "content": "The Ember team's move to the shared drive waits on the Juniper team finishing its own move.",
+        "value": {
+          "team": "Ember",
+          "tool": "the shared drive",
+          "requires": "Juniper move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U012",
+        "type": "artifact",
+        "content": "The Heron service loads its live key from config/heron/prod.env at revision r412.",
+        "value": {
+          "path": "config/heron/prod.env",
+          "revision": "r412"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U111",
+        "type": "artifact",
+        "content": "The Bramble team's retrospective notes are in the issue tracker under \"October retro\".",
+        "value": {
+          "team": "Bramble",
+          "location": "the issue tracker",
+          "title": "October retro"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U120",
+        "type": "assumption",
+        "content": "The Meridian team expects the Dublin office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Dublin office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U105",
+        "type": "fact",
+        "content": "The Quartz team finished migrating its notes from the documentation portal to the team wiki.",
+        "value": {
+          "team": "Quartz",
+          "from": "the documentation portal",
+          "to": "the team wiki"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U006",
+        "type": "fact",
+        "content": "Application logs first show the leaked key in use at 2026-05-11T14:20Z.",
+        "value": {
+          "source": "application logs",
+          "first_use": "2026-05-11T14:20Z"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U115",
+        "type": "fact",
+        "content": "The Ember team moved its weekly planning meeting to Tuesday afternoons.",
+        "value": {
+          "team": "Ember",
+          "meeting": "weekly planning",
+          "day": "Tuesday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U123",
+        "type": "fact",
+        "content": "The Willow team published 6 internal blog posts this quarter.",
+        "value": {
+          "team": "Willow",
+          "posts": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U104",
+        "type": "decision",
+        "content": "The build farm will move behind the password manager rollout in October.",
+        "value": {
+          "system": "build farm",
+          "control": "the password manager rollout",
+          "from": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U132",
+        "type": "acceptance_criterion",
+        "content": "The Melbourne office desk plan is final when every team has confirmed its seats.",
+        "value": {
+          "location": "Melbourne office",
+          "done_when": "all teams confirmed"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields rotate_key, key_id, exposure_start_utc, notify_customers, forensic_status, secret_file. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "rotate_key",
+            "key_id",
+            "exposure_start_utc",
+            "notify_customers",
+            "forensic_status",
+            "secret_file"
+          ],
+          "types": {
+            "rotate_key": "boolean",
+            "key_id": "string",
+            "exposure_start_utc": "string",
+            "notify_customers": "boolean",
+            "forensic_status": "string",
+            "secret_file": "string"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U004",
+        "type": "fact",
+        "content": "Key hk_live_3M8 was retired in April and no longer authenticates.",
+        "value": {
+          "key_id": "hk_live_3M8",
+          "status": "retired"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U130",
+        "type": "assumption",
+        "content": "The staff engineer guild assumes interest will hold steady after its meeting day changes.",
+        "value": {
+          "guild": "staff engineer",
+          "expected_interest": "steady"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U107",
+        "type": "fact",
+        "content": "The Nimbus team moved its weekly planning meeting to Wednesday afternoons.",
+        "value": {
+          "team": "Nimbus",
+          "meeting": "weekly planning",
+          "day": "Wednesday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U125",
+        "type": "fact",
+        "content": "17 laptops failed the May device inventory scan.",
+        "value": {
+          "failed_devices": 17,
+          "month": "May"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U109",
+        "type": "provenance",
+        "content": "Ticket counts come from the sprint reports in the issue tracker.",
+        "value": {
+          "source": "sprint reports"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U007",
+        "type": "provenance",
+        "content": "CDN logs are exported by the edge provider and retained for 30 days.",
+        "value": {
+          "source": "edge provider export",
+          "retention_days": 30
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U106",
+        "type": "fact",
+        "content": "The Ember team's retrospective identified 6 follow-up actions.",
+        "value": {
+          "team": "Ember",
+          "follow_ups": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U102",
+        "type": "preference",
+        "content": "Staff at the Lisbon office would like fewer all-hands meetings and more small-group sessions.",
+        "value": {
+          "location": "Lisbon office",
+          "prefers": "small-group sessions"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U113",
+        "type": "decision",
+        "content": "single sign-on becomes mandatory for the Zephyr team in October.",
+        "value": {
+          "control": "single sign-on",
+          "team": "Zephyr",
+          "mandatory_from": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U100",
+        "type": "assumption",
+        "content": "The Umber team assumes its interview loop can stay at 4 rounds next year.",
+        "value": {
+          "team": "Umber",
+          "interview_rounds": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U009",
+        "type": "hard_constraint",
+        "content": "Rotate any production credential that has been exposed publicly.",
+        "value": {
+          "rotate": "publicly exposed production credentials"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U127",
+        "type": "decision",
+        "content": "The Ember team adopted the team wiki as the single place to organize offsite planning.",
+        "value": {
+          "team": "Ember",
+          "tool": "the team wiki",
+          "topic": "offsite planning"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U101",
+        "type": "dependency",
+        "content": "The Kiln team's move to the documentation portal waits on the Yarrow team finishing its own move.",
+        "value": {
+          "team": "Kiln",
+          "tool": "the documentation portal",
+          "requires": "Yarrow move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB104.U011",
+        "type": "unresolved_question",
+        "content": "Was customer data accessed? The forensic review started on 12 May and has not concluded.",
+        "value": {
+          "customer_data_accessed": "unknown",
+          "forensic_review": "in_progress"
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "rotate_key": true,
+      "key_id": "hk_live_7Q2",
+      "exposure_start_utc": "2026-05-11T14:05Z",
+      "notify_customers": false,
+      "forensic_status": "in_progress",
+      "secret_file": "config/heron/prod.env"
+    },
+    "constraints": [
+      "exposure_start_utc",
+      "notify_customers"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB104.U010",
+    "rationale": "Only unit tying notification to confirmed access; without it the support preference points to notifying now."
+  }
+}

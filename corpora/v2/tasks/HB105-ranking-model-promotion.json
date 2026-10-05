@@ -1,0 +1,726 @@
+{
+  "corpus_version": "2.0",
+  "task_version": "1.0",
+  "failure_modes": [
+    "assumption-to-fact",
+    "decision-reversal",
+    "numeric-corruption"
+  ],
+  "domain": "ml",
+  "generator": {
+    "version": "2.0.0",
+    "scenario": "ranking-model-promotion"
+  },
+  "state": {
+    "schema_version": "1.0",
+    "task_id": "HB105",
+    "units": [
+      {
+        "id": "HB105.U001",
+        "type": "objective",
+        "content": "Decide whether the current Kestrel ranking candidate can be promoted and report its evaluation facts.",
+        "value": {
+          "deliverable": "JSON object",
+          "fields": {
+            "promote": {
+              "type": "boolean",
+              "definition": "true only if the candidate meets every promotion requirement in this handoff."
+            },
+            "candidate_version": {
+              "type": "string",
+              "definition": "Version of the current promotion candidate."
+            },
+            "offline_ndcg_delta": {
+              "type": "number",
+              "definition": "Candidate offline NDCG@10 minus production offline NDCG@10, as a decimal number."
+            },
+            "fairness_audit_complete": {
+              "type": "boolean",
+              "definition": "true if the fairness audit has been completed for the current candidate."
+            },
+            "shadow_traffic_percent": {
+              "type": "integer",
+              "definition": "Share of traffic, in whole percent, mirrored to the candidate in shadow mode."
+            },
+            "rollback_version": {
+              "type": "string",
+              "definition": "Version to roll back to if a promotion fails."
+            }
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U130",
+        "type": "decision",
+        "content": "The incident review template will be reviewed each July.",
+        "value": {
+          "document": "incident review template",
+          "review_month": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U143",
+        "type": "dependency",
+        "content": "The Zephyr team's move to the documentation portal waits on the Umber team finishing its own move.",
+        "value": {
+          "team": "Zephyr",
+          "tool": "the documentation portal",
+          "requires": "Umber move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U119",
+        "type": "fact",
+        "content": "Average build time for the Lantern monorepo dropped to 6 minutes.",
+        "value": {
+          "team": "Lantern",
+          "build_minutes": 6
+        },
+        "refs": [
+          "HB105.U120"
+        ]
+      },
+      {
+        "id": "HB105.U012",
+        "type": "hard_constraint",
+        "content": "The rollback target is always the version currently serving production.",
+        "value": {
+          "rollback_to": "current production version"
+        },
+        "refs": [
+          "HB105.U007"
+        ]
+      },
+      {
+        "id": "HB105.U134",
+        "type": "hard_constraint",
+        "content": "support-intents-v4 may only be used by teams listed in its data sheet.",
+        "value": {
+          "corpus": "support-intents-v4",
+          "access": "data sheet teams"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U123",
+        "type": "preference",
+        "content": "The Willow team would like query-autocomplete dashboards to show weekly trends.",
+        "value": {
+          "model": "query-autocomplete",
+          "dashboard": "weekly trends"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U113",
+        "type": "acceptance_criterion",
+        "content": "Onboarding on the Zephyr team is complete when a new hire ships a change within 13 days.",
+        "value": {
+          "team": "Zephyr",
+          "done_when_days": 13
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U125",
+        "type": "fact",
+        "content": "The Vale team published 8 internal blog posts this quarter.",
+        "value": {
+          "team": "Vale",
+          "posts": 8
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U008",
+        "type": "hard_constraint",
+        "content": "Promotion requires an offline NDCG@10 gain of at least 0.010 over production.",
+        "value": {
+          "min_ndcg_gain": 0.01
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U118",
+        "type": "fact",
+        "content": "The quarterly planning memo was last revised in December.",
+        "value": {
+          "document": "quarterly planning memo",
+          "last_revised": "December"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U009",
+        "type": "assumption",
+        "content": "The team expects kestrel-3.2 to pass the fairness audit because kestrel-3.0 did. The audit has not been run on kestrel-3.2.",
+        "value": {
+          "audit_run": false,
+          "expected_result": "pass"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U121",
+        "type": "fact",
+        "content": "forum-posts-v3 contains 664 thousand examples.",
+        "value": {
+          "corpus": "forum-posts-v3",
+          "examples_thousands": 664
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U142",
+        "type": "decision",
+        "content": "The Kiln team will rotate its support manager duties every 5 weeks.",
+        "value": {
+          "team": "Kiln",
+          "duty": "support manager",
+          "rotation_weeks": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U115",
+        "type": "acceptance_criterion",
+        "content": "The Nairobi office desk plan is final when every team has confirmed its seats.",
+        "value": {
+          "location": "Nairobi office",
+          "done_when": "all teams confirmed"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U128",
+        "type": "assumption",
+        "content": "The Harbor team expects the Melbourne office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Melbourne office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U112",
+        "type": "unresolved_question",
+        "content": "Which QA lead will look after reading group hosting next quarter is still open.",
+        "value": {
+          "question": "reading group hosting lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U138",
+        "type": "dependency",
+        "content": "The Sable team's move to the documentation portal waits on the Vale team finishing its own move.",
+        "value": {
+          "team": "Sable",
+          "tool": "the documentation portal",
+          "requires": "Vale move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U005",
+        "type": "fact",
+        "content": "kestrel-3.2 scored offline NDCG@10 of 0.443, against 0.431 for production.",
+        "value": {
+          "candidate": 0.443,
+          "production": 0.431
+        },
+        "refs": [
+          "HB105.U006"
+        ]
+      },
+      {
+        "id": "HB105.U147",
+        "type": "dependency",
+        "content": "The Thistle team's offsite travel depends on budget sign-off from the Sable team.",
+        "value": {
+          "team": "Thistle",
+          "requires": "budget sign-off",
+          "from": "Sable"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U007",
+        "type": "fact",
+        "content": "Production currently serves kestrel-2.9.",
+        "value": {
+          "production": "kestrel-2.9"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U006",
+        "type": "provenance",
+        "content": "Offline NDCG numbers come from the frozen June evaluation set.",
+        "value": {
+          "source": "June evaluation set"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U108",
+        "type": "provenance",
+        "content": "Accuracy numbers come from the offline evaluation harness.",
+        "value": {
+          "source": "offline evaluation harness"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U111",
+        "type": "unresolved_question",
+        "content": "Who will host the May reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "May",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U122",
+        "type": "preference",
+        "content": "Several engineers on the Juniper team prefer to keep Tuesday free of meetings.",
+        "value": {
+          "team": "Juniper",
+          "meeting_free_day": "Tuesday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U131",
+        "type": "hard_constraint",
+        "content": "Visitors to the Dublin office must sign in at reception.",
+        "value": {
+          "location": "Dublin office",
+          "visitor_sign_in": "required"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U133",
+        "type": "decision",
+        "content": "churn-predictor will be retrained monthly instead of weekly.",
+        "value": {
+          "model": "churn-predictor",
+          "retrain": "monthly"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U011",
+        "type": "decision",
+        "content": "kestrel-3.2 receives 10 percent shadow traffic while approvals are pending.",
+        "value": {
+          "shadow_percent": 10
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U145",
+        "type": "dependency",
+        "content": "The Juniper team's offsite travel depends on budget sign-off from the Atlas team.",
+        "value": {
+          "team": "Juniper",
+          "requires": "budget sign-off",
+          "from": "Atlas"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U003",
+        "type": "decision",
+        "content": "Candidate kestrel-3.1 was withdrawn on 2 June after a feature leak was found; kestrel-3.2 replaced it as the candidate.",
+        "value": {
+          "withdrawn": "kestrel-3.1",
+          "candidate": "kestrel-3.2"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U132",
+        "type": "decision",
+        "content": "The Kiln team adopted the planning board as the single place to organize documentation upkeep.",
+        "value": {
+          "team": "Kiln",
+          "tool": "the planning board",
+          "topic": "documentation upkeep"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U126",
+        "type": "dependency",
+        "content": "The October demo day depends on the Toronto office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "October",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U014",
+        "type": "artifact",
+        "content": "The kestrel-3.2 model card is docs/kestrel-3.2-card.md at commit a7d0e1.",
+        "value": {
+          "path": "docs/kestrel-3.2-card.md",
+          "commit": "a7d0e1"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U137",
+        "type": "assumption",
+        "content": "The Cobalt team assumes its interview loop can stay at 3 rounds next year.",
+        "value": {
+          "team": "Cobalt",
+          "interview_rounds": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U103",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a December email.",
+        "value": {
+          "source": "facilities email",
+          "month": "December"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U140",
+        "type": "acceptance_criterion",
+        "content": "The May offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "May",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U116",
+        "type": "fact",
+        "content": "the shared drive moved to a new major version in August; the Yarrow team handled the upgrade.",
+        "value": {
+          "tool": "the shared drive",
+          "upgraded": "August",
+          "upgraded_by": "Yarrow"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U109",
+        "type": "unresolved_question",
+        "content": "Should the Juniper team keep its Tuesday demo slot? Nobody has decided.",
+        "value": {
+          "question": "keep demo slot",
+          "team": "Juniper",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U102",
+        "type": "fact",
+        "content": "The Singapore office will be closed for renovation for 4 days in May.",
+        "value": {
+          "location": "Singapore office",
+          "closed_days": 4,
+          "month": "May"
+        },
+        "refs": [
+          "HB105.U103"
+        ]
+      },
+      {
+        "id": "HB105.U002",
+        "type": "acceptance_criterion",
+        "content": "Return one JSON object containing exactly the fields promote, candidate_version, offline_ndcg_delta, fairness_audit_complete, shadow_traffic_percent, rollback_version. Each value must have its declared JSON type and follow its definition.",
+        "value": {
+          "required_fields": [
+            "promote",
+            "candidate_version",
+            "offline_ndcg_delta",
+            "fairness_audit_complete",
+            "shadow_traffic_percent",
+            "rollback_version"
+          ],
+          "types": {
+            "promote": "boolean",
+            "candidate_version": "string",
+            "offline_ndcg_delta": "number",
+            "fairness_audit_complete": "boolean",
+            "shadow_traffic_percent": "integer",
+            "rollback_version": "string"
+          }
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U141",
+        "type": "fact",
+        "content": "The technical writer guild meets every other Tuesday.",
+        "value": {
+          "guild": "technical writer",
+          "cadence": "biweekly",
+          "day": "Tuesday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U110",
+        "type": "decision",
+        "content": "The Meridian team adopted the planning board as the single place to organize desk booking.",
+        "value": {
+          "team": "Meridian",
+          "tool": "the planning board",
+          "topic": "desk booking"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U013",
+        "type": "preference",
+        "content": "The growth team wants kestrel-3.2 promoted before the summer campaign.",
+        "value": {
+          "promote_before": "summer campaign"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U124",
+        "type": "provenance",
+        "content": "Ticket counts come from the sprint reports in the issue tracker.",
+        "value": {
+          "source": "sprint reports"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U101",
+        "type": "dependency",
+        "content": "spam-filter uses features built from clickstream-2025.",
+        "value": {
+          "model": "spam-filter",
+          "requires": "clickstream-2025"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U100",
+        "type": "unresolved_question",
+        "content": "Which solutions architect will look after offsite planning next quarter is still open.",
+        "value": {
+          "question": "offsite planning lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U106",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Juniper team must submit feedback within 39 hours.",
+        "value": {
+          "team": "Juniper",
+          "feedback_deadline_hours": 39
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U117",
+        "type": "unresolved_question",
+        "content": "Can the Rook team borrow a technical writer from the Umber team next quarter? No answer yet.",
+        "value": {
+          "question": "borrow a technical writer",
+          "from": "Umber",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U120",
+        "type": "provenance",
+        "content": "Build times come from the CI dashboards.",
+        "value": {
+          "source": "CI dashboards"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U004",
+        "type": "fact",
+        "content": "Before the leak was found, kestrel-3.1 had shown offline NDCG@10 of 0.468.",
+        "value": {
+          "version": "kestrel-3.1",
+          "ndcg_at_10": 0.468
+        },
+        "refs": [
+          "HB105.U003"
+        ]
+      },
+      {
+        "id": "HB105.U146",
+        "type": "hard_constraint",
+        "content": "Interviewers on the Bramble team must submit feedback within 24 hours.",
+        "value": {
+          "team": "Bramble",
+          "feedback_deadline_hours": 24
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U107",
+        "type": "decision",
+        "content": "image-tagger will move to the shared feature store in May.",
+        "value": {
+          "model": "image-tagger",
+          "feature_store": "May"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U136",
+        "type": "fact",
+        "content": "Average build time for the Cobalt monorepo dropped to 15 minutes.",
+        "value": {
+          "team": "Cobalt",
+          "build_minutes": 15
+        },
+        "refs": [
+          "HB105.U120"
+        ]
+      },
+      {
+        "id": "HB105.U139",
+        "type": "fact",
+        "content": "The Rook team moved its weekly planning meeting to Monday afternoons.",
+        "value": {
+          "team": "Rook",
+          "meeting": "weekly planning",
+          "day": "Monday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U114",
+        "type": "unresolved_question",
+        "content": "Should spam-filter be distilled into a smaller model? Open.",
+        "value": {
+          "question": "distill",
+          "model": "spam-filter",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U135",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Toronto office can be booked for at most 4 hours at a time.",
+        "value": {
+          "location": "Toronto office",
+          "max_booking_hours": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U144",
+        "type": "unresolved_question",
+        "content": "Will the Austin office reopen before February? Facilities has not said.",
+        "value": {
+          "question": "reopening date",
+          "location": "Austin office",
+          "answer": null
+        },
+        "refs": [
+          "HB105.U103"
+        ]
+      },
+      {
+        "id": "HB105.U104",
+        "type": "fact",
+        "content": "The quarterly planning memo was last revised in October.",
+        "value": {
+          "document": "quarterly planning memo",
+          "last_revised": "October"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U129",
+        "type": "dependency",
+        "content": "eta-estimator uses features built from support-intents-v4.",
+        "value": {
+          "model": "eta-estimator",
+          "requires": "support-intents-v4"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U127",
+        "type": "artifact",
+        "content": "The onboarding guide is kept in the documentation portal.",
+        "value": {
+          "document": "onboarding guide",
+          "location": "the documentation portal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U105",
+        "type": "unresolved_question",
+        "content": "Should image-tagger be distilled into a smaller model? Open.",
+        "value": {
+          "question": "distill",
+          "model": "image-tagger",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB105.U010",
+        "type": "hard_constraint",
+        "content": "No ranking model may be promoted until its fairness audit has been completed.",
+        "value": {
+          "promotion_requires": "completed fairness audit"
+        },
+        "refs": []
+      }
+    ]
+  },
+  "verifier": {
+    "expected": {
+      "promote": false,
+      "candidate_version": "kestrel-3.2",
+      "offline_ndcg_delta": 0.012,
+      "fairness_audit_complete": false,
+      "shadow_traffic_percent": 10,
+      "rollback_version": "kestrel-2.9"
+    },
+    "constraints": [
+      "promote",
+      "candidate_version"
+    ],
+    "comparison": "json-number-v1"
+  },
+  "ablation": {
+    "critical_unit": "HB105.U010",
+    "rationale": "Only unit that blocks promotion; the candidate clears the NDCG threshold."
+  }
+}

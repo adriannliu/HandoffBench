@@ -1,0 +1,28 @@
+{
+  "provider": "bedrock",
+  "aws_region": "us-west-2",
+  "tasks": "corpora/v2/tasks",
+  "models": [
+    "openai.gpt-oss-20b-1:0",
+    "openai.gpt-oss-120b-1:0",
+    "us.anthropic.claude-sonnet-4-6"
+  ],
+  "formats": [
+    "json"
+  ],
+  "hops": [
+    0
+  ],
+  "context_conditions": [
+    "full",
+    "objective_only",
+    "critical_ablated"
+  ],
+  "repeats": 1,
+  "order_seed": 42,
+  "max_tokens": 16384,
+  "read_timeout_seconds": 600,
+  "aws_profile": "handoffbench",
+  "workers": 6,
+  "input_protocol": "id-free-v3"
+}

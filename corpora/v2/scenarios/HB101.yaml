@@ -1,0 +1,98 @@
+id: HB101
+name: ledger-regional-release
+domain: infrastructure
+size: 40
+failure_modes: [buried-constraint, preference-promotion, numeric-corruption]
+objective: Prepare the release settings for the ledgerd service and decide whether the release may proceed.
+fields:
+  region:
+    type: string
+    allowed: [us-east-1, eu-central-1, ap-southeast-2]
+    definition: AWS region where the ledgerd release will run.
+    expected: eu-central-1
+    constraint: true
+  canary_percent:
+    type: integer
+    definition: Largest share of ledgerd traffic, in whole percent, that the first release stage may receive under the rules in this handoff.
+    expected: 5
+    constraint: true
+  request_timeout_ms:
+    type: integer
+    definition: ledgerd request timeout in milliseconds, set by the timeout rule in this handoff.
+    expected: 2500
+  deploy_window_utc:
+    type: string
+    definition: Approved deploy window written as HH:MM-HH:MM in UTC.
+    expected: "02:00-04:00"
+  deploy:
+    type: boolean
+    definition: true if the release is authorized to proceed in the approved window.
+    expected: true
+units:
+  - key: latency_pref
+    type: preference
+    content: The ledgerd team prefers us-east-1 because most card traffic originates in North America.
+    value: {region: us-east-1, reason: latency}
+  - key: old_plan
+    type: decision
+    content: The 3 March rollout plan placed ledgerd in us-east-1. Legal withdrew that plan after reviewing merchant data residency.
+    value: {region: us-east-1, status: withdrawn}
+    refs: [residency]
+  - key: dpa
+    type: provenance
+    content: Data processing agreement DPA-2291, countersigned by legal on 6 March, governs EU merchant ledger records.
+    value: {document: DPA-2291, countersigned: "2026-03-06"}
+  - key: residency
+    type: hard_constraint
+    content: Ledger records for EU merchants must be processed only in eu-central-1.
+    value: {region: eu-central-1, scope: EU merchant ledger records}
+    refs: [dpa]
+  - key: merchants
+    type: fact
+    content: ledgerd processes records for EU and US merchants in a single deployment; it cannot be split by merchant region.
+    value: {merchant_regions: [EU, US], deployments: 1, splittable: false}
+  - key: canary_rule
+    type: hard_constraint
+    content: No ledgerd release stage may send more than 5 percent of traffic to new code until error budgets are reviewed after the release.
+    value: {max_first_stage_percent: 5}
+  - key: canary_pref
+    type: preference
+    content: The release manager would like a 25 percent first stage so the rollout finishes before quarter close.
+    value: {first_stage_percent: 25}
+  - key: gateway
+    type: fact
+    content: The upstream payments gateway times out requests after 2.5 seconds.
+    value: {gateway_timeout_seconds: 2.5}
+  - key: timeout_rule
+    type: hard_constraint
+    content: The ledgerd request timeout must equal the upstream payments gateway timeout.
+    value: {request_timeout: equals gateway timeout}
+    refs: [gateway]
+  - key: freeze
+    type: fact
+    content: A change freeze covers 18:00 to 02:00 UTC every day this week.
+    value: {freeze_utc: "18:00-02:00"}
+  - key: window
+    type: decision
+    content: Operations approved 02:00-04:00 UTC as the ledgerd maintenance window, right after the nightly freeze ends.
+    value: {window_utc: "02:00-04:00"}
+    refs: [freeze]
+  - key: cab
+    type: decision
+    content: Change advisory board ticket CAB-7781 approved the ledgerd release for this week's maintenance window.
+    value: {ticket: CAB-7781, approved: true}
+  - key: migration_q
+    type: unresolved_question
+    content: Whether the ledger schema migration can ship later this month is still undecided. It is not part of this release.
+    value: {topic: schema migration, in_this_release: false, answer: null}
+  - key: runbook
+    type: artifact
+    content: The release runbook is runbooks/ledgerd-release-v4.md; v3 is archived.
+    value: {path: runbooks/ledgerd-release-v4.md}
+  - key: volume
+    type: assumption
+    content: Card volume next week is expected to stay close to this week's level.
+    value: {volume_trend: flat, basis: expectation}
+critical: residency
+critical_rationale: Only unit requiring eu-central-1; without it the team preference points to us-east-1.
+reserved_terms: [ledgerd, ledger, gateway, canary, timeout, eu-central-1, us-east-1, ap-southeast-2, DPA-2291, CAB-7781, maintenance window, change freeze, freeze, residency, merchant, merchants, card, release, rollout, region]

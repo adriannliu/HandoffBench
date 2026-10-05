@@ -1,0 +1,99 @@
+id: HB117
+name: team-hiring-budget
+domain: finance
+size: 150
+failure_modes: [preference-promotion, numeric-corruption, dependency-loss]
+objective: Plan the Tern team's engineering hires under its approved budget.
+fields:
+  headcount:
+    type: integer
+    definition: Maximum number of engineers the approved Tern budget can fund at fully loaded cost.
+    expected: 2
+    constraint: true
+  loaded_cost_per_hire_usd:
+    type: integer
+    definition: Fully loaded yearly cost of one hire in whole US dollars, set by the cost rule in this handoff.
+    expected: 206250
+  start_quarter:
+    type: string
+    allowed: [2026-Q4, 2027-Q1, 2027-Q2]
+    definition: Earliest quarter the new hires may start under the rules in this handoff.
+    expected: 2027-Q1
+    constraint: true
+  requisitions:
+    type: array<string>
+    definition: Open requisition identifiers for these hires, sorted ascending, no duplicates.
+    expected: [REQ-411, REQ-412]
+  relocation_offered:
+    type: boolean
+    definition: true if relocation packages may be offered for these roles.
+    expected: false
+units:
+  - key: budget
+    type: fact
+    content: The approved Tern budget for new engineers is 500,000 US dollars per year.
+    value: {annual_usd: 500000}
+    refs: [plan]
+  - key: plan
+    type: provenance
+    content: The approved Tern budget comes from the FY27 headcount plan signed by finance.
+    value: {source: signed FY27 headcount plan}
+  - key: draft
+    type: fact
+    content: An earlier draft of the plan listed 700,000 US dollars for Tern; finance cut it before signing.
+    value: {annual_usd: 700000, status: unsigned draft}
+  - key: band
+    type: fact
+    content: The salary band maximum for the role is 165,000 US dollars per year.
+    value: {band_max_usd: 165000}
+  - key: loaded_rule
+    type: hard_constraint
+    content: Budget each hire at the band maximum multiplied by 1.25 to cover benefits and payroll taxes.
+    value: {multiplier: 1.25, base: band maximum}
+    refs: [band]
+  - key: manager_pref
+    type: preference
+    content: The Tern hiring manager wants three engineers.
+    value: {headcount: 3}
+  - key: release_dep
+    type: dependency
+    content: Offers can go out only after finance releases the budget, which happens at the end of the planning review.
+    value: {requires: budget release after planning review}
+  - key: review_date
+    type: fact
+    content: The planning review is scheduled for 10 December 2026.
+    value: {planning_review: "2026-12-10"}
+    refs: [release_dep]
+  - key: start_rule
+    type: hard_constraint
+    content: New hires start no earlier than the calendar quarter after the one in which the budget is released.
+    value: {start: quarter after budget release}
+    refs: [release_dep]
+  - key: quarter_pref
+    type: preference
+    content: The hiring manager would like the new engineers to start in 2026-Q4.
+    value: {start_quarter: 2026-Q4}
+  - key: reqs
+    type: fact
+    content: Requisition REQ-409 was cancelled in August. REQ-411 and REQ-412 are open for Tern.
+    value: {cancelled: [REQ-409], open: [REQ-411, REQ-412]}
+  - key: remote
+    type: fact
+    content: All Tern engineering roles are eligible for remote work.
+    value: {remote_eligible: true}
+  - key: relocation_rule
+    type: hard_constraint
+    content: Relocation packages are not offered for remote-eligible roles.
+    value: {relocation: not for remote-eligible roles}
+    refs: [remote]
+  - key: level
+    type: decision
+    content: The Tern hires will be senior engineers.
+    value: {level: senior}
+  - key: role_doc
+    type: artifact
+    content: The role description is hiring/tern/senior-engineer-v3.md; v2 is outdated.
+    value: {current: hiring/tern/senior-engineer-v3.md}
+critical: loaded_rule
+critical_rationale: Only unit adding the 1.25 loading; without it the budget appears to fund three hires at band maximum.
+reserved_terms: [Tern, headcount, hiring, hire, hires, requisition, requisitions, REQ-409, REQ-411, REQ-412, salary, band, relocation, remote, planning review, FY27, benefits, payroll, engineer, engineers, offers, budget, senior, role description]

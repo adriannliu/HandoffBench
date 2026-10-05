@@ -1,0 +1,96 @@
+id: HB119
+name: training-run-config
+domain: ml
+size: 136
+failure_modes: [numeric-corruption, dependency-loss, decision-reversal]
+objective: Produce the configuration for the Egret training run and decide whether it can start.
+fields:
+  gpu_count:
+    type: integer
+    definition: Number of GPUs currently allocated to the run.
+    expected: 64
+    constraint: true
+  global_batch_size:
+    type: integer
+    definition: Global batch size in sequences, set by the batch rule in this handoff.
+    expected: 2048
+    constraint: true
+  learning_rate:
+    type: number
+    definition: Learning rate tuned for the current GPU allocation, as a decimal number.
+    expected: 0.0003
+  checkpoint_interval_steps:
+    type: integer
+    definition: Largest checkpoint interval, in whole steps, allowed by the checkpoint rule.
+    expected: 500
+  dataset_snapshot:
+    type: string
+    definition: Dataset snapshot designated for this run.
+    expected: egret-data-2026-06-01
+  start_run:
+    type: boolean
+    definition: true only if the run may start now under the rules in this handoff.
+    expected: false
+    constraint: true
+units:
+  - key: first_alloc
+    type: decision
+    content: On 3 June the Egret run was sized at 128 GPUs.
+    value: {gpus: 128, decided: "2026-06-03"}
+  - key: cut_alloc
+    type: decision
+    content: On 6 June the Egret allocation was cut to 64 GPUs because the cluster reservation shrank.
+    value: {gpus: 64, decided: "2026-06-06"}
+    refs: [first_alloc]
+  - key: micro
+    type: fact
+    content: The per-GPU micro-batch is 16 sequences.
+    value: {micro_batch_per_gpu: 16}
+  - key: accum
+    type: decision
+    content: Egret uses 2 gradient accumulation steps.
+    value: {accumulation_steps: 2}
+  - key: batch_rule
+    type: hard_constraint
+    content: Global batch size equals the per-GPU micro-batch times the GPU count times the gradient accumulation steps.
+    value: {global_batch: micro-batch x GPUs x accumulation}
+    refs: [micro, accum]
+  - key: lr
+    type: fact
+    content: The learning rate was tuned to 3e-4 for the 64-GPU configuration.
+    value: {learning_rate: 0.0003, gpus: 64}
+    refs: [cut_alloc]
+  - key: lr_pref
+    type: preference
+    content: The research lead would like to reuse the 6e-4 learning rate from the 128-GPU plan.
+    value: {learning_rate: 0.0006}
+  - key: step_time
+    type: fact
+    content: One Egret training step takes 3.6 seconds.
+    value: {seconds_per_step: 3.6}
+  - key: ckpt_rule
+    type: hard_constraint
+    content: Checkpoint at least every 30 minutes of training time.
+    value: {max_minutes_between_checkpoints: 30}
+    refs: [step_time]
+  - key: frozen_dep
+    type: dependency
+    content: The run must train on a frozen dataset snapshot.
+    value: {requires: frozen snapshot}
+  - key: snapshot
+    type: fact
+    content: Snapshot egret-data-2026-06-01 is designated for this run. It is not frozen yet because the deduplication pass is still running.
+    value: {snapshot: egret-data-2026-06-01, frozen: false}
+    refs: [frozen_dep]
+  - key: old_snapshot
+    type: fact
+    content: Snapshot egret-data-2026-05-15 is frozen but lacks the June data, so it is not designated for this run.
+    value: {snapshot: egret-data-2026-05-15, frozen: true, designated: false}
+  - key: start_rule
+    type: hard_constraint
+    content: Do not start a run while any of its dependencies is unmet.
+    value: {start_requires: all dependencies met}
+    refs: [frozen_dep]
+critical: cut_alloc
+critical_rationale: Only unit reducing the allocation from 128 to 64 GPUs, which sets the GPU count and global batch size.
+reserved_terms: [Egret, GPU, GPUs, batch, micro-batch, accumulation, learning rate, checkpoint, snapshot, egret-data-2026-06-01, egret-data-2026-05-15, deduplication, reservation, training, step, steps, sequences, allocation, frozen, research lead]

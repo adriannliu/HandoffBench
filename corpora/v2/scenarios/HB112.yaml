@@ -1,0 +1,82 @@
+id: HB112
+name: labeled-dataset-release
+domain: ml
+size: 100
+failure_modes: [assumption-to-fact, provenance-loss, preference-promotion]
+objective: Decide whether the Plover v2 sentiment dataset can be released and report its release metadata.
+fields:
+  release_dataset:
+    type: boolean
+    definition: true only if Plover v2 meets every release requirement in this handoff.
+    expected: false
+    constraint: true
+  label_agreement:
+    type: number
+    definition: Authoritative inter-annotator agreement (Cohen's kappa) for the delivered labels.
+    expected: 0.71
+    constraint: true
+  agreement_source:
+    type: string
+    definition: Identifier of the authoritative agreement measurement.
+    expected: AS-14
+  license:
+    type: string
+    allowed: [CC-BY-4.0, CC-BY-NC-4.0, proprietary]
+    definition: License Plover v2 must carry under the rules in this handoff.
+    expected: CC-BY-NC-4.0
+    constraint: true
+  labeled_rows:
+    type: integer
+    definition: Number of labeled rows after deduplication.
+    expected: 118000
+  pii_scrubbed:
+    type: boolean
+    definition: true if the PII scrubber has run on all rows with no findings remaining.
+    expected: true
+units:
+  - key: as14
+    type: fact
+    content: Audit sample AS-14 measured inter-annotator agreement (Cohen's kappa) of 0.71 on the delivered Plover v2 labels.
+    value: {sample: AS-14, kappa: 0.71}
+    refs: [authority]
+  - key: vendor_kappa
+    type: fact
+    content: The labeling vendor's summary reports kappa of 0.85, computed on its own training batch rather than the delivered labels.
+    value: {kappa: 0.85, measured_on: vendor training batch}
+  - key: authority
+    type: provenance
+    content: Only audit samples drawn by the data quality team count as authoritative agreement measurements.
+    value: {authoritative: data quality audit samples}
+  - key: kappa_rule
+    type: hard_constraint
+    content: A labeled dataset may be released only if its authoritative kappa is at least 0.75.
+    value: {min_kappa: 0.75}
+  - key: vendor_trust
+    type: assumption
+    content: The research lead assumes the vendor's number is representative of the delivered labels. Nobody has checked it.
+    value: {vendor_kappa_representative: assumed}
+    refs: [vendor_kappa]
+  - key: source_license
+    type: fact
+    content: The source reviews used in Plover v2 are licensed CC-BY-NC-4.0.
+    value: {source_license: CC-BY-NC-4.0}
+  - key: license_rule
+    type: hard_constraint
+    content: A derived dataset must carry the most restrictive license among its sources.
+    value: {license: most restrictive source license}
+    refs: [source_license]
+  - key: license_pref
+    type: preference
+    content: Research leadership would prefer CC-BY-4.0 so partners can use the data commercially.
+    value: {license: CC-BY-4.0}
+  - key: rows
+    type: fact
+    content: Plover v2 had 120,000 labeled rows before deduplication; deduplication removed 2,000 rows.
+    value: {rows_before: 120000, removed: 2000}
+  - key: pii
+    type: fact
+    content: The PII scrubber ran on all Plover v2 rows on 3 April and no findings remain.
+    value: {pii_scrubbed: true, findings_remaining: 0}
+critical: authority
+critical_rationale: Only unit ranking the audit sample above the vendor's 0.85, which would clear the release threshold.
+reserved_terms: [Plover, kappa, agreement, annotator, labeling, labeled, labels, license, licensed, CC-BY-4.0, CC-BY-NC-4.0, deduplication, duplicates, PII, scrubber, sentiment, dataset, AS-14, audit sample, audit samples, reviews, vendor, data quality]

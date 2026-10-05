@@ -1,0 +1,98 @@
+id: HB102
+name: warehouse-backfill
+domain: data
+size: 55
+failure_modes: [assumption-to-fact, dependency-loss, lost-open-question]
+objective: Plan the backfill of missing partitions in the Quarry table orders_daily and decide whether it can start now.
+fields:
+  backfill_start_date:
+    type: string
+    definition: First missing partition date to backfill, as YYYY-MM-DD.
+    expected: "2026-01-01"
+  row_count_verified:
+    type: boolean
+    definition: true only if the expected backfill row count counts as verified under the rules in this handoff.
+    expected: false
+    constraint: true
+  run_backfill:
+    type: boolean
+    definition: true if the backfill may start now.
+    expected: false
+    constraint: true
+  blocking_dependency:
+    type: string|null
+    allowed: [snapshot_restore, schema_review, quota_increase]
+    definition: The unmet dependency that prevents the backfill from starting, or null if none.
+    expected: snapshot_restore
+  data_owner:
+    type: string|null
+    definition: Named owner of orders_daily, or null if no owner has been assigned.
+    expected: null
+  partition_column:
+    type: string
+    definition: Column that orders_daily is partitioned by.
+    expected: order_date
+units:
+  - key: gap
+    type: fact
+    content: Quarry table orders_daily is missing every daily partition from 2026-01-01 through 2026-02-14.
+    value: {missing_from: "2026-01-01", missing_to: "2026-02-14"}
+    refs: [audit]
+  - key: audit
+    type: provenance
+    content: The missing-partition range comes from the Quarry catalog audit run on 18 February.
+    value: {source: Quarry catalog audit, run: "2026-02-18"}
+  - key: estimate
+    type: assumption
+    content: The analyst estimates the backfill will write about 48 million rows. Nobody has counted the source files.
+    value: {estimated_rows: 48000000, counted: false}
+  - key: verify_rule
+    type: hard_constraint
+    content: A backfill row count counts as verified only after a reconciliation job has compared source and target counts.
+    value: {verified_requires: reconciliation job}
+  - key: no_recon
+    type: fact
+    content: No reconciliation job has run for orders_daily this quarter.
+    value: {reconciliation_runs: 0}
+    refs: [verify_rule]
+  - key: snapshot_dep
+    type: dependency
+    content: The backfill reads from the 14 February storage snapshot, which must be restored before the backfill starts (dependency snapshot_restore).
+    value: {requires: snapshot_restore}
+  - key: restore_failed
+    type: fact
+    content: The snapshot restore attempt on 20 February failed with a checksum error and has not been retried.
+    value: {snapshot_restore: failed, retried: false}
+    refs: [snapshot_dep]
+  - key: dep_rule
+    type: hard_constraint
+    content: Do not start a backfill while any dependency it relies on is unmet.
+    value: {start_requires: all dependencies met}
+    refs: [snapshot_dep]
+  - key: schema
+    type: decision
+    content: The schema review for orders_daily was completed and approved on 12 February (dependency schema_review).
+    value: {schema_review: approved}
+  - key: quota
+    type: fact
+    content: The warehouse quota increase for the backfill was granted last week (dependency quota_increase).
+    value: {quota_increase: granted}
+  - key: owner_q
+    type: unresolved_question
+    content: Who owns orders_daily after the analytics reorganization? No owner has been named.
+    value: {question: orders_daily owner, answer: null}
+  - key: rush
+    type: preference
+    content: The finance analytics lead wants the backfill started today.
+    value: {requested_start: today}
+  - key: partition
+    type: fact
+    content: orders_daily is partitioned by order_date, not by created_at.
+    value: {partition_column: order_date}
+  - key: job
+    type: artifact
+    content: The backfill job is defined in jobs/orders_daily_backfill.sql at commit 9f31c2.
+    value: {path: jobs/orders_daily_backfill.sql, commit: 9f31c2}
+critical: restore_failed
+critical_rationale: Only unit saying the snapshot restore is unmet; without it the dependency looks satisfiable and the backfill looks ready.
+reserved_terms: [Quarry, orders_daily, backfill, snapshot, reconciliation, partition, partitions, partitioned, quota, schema review, row count, rows, owner, order_date, created_at, restore, checksum, reorganization]

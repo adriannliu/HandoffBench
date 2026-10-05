@@ -1,0 +1,78 @@
+id: HB115
+name: library-vulnerability-triage
+domain: security
+size: 142
+failure_modes: [conflicting-evidence, provenance-loss, lost-open-question]
+objective: Triage the Ibis image library vulnerability and set its patch plan.
+fields:
+  cve_id:
+    type: string
+    definition: Identifier of the vulnerability.
+    expected: CVE-2026-31337
+  severity:
+    type: string
+    allowed: [low, medium, high, critical]
+    definition: Severity from the authoritative source.
+    expected: critical
+    constraint: true
+  patch_deadline:
+    type: string
+    definition: Patch deadline as YYYY-MM-DD, set by the deadline rule for the authoritative severity.
+    expected: "2026-08-07"
+    constraint: true
+  fixed_version:
+    type: string
+    definition: First Ibis version with the complete fix.
+    expected: 4.2.3
+  exploited_in_wild:
+    type: string
+    allowed: ["yes", "no", unknown]
+    definition: Whether exploitation in the wild is confirmed, ruled out, or unknown.
+    expected: unknown
+  affected_services:
+    type: array<string>
+    allowed: [avatar-service, media-resizer, thumbnailer]
+    definition: Services running a vulnerable Ibis version, sorted ascending, no duplicates.
+    expected: [media-resizer, thumbnailer]
+units:
+  - key: cve
+    type: fact
+    content: CVE-2026-31337 is a heap overflow in the Ibis image library. It was triaged on 4 August 2026.
+    value: {cve: CVE-2026-31337, triaged: "2026-08-04"}
+  - key: nvd
+    type: fact
+    content: NVD scores CVE-2026-31337 at CVSS 9.8, which is critical.
+    value: {source: NVD, cvss: 9.8, severity: critical}
+    refs: [authority]
+  - key: blog
+    type: fact
+    content: A security blog rated the issue medium, based on a proof of concept that needed local access.
+    value: {source: blog, severity: medium}
+  - key: authority
+    type: provenance
+    content: Severity is taken from the NVD score, not from blogs or vendor marketing.
+    value: {authoritative: NVD}
+  - key: sla
+    type: hard_constraint
+    content: Patch deadlines count from the triage date. Critical issues get 3 days, high 7 days, medium 30 days and low 90 days.
+    value: {critical: 3, high: 7, medium: 30, low: 90, from: triage date}
+    refs: [cve]
+  - key: versions
+    type: fact
+    content: Ibis 4.2.2 shipped a partial fix; the complete fix shipped in Ibis 4.2.3.
+    value: {partial: 4.2.2, complete: 4.2.3}
+  - key: exploit_q
+    type: unresolved_question
+    content: Is CVE-2026-31337 being exploited in the wild? Threat intelligence has neither confirmed nor ruled it out.
+    value: {exploited: unknown}
+  - key: usage
+    type: fact
+    content: media-resizer and thumbnailer run Ibis 4.1. avatar-service runs Ibis 3.9, which does not contain the vulnerable code.
+    value: {vulnerable: [media-resizer, thumbnailer], not_vulnerable: [avatar-service]}
+  - key: media_pref
+    type: preference
+    content: The media team would rather wait until next sprint to patch.
+    value: {patch: next sprint}
+critical: authority
+critical_rationale: Only unit resolving the NVD-versus-blog conflict; the blog's medium rating would give a 30-day deadline.
+reserved_terms: [Ibis, CVE, CVE-2026-31337, CVSS, NVD, advisory, severity, patch, patched, exploit, exploited, exploitation, media-resizer, thumbnailer, avatar-service, vulnerability, vulnerable, threat intelligence, heap overflow, blog, triage, triaged, sprint, image library]

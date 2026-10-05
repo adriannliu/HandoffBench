@@ -25,3 +25,12 @@ class ProviderTests(unittest.TestCase):
             def converse(self,**kwargs): raise RuntimeError('access denied')
         with self.assertRaisesRegex(RuntimeError,'access denied'):
             Bedrock(client=Client()).complete('model',[],100)
+
+
+class TransientTests(unittest.TestCase):
+    def test_errors_without_a_response_do_not_crash_classification(self):
+        from handoffbench.runtime import transient
+
+        class NoResponse(Exception):
+            response = None
+        self.assertFalse(transient(NoResponse('dropped')))

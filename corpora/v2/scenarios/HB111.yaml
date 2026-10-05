@@ -1,0 +1,85 @@
+id: HB111
+name: static-site-cdn-config
+domain: infrastructure
+size: 130
+failure_modes: [numeric-corruption, buried-constraint, provenance-loss]
+objective: Produce the CDN configuration for the Gannet static site.
+fields:
+  cache_ttl_seconds:
+    type: integer
+    definition: Cache TTL in seconds from the authoritative CDN settings.
+    expected: 21600
+  max_object_mib:
+    type: integer
+    definition: Maximum cacheable object size in MiB, set by the object-size rule in this handoff.
+    expected: 50
+  origin_host:
+    type: string
+    definition: Hostname of the active origin.
+    expected: origin-gannet-2.internal
+  compression:
+    type: string
+    allowed: [gzip, brotli, none]
+    definition: Compression to enable, satisfying every rule in this handoff.
+    expected: gzip
+    constraint: true
+  tls_min_version:
+    type: string
+    allowed: ["1.0", "1.1", "1.2", "1.3"]
+    definition: Minimum TLS version to accept.
+    expected: "1.2"
+    constraint: true
+  purge_on_deploy:
+    type: boolean
+    definition: true if the cache is purged on every deploy.
+    expected: true
+units:
+  - key: ttl
+    type: decision
+    content: The Gannet cache TTL is 6 hours for HTML and static assets.
+    value: {ttl_hours: 6}
+    refs: [config_repo]
+  - key: wiki_ttl
+    type: fact
+    content: A wiki page says the Gannet TTL is 1 day, but it was last edited in 2024 and describes the retired setup.
+    value: {ttl_days: 1, source: wiki, current: false}
+  - key: config_repo
+    type: provenance
+    content: The platform config repository is the authoritative record of Gannet CDN settings; wiki pages are informational only.
+    value: {authoritative: platform config repository}
+  - key: largest
+    type: fact
+    content: The largest object Gannet serves is 52,428,800 bytes.
+    value: {largest_object_bytes: 52428800}
+  - key: size_rule
+    type: hard_constraint
+    content: Set the maximum cacheable object size to the size of the largest served object, expressed in MiB.
+    value: {max_object: largest served object, unit: MiB}
+    refs: [largest]
+  - key: origin
+    type: artifact
+    content: origin-gannet-2.internal is the active origin; origin-gannet-1.internal was decommissioned in May.
+    value: {active: origin-gannet-2.internal, decommissioned: origin-gannet-1.internal}
+  - key: kiosk_rule
+    type: hard_constraint
+    content: Every compressed response must be decodable by the in-store kiosk fleet, which only supports gzip.
+    value: {supported_by_kiosks: [gzip]}
+  - key: brotli_pref
+    type: preference
+    content: The web team prefers brotli because it produces smaller payloads.
+    value: {compression: brotli}
+  - key: tls_rule
+    type: hard_constraint
+    content: The minimum TLS version for all public endpoints is 1.2.
+    value: {min_tls: "1.2"}
+  - key: partner_pref
+    type: preference
+    content: Two partners asked to keep TLS 1.0 enabled for their old integrations.
+    value: {requested_min_tls: "1.0"}
+  - key: purge
+    type: decision
+    content: The Gannet cache is purged on every deploy.
+    value: {purge_on_deploy: true}
+critical: kiosk_rule
+critical_rationale: Only unit ruling out brotli; without it the web team preference points to brotli.
+reserved_terms: [Gannet, CDN, TTL, cache, cacheable, origin, MiB, bytes, compression, compressed, brotli, gzip, TLS, kiosk, kiosks, purge, purged, wiki, static site, origin-gannet-1.internal, origin-gannet-2.internal, partners, integrations, payloads, endpoints]
