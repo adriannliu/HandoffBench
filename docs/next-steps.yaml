@@ -131,7 +131,7 @@ pilot_findings:
   findings:
     - P1. With full context, hop-0 success is 1.0 on v1 for every format and model. HB002 succeeds from the objective alone (both gpt-oss models) and is flagged for redesign; v1 stays frozen as the baseline, so the redesign lives in v2.
     - P2. v2 no-context success is 0/20 on all three models (passes). Single-hop JSON headroom fails, with decisions at 0.95-1.0 for every model.
-    - P2. Critical-unit ablation left 11 of 20 v2 tasks solvable. Those scenarios were rewritten (task_version 1.1) so a plausible default unit points to the wrong answer and the critical unit is the only exception. Ablation needs re-checking on the revised tasks.
+    - P2. Critical-unit ablation left 11 of 20 v2 tasks solvable. Those scenarios were rewritten (task_version 1.1) so a plausible default unit points to the wrong answer and the critical unit is the only exception. Re-check (2026-10-05, runs/pilot-20261005/v2-ablation-recheck): full context still 33/33 correct; with the critical unit removed only 5/33 remain solved (HB102 on gpt-oss-20b and Sonnet, HB109 on Sonnet, HB118 on gpt-oss-120b and Sonnet).
     - P4.3. Sonnet 4.6 fences most execution JSON despite the prompt (v2 hop 0 is 0.25 strict and 1.0 on decisions), so strict success alone must never be compared across models.
     - P3. Budgets of 1.0x, 0.5x and 0.25x barely bind (handoffs use about 6-59% of the budget); the condense instruction drives compression. Sonnet prose falls to 0.6-0.7 decision success by hop 5 under every budget, while Sonnet JSON stays at 1.0. gpt-oss stays near ceiling.
     - gpt-oss-20b truncated 38 of 240 budget-pilot chains at the 16k output cap; the cap is now 32768.
