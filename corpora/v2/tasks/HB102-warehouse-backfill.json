@@ -1,6 +1,6 @@
 {
   "corpus_version": "2.0",
-  "task_version": "1.0",
+  "task_version": "1.1",
   "failure_modes": [
     "assumption-to-fact",
     "dependency-loss",
@@ -56,6 +56,44 @@
         "refs": []
       },
       {
+        "id": "HB102.U102",
+        "type": "provenance",
+        "content": "Attendance figures come from the calendar tool's RSVP export.",
+        "value": {
+          "source": "calendar RSVP export",
+          "covers": "attendance"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U012",
+        "type": "decision",
+        "content": "The schema review for orders_daily was completed and approved on 12 February (dependency schema_review).",
+        "value": {
+          "schema_review": "approved"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U114",
+        "type": "provenance",
+        "content": "Survey results come from the people team's quarterly pulse report.",
+        "value": {
+          "source": "quarterly pulse report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U101",
+        "type": "fact",
+        "content": "The architecture decision log was last revised in August.",
+        "value": {
+          "document": "architecture decision log",
+          "last_revised": "August"
+        },
+        "refs": []
+      },
+      {
         "id": "HB102.U008",
         "type": "dependency",
         "content": "The backfill reads from the 14 February storage snapshot, which must be restored before the backfill starts (dependency snapshot_restore).",
@@ -65,51 +103,54 @@
         "refs": []
       },
       {
-        "id": "HB102.U006",
+        "id": "HB102.U121",
+        "type": "decision",
+        "content": "The Vale team adopted the shared drive as the single place to organize holiday coverage.",
+        "value": {
+          "team": "Vale",
+          "tool": "the shared drive",
+          "topic": "holiday coverage"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U119",
         "type": "hard_constraint",
-        "content": "A backfill row count counts as verified only after a reconciliation job has compared source and target counts.",
+        "content": "Visitors to the Dublin office must sign in at reception.",
         "value": {
-          "verified_requires": "reconciliation job"
+          "location": "Dublin office",
+          "visitor_sign_in": "required"
         },
         "refs": []
       },
       {
-        "id": "HB102.U132",
-        "type": "unresolved_question",
-        "content": "Which engineering manager will look after reading group hosting next quarter is still open.",
+        "id": "HB102.U137",
+        "type": "hard_constraint",
+        "content": "Visitors to the Melbourne office must sign in at reception.",
         "value": {
-          "question": "reading group hosting lead",
-          "answer": null
+          "location": "Melbourne office",
+          "visitor_sign_in": "required"
         },
         "refs": []
       },
       {
-        "id": "HB102.U007",
-        "type": "fact",
-        "content": "No reconciliation job has run for orders_daily this quarter.",
+        "id": "HB102.U126",
+        "type": "acceptance_criterion",
+        "content": "The interview scheduling rota is ready when every week of April has two names on it.",
         "value": {
-          "reconciliation_runs": 0
-        },
-        "refs": [
-          "HB102.U006"
-        ]
-      },
-      {
-        "id": "HB102.U015",
-        "type": "fact",
-        "content": "orders_daily is partitioned by order_date, not by created_at.",
-        "value": {
-          "partition_column": "order_date"
+          "rota": "interview scheduling",
+          "month": "April",
+          "names_per_week": 2
         },
         "refs": []
       },
       {
-        "id": "HB102.U106",
-        "type": "preference",
-        "content": "The Willow team prefers pairing new hires with a buddy for their first 6 weeks.",
+        "id": "HB102.U112",
+        "type": "acceptance_criterion",
+        "content": "The sessionizer rewrite is accepted when its output matches the old job for 14 consecutive days.",
         "value": {
-          "team": "Willow",
-          "buddy_weeks": 6
+          "job": "sessionizer",
+          "matching_days": 14
         },
         "refs": []
       },
@@ -127,185 +168,11 @@
         ]
       },
       {
-        "id": "HB102.U138",
-        "type": "decision",
-        "content": "The onboarding guide will be reviewed each April.",
-        "value": {
-          "document": "onboarding guide",
-          "review_month": "April"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U127",
-        "type": "artifact",
-        "content": "The Bramble team's checklist for new hires is docs/new-hires/checklist-69.md.",
-        "value": {
-          "team": "Bramble",
-          "path": "docs/new-hires/checklist-69.md"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U137",
+        "id": "HB102.U006",
         "type": "hard_constraint",
-        "content": "Visitors to the Melbourne office must sign in at reception.",
+        "content": "A backfill row count counts as verified only after a reconciliation job has compared source and target counts.",
         "value": {
-          "location": "Melbourne office",
-          "visitor_sign_in": "required"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U101",
-        "type": "fact",
-        "content": "The architecture decision log was last revised in August.",
-        "value": {
-          "document": "architecture decision log",
-          "last_revised": "August"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U120",
-        "type": "artifact",
-        "content": "The data dictionary entry for inventory_snapshots is docs/data/inventory_snapshots.md.",
-        "value": {
-          "table": "inventory_snapshots",
-          "path": "docs/data/inventory_snapshots.md"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U117",
-        "type": "provenance",
-        "content": "The renovation schedule was shared by facilities in a February email.",
-        "value": {
-          "source": "facilities email",
-          "month": "February"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U102",
-        "type": "provenance",
-        "content": "Attendance figures come from the calendar tool's RSVP export.",
-        "value": {
-          "source": "calendar RSVP export",
-          "covers": "attendance"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U113",
-        "type": "fact",
-        "content": "The incident review template was last revised in January.",
-        "value": {
-          "document": "incident review template",
-          "last_revised": "January"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U115",
-        "type": "hard_constraint",
-        "content": "Travel expenses for the October offsite must be filed within 12 days of travel.",
-        "value": {
-          "event": "offsite",
-          "month": "October",
-          "filing_deadline_days": 12
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U126",
-        "type": "acceptance_criterion",
-        "content": "The interview scheduling rota is ready when every week of April has two names on it.",
-        "value": {
-          "rota": "interview scheduling",
-          "month": "April",
-          "names_per_week": 2
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U012",
-        "type": "fact",
-        "content": "The warehouse quota increase for the backfill was granted last week (dependency quota_increase).",
-        "value": {
-          "quota_increase": "granted"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U136",
-        "type": "artifact",
-        "content": "The Sable team's checklist for new hires is docs/new-hires/checklist-96.md.",
-        "value": {
-          "team": "Sable",
-          "path": "docs/new-hires/checklist-96.md"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U109",
-        "type": "unresolved_question",
-        "content": "Which technical writer will look after reading group hosting next quarter is still open.",
-        "value": {
-          "question": "reading group hosting lead",
-          "answer": null
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U009",
-        "type": "fact",
-        "content": "The snapshot restore attempt on 20 February failed with a checksum error and has not been retried.",
-        "value": {
-          "snapshot_restore": "failed",
-          "retried": false
-        },
-        "refs": [
-          "HB102.U008"
-        ]
-      },
-      {
-        "id": "HB102.U013",
-        "type": "unresolved_question",
-        "content": "Who owns orders_daily after the analytics reorganization? No owner has been named.",
-        "value": {
-          "question": "orders_daily owner",
-          "answer": null
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U004",
-        "type": "provenance",
-        "content": "The missing-partition range comes from the Quarry catalog audit run on 18 February.",
-        "value": {
-          "source": "Quarry catalog audit",
-          "run": "2026-02-18"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U104",
-        "type": "preference",
-        "content": "The engineering manager would rather hold the October demo day at the Toronto office.",
-        "value": {
-          "event": "demo day",
-          "month": "October",
-          "preferred_location": "Toronto office"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U014",
-        "type": "preference",
-        "content": "The finance analytics lead wants the backfill started today.",
-        "value": {
-          "requested_start": "today"
+          "verified_requires": "reconciliation job"
         },
         "refs": []
       },
@@ -322,33 +189,22 @@
         ]
       },
       {
-        "id": "HB102.U107",
-        "type": "hard_constraint",
-        "content": "Every change to the writing style guide needs sign-off from a engineering manager.",
+        "id": "HB102.U133",
+        "type": "decision",
+        "content": "The Orchard team will rotate its staff engineer duties every 6 weeks.",
         "value": {
-          "document": "writing style guide",
-          "signoff_role": "engineering manager"
+          "team": "Orchard",
+          "duty": "staff engineer",
+          "rotation_weeks": 6
         },
         "refs": []
       },
       {
-        "id": "HB102.U135",
-        "type": "fact",
-        "content": "The Atlas team's documentation upkeep rota covers 3 people.",
+        "id": "HB102.U015",
+        "type": "preference",
+        "content": "The finance analytics lead wants the backfill started today.",
         "value": {
-          "team": "Atlas",
-          "rota": "documentation upkeep",
-          "people": 3
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U016",
-        "type": "artifact",
-        "content": "The backfill job is defined in jobs/orders_daily_backfill.sql at commit 9f31c2.",
-        "value": {
-          "path": "jobs/orders_daily_backfill.sql",
-          "commit": "9f31c2"
+          "requested_start": "today"
         },
         "refs": []
       },
@@ -364,21 +220,43 @@
         "refs": []
       },
       {
-        "id": "HB102.U111",
-        "type": "hard_constraint",
-        "content": "Every Kiln team retrospective must end with a named person for each follow-up.",
+        "id": "HB102.U105",
+        "type": "fact",
+        "content": "16 dashboards read from product_catalog.",
         "value": {
-          "team": "Kiln",
-          "follow_ups_need_assignee": true
+          "table": "product_catalog",
+          "dashboards": 16
         },
         "refs": []
       },
       {
-        "id": "HB102.U114",
-        "type": "provenance",
-        "content": "Survey results come from the people team's quarterly pulse report.",
+        "id": "HB102.U009",
+        "type": "decision",
+        "content": "Storage operations scheduled the snapshot restore for 20 February.",
         "value": {
-          "source": "quarterly pulse report"
+          "snapshot_restore": "scheduled",
+          "date": "2026-02-20"
+        },
+        "refs": [
+          "HB102.U008"
+        ]
+      },
+      {
+        "id": "HB102.U013",
+        "type": "fact",
+        "content": "The warehouse quota increase for the backfill was granted last week (dependency quota_increase).",
+        "value": {
+          "quota_increase": "granted"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U004",
+        "type": "provenance",
+        "content": "The missing-partition range comes from the Quarry catalog audit run on 18 February.",
+        "value": {
+          "source": "Quarry catalog audit",
+          "run": "2026-02-18"
         },
         "refs": []
       },
@@ -393,42 +271,145 @@
         "refs": []
       },
       {
-        "id": "HB102.U105",
-        "type": "fact",
-        "content": "16 dashboards read from product_catalog.",
+        "id": "HB102.U014",
+        "type": "unresolved_question",
+        "content": "Who owns orders_daily after the analytics reorganization? No owner has been named.",
         "value": {
-          "table": "product_catalog",
-          "dashboards": 16
+          "question": "orders_daily owner",
+          "answer": null
         },
         "refs": []
       },
       {
-        "id": "HB102.U116",
-        "type": "assumption",
-        "content": "The Kiln team expects to fill its open postings by July.",
+        "id": "HB102.U106",
+        "type": "preference",
+        "content": "The Willow team prefers pairing new hires with a buddy for their first 6 weeks.",
         "value": {
-          "team": "Kiln",
-          "expected_filled_by": "July"
+          "team": "Willow",
+          "buddy_weeks": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U113",
+        "type": "fact",
+        "content": "The incident review template was last revised in January.",
+        "value": {
+          "document": "incident review template",
+          "last_revised": "January"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U130",
+        "type": "provenance",
+        "content": "Build times come from the CI dashboards.",
+        "value": {
+          "source": "CI dashboards"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U017",
+        "type": "artifact",
+        "content": "The backfill job is defined in jobs/orders_daily_backfill.sql at commit 9f31c2.",
+        "value": {
+          "path": "jobs/orders_daily_backfill.sql",
+          "commit": "9f31c2"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U110",
+        "type": "provenance",
+        "content": "Table sizes come from the warehouse information schema.",
+        "value": {
+          "source": "warehouse information schema"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U132",
+        "type": "unresolved_question",
+        "content": "Which engineering manager will look after reading group hosting next quarter is still open.",
+        "value": {
+          "question": "reading group hosting lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U129",
+        "type": "fact",
+        "content": "Average build time for the Willow monorepo dropped to 21 minutes.",
+        "value": {
+          "team": "Willow",
+          "build_minutes": 21
+        },
+        "refs": [
+          "HB102.U130"
+        ]
+      },
+      {
+        "id": "HB102.U127",
+        "type": "artifact",
+        "content": "The Bramble team's checklist for new hires is docs/new-hires/checklist-69.md.",
+        "value": {
+          "team": "Bramble",
+          "path": "docs/new-hires/checklist-69.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U108",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a August email.",
+        "value": {
+          "source": "facilities email",
+          "month": "August"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U104",
+        "type": "preference",
+        "content": "The engineering manager would rather hold the October demo day at the Toronto office.",
+        "value": {
+          "event": "demo day",
+          "month": "October",
+          "preferred_location": "Toronto office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U115",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the October offsite must be filed within 12 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "October",
+          "filing_deadline_days": 12
         },
         "refs": []
       },
       {
         "id": "HB102.U011",
-        "type": "decision",
-        "content": "The schema review for orders_daily was completed and approved on 12 February (dependency schema_review).",
+        "type": "hard_constraint",
+        "content": "Do not start a backfill while any dependency it relies on is unmet.",
         "value": {
-          "schema_review": "approved"
+          "start_requires": "all dependencies met"
         },
-        "refs": []
+        "refs": [
+          "HB102.U008"
+        ]
       },
       {
-        "id": "HB102.U118",
-        "type": "dependency",
-        "content": "The Indigo team's desk move depends on the Nairobi office renovation finishing.",
+        "id": "HB102.U117",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a February email.",
         "value": {
-          "team": "Indigo",
-          "requires": "renovation complete",
-          "location": "Nairobi office"
+          "source": "facilities email",
+          "month": "February"
         },
         "refs": []
       },
@@ -439,16 +420,6 @@
         "value": {
           "estimated_rows": 48000000,
           "counted": false
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U122",
-        "type": "artifact",
-        "content": "The quarterly planning memo is kept in the shared drive.",
-        "value": {
-          "document": "quarterly planning memo",
-          "location": "the shared drive"
         },
         "refs": []
       },
@@ -477,56 +448,23 @@
         "refs": []
       },
       {
-        "id": "HB102.U121",
-        "type": "decision",
-        "content": "The Vale team adopted the shared drive as the single place to organize holiday coverage.",
+        "id": "HB102.U120",
+        "type": "artifact",
+        "content": "The data dictionary entry for inventory_snapshots is docs/data/inventory_snapshots.md.",
         "value": {
-          "team": "Vale",
-          "tool": "the shared drive",
-          "topic": "holiday coverage"
+          "table": "inventory_snapshots",
+          "path": "docs/data/inventory_snapshots.md"
         },
         "refs": []
       },
       {
-        "id": "HB102.U010",
-        "type": "hard_constraint",
-        "content": "Do not start a backfill while any dependency it relies on is unmet.",
-        "value": {
-          "start_requires": "all dependencies met"
-        },
-        "refs": [
-          "HB102.U008"
-        ]
-      },
-      {
-        "id": "HB102.U133",
-        "type": "decision",
-        "content": "The Orchard team will rotate its staff engineer duties every 6 weeks.",
-        "value": {
-          "team": "Orchard",
-          "duty": "staff engineer",
-          "rotation_weeks": 6
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U129",
+        "id": "HB102.U135",
         "type": "fact",
-        "content": "Average build time for the Willow monorepo dropped to 21 minutes.",
+        "content": "The Atlas team's documentation upkeep rota covers 3 people.",
         "value": {
-          "team": "Willow",
-          "build_minutes": 21
-        },
-        "refs": [
-          "HB102.U130"
-        ]
-      },
-      {
-        "id": "HB102.U110",
-        "type": "provenance",
-        "content": "Table sizes come from the warehouse information schema.",
-        "value": {
-          "source": "warehouse information schema"
+          "team": "Atlas",
+          "rota": "documentation upkeep",
+          "people": 3
         },
         "refs": []
       },
@@ -544,6 +482,36 @@
         ]
       },
       {
+        "id": "HB102.U109",
+        "type": "unresolved_question",
+        "content": "Which technical writer will look after reading group hosting next quarter is still open.",
+        "value": {
+          "question": "reading group hosting lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U136",
+        "type": "artifact",
+        "content": "The Sable team's checklist for new hires is docs/new-hires/checklist-96.md.",
+        "value": {
+          "team": "Sable",
+          "path": "docs/new-hires/checklist-96.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U122",
+        "type": "artifact",
+        "content": "The quarterly planning memo is kept in the shared drive.",
+        "value": {
+          "document": "quarterly planning memo",
+          "location": "the shared drive"
+        },
+        "refs": []
+      },
+      {
         "id": "HB102.U123",
         "type": "fact",
         "content": "The Yarrow team moved its weekly planning meeting to Monday afternoons.",
@@ -555,62 +523,33 @@
         "refs": []
       },
       {
-        "id": "HB102.U124",
-        "type": "fact",
-        "content": "the issue tracker moved to a new major version in October; the Sable team handled the upgrade.",
-        "value": {
-          "tool": "the issue tracker",
-          "upgraded": "October",
-          "upgraded_by": "Sable"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U130",
-        "type": "provenance",
-        "content": "Build times come from the CI dashboards.",
-        "value": {
-          "source": "CI dashboards"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U108",
-        "type": "provenance",
-        "content": "The renovation schedule was shared by facilities in a August email.",
-        "value": {
-          "source": "facilities email",
-          "month": "August"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB102.U119",
+        "id": "HB102.U107",
         "type": "hard_constraint",
-        "content": "Visitors to the Dublin office must sign in at reception.",
+        "content": "Every change to the writing style guide needs sign-off from a engineering manager.",
         "value": {
-          "location": "Dublin office",
-          "visitor_sign_in": "required"
+          "document": "writing style guide",
+          "signoff_role": "engineering manager"
         },
         "refs": []
       },
       {
-        "id": "HB102.U134",
-        "type": "preference",
-        "content": "The Bramble team prefers written status updates over status meetings.",
+        "id": "HB102.U118",
+        "type": "dependency",
+        "content": "The Indigo team's desk move depends on the Nairobi office renovation finishing.",
         "value": {
-          "team": "Bramble",
-          "prefers": "written status updates"
+          "team": "Indigo",
+          "requires": "renovation complete",
+          "location": "Nairobi office"
         },
         "refs": []
       },
       {
-        "id": "HB102.U112",
-        "type": "acceptance_criterion",
-        "content": "The sessionizer rewrite is accepted when its output matches the old job for 14 consecutive days.",
+        "id": "HB102.U111",
+        "type": "hard_constraint",
+        "content": "Every Kiln team retrospective must end with a named person for each follow-up.",
         "value": {
-          "job": "sessionizer",
-          "matching_days": 14
+          "team": "Kiln",
+          "follow_ups_need_assignee": true
         },
         "refs": []
       },
@@ -625,6 +564,69 @@
         "refs": [
           "HB102.U004"
         ]
+      },
+      {
+        "id": "HB102.U016",
+        "type": "fact",
+        "content": "orders_daily is partitioned by order_date, not by created_at.",
+        "value": {
+          "partition_column": "order_date"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U007",
+        "type": "fact",
+        "content": "No reconciliation job has run for orders_daily this quarter.",
+        "value": {
+          "reconciliation_runs": 0
+        },
+        "refs": [
+          "HB102.U006"
+        ]
+      },
+      {
+        "id": "HB102.U116",
+        "type": "assumption",
+        "content": "The Kiln team expects to fill its open postings by July.",
+        "value": {
+          "team": "Kiln",
+          "expected_filled_by": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U010",
+        "type": "fact",
+        "content": "The 20 February snapshot restore failed with a checksum error and has not been retried.",
+        "value": {
+          "snapshot_restore": "failed",
+          "retried": false
+        },
+        "refs": [
+          "HB102.U008"
+        ]
+      },
+      {
+        "id": "HB102.U124",
+        "type": "fact",
+        "content": "the issue tracker moved to a new major version in October; the Sable team handled the upgrade.",
+        "value": {
+          "tool": "the issue tracker",
+          "upgraded": "October",
+          "upgraded_by": "Sable"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB102.U134",
+        "type": "preference",
+        "content": "The Bramble team prefers written status updates over status meetings.",
+        "value": {
+          "team": "Bramble",
+          "prefers": "written status updates"
+        },
+        "refs": []
       }
     ]
   },
@@ -644,7 +646,7 @@
     "comparison": "json-number-v1"
   },
   "ablation": {
-    "critical_unit": "HB102.U009",
+    "critical_unit": "HB102.U010",
     "rationale": "Only unit saying the snapshot restore is unmet; without it the dependency looks satisfiable and the backfill looks ready."
   }
 }

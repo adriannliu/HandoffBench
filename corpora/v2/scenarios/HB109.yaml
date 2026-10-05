@@ -1,4 +1,5 @@
 id: HB109
+task_version: "1.1"
 name: subsidiary-quarter-close
 domain: finance
 size: 110
@@ -56,12 +57,21 @@ units:
     refs: [rates]
   - key: recon
     type: fact
-    content: The Q3 bank reconciliation shows an unexplained difference of 3,400 US dollars.
+    content: The Q3 bank reconciliation has a 3,400 US dollar difference that nobody has explained yet.
     value: {unexplained_usd: 3400}
+  - key: ready_default
+    type: decision
+    content: Group close policy treats a subsidiary close as ready once its audited ledger is posted and intercompany balances are confirmed.
+    value: {ready_when: [audited ledger posted, intercompany confirmed]}
+  - key: ledger_posted
+    type: fact
+    content: GL-OTTER-Q3-AUD was posted to the group consolidation system on 3 October.
+    value: {ledger_posted: true}
   - key: ready_rule
     type: hard_constraint
-    content: A close is ready only if unexplained reconciliation differences are below 1,000 US dollars.
-    value: {max_unexplained_usd: 1000}
+    content: Exception to the group close policy - a close is not ready while unexplained reconciliation differences are 1,000 US dollars or more.
+    value: {max_unexplained_usd: 1000, overrides: group close policy}
+    refs: [ready_default]
   - key: timing
     type: assumption
     content: The controller believes the difference is a timing issue that will clear next week. Nobody has traced it.
@@ -77,4 +87,4 @@ units:
     value: {intercompany_confirmed: true}
 critical: ready_rule
 critical_rationale: Only unit making the 3,400 dollar difference block the close.
-reserved_terms: [Otter, GmbH, ledger, revenue, EUR, euro, euros, USD, exchange rate, rate, treasury, reconciliation, controller, close, closed, credit notes, GL-OTTER-Q3-AUD, intercompany, bank, sales report, Q3, quarter]
+reserved_terms: [consolidation, group close policy, Otter, GmbH, ledger, revenue, EUR, euro, euros, USD, exchange rate, rate, treasury, reconciliation, controller, close, closed, credit notes, GL-OTTER-Q3-AUD, intercompany, bank, sales report, Q3, quarter]

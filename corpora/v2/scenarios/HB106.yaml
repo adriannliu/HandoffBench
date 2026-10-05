@@ -1,4 +1,5 @@
 id: HB106
+task_version: "1.1"
 name: shared-cart-launch
 domain: product
 size: 36
@@ -58,13 +59,13 @@ units:
     value: {launch_requires: complete translation}
   - key: fr_translation
     type: fact
-    content: The French translation is 80 percent complete.
+    content: Exception to the translation status report - the French translation is only 80 percent complete.
     value: {market: FR, translation_percent: 80}
-    refs: [translation_dep]
-  - key: en_translation
+    refs: [translation_dep, translation_status]
+  - key: translation_status
     type: fact
-    content: Translations for US, CA, GB and DE are complete.
-    value: {complete: [US, CA, GB, DE]}
+    content: The translation status report says every market's translation is complete unless an exception is noted.
+    value: {default_status: complete}
   - key: old_date
     type: decision
     content: The launch date moved from 27 October to 3 November 2026 to avoid the payments freeze.
@@ -77,6 +78,6 @@ units:
     type: preference
     content: Marketing prefers launching in all five markets at once.
     value: {preferred_markets: [US, CA, GB, DE, FR]}
-critical: legal_rule
-critical_rationale: Only unit that makes a pending legal review block a market; without it DE looks launchable.
-reserved_terms: [Tandem, shared cart, shared-cart, legal review, legal, translation, translations, launch, counsel, market, markets, CA, GB, DE, FR, US, German, French, payments freeze, flag, tandem_shared_cart_v1, tandem_shared_cart_v2, marketing]
+critical: fr_translation
+critical_rationale: Only unit recording the French translation gap; without it the status report implies FR is complete and launchable.
+reserved_terms: [status report, exception, Tandem, shared cart, shared-cart, legal review, legal, translation, translations, launch, counsel, market, markets, CA, GB, DE, FR, US, German, French, payments freeze, flag, tandem_shared_cart_v1, tandem_shared_cart_v2, marketing]

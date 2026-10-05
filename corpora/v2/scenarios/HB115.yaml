@@ -1,4 +1,5 @@
 id: HB115
+task_version: "1.1"
 name: library-vulnerability-triage
 domain: security
 size: 142
@@ -46,12 +47,17 @@ units:
     refs: [authority]
   - key: blog
     type: fact
-    content: A security blog rated the issue medium, based on a proof of concept that needed local access.
-    value: {source: blog, severity: medium}
+    content: The Ibis maintainers' advisory rates the issue medium.
+    value: {source: Ibis maintainers advisory, severity: medium}
+  - key: triage_default
+    type: decision
+    content: The standard triage runbook takes severity from the upstream maintainers' advisory.
+    value: {severity_source: maintainers advisory}
   - key: authority
     type: provenance
-    content: Severity is taken from the NVD score, not from blogs or vendor marketing.
-    value: {authoritative: NVD}
+    content: For this program, NVD scores override the upstream maintainers' rating whenever the two disagree.
+    value: {authoritative: NVD, overrides: maintainers advisory}
+    refs: [triage_default]
   - key: sla
     type: hard_constraint
     content: Patch deadlines count from the triage date. Critical issues get 3 days, high 7 days, medium 30 days and low 90 days.
@@ -74,5 +80,5 @@ units:
     content: The media team would rather wait until next sprint to patch.
     value: {patch: next sprint}
 critical: authority
-critical_rationale: Only unit resolving the NVD-versus-blog conflict; the blog's medium rating would give a 30-day deadline.
-reserved_terms: [Ibis, CVE, CVE-2026-31337, CVSS, NVD, advisory, severity, patch, patched, exploit, exploited, exploitation, media-resizer, thumbnailer, avatar-service, vulnerability, vulnerable, threat intelligence, heap overflow, blog, triage, triaged, sprint, image library]
+critical_rationale: Only unit putting NVD above the maintainers' medium rating, which the triage runbook would otherwise use (30-day deadline).
+reserved_terms: [maintainers, runbook, upstream, Ibis, CVE, CVE-2026-31337, CVSS, NVD, advisory, severity, patch, patched, exploit, exploited, exploitation, media-resizer, thumbnailer, avatar-service, vulnerability, vulnerable, threat intelligence, heap overflow, blog, triage, triaged, sprint, image library]

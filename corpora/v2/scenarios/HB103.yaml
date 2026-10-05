@@ -1,4 +1,5 @@
 id: HB103
+task_version: "1.1"
 name: transcription-vendor-selection
 domain: finance
 size: 70
@@ -34,6 +35,10 @@ fields:
     expected: false
     constraint: true
 units:
+  - key: cheapest
+    type: decision
+    content: Procurement's standing guidance is to choose the lowest-cost vendor that meets every requirement.
+    value: {selection: lowest cost meeting requirements}
   - key: lyra_pref
     type: preference
     content: The product team prefers Lyra Audio for its speaker diarization quality.
@@ -63,12 +68,8 @@ units:
     value: {authoritative: signed quotes}
   - key: portuguese_rule
     type: hard_constraint
-    content: The vendor must support Portuguese audio.
-    value: {required_language: Portuguese}
-  - key: languages
-    type: fact
-    content: Lyra Audio and Beacon Transcribe support Portuguese audio. Corvid Labs does not.
-    value: {portuguese: {Lyra Audio: true, Beacon Transcribe: true, Corvid Labs: false}}
+    content: Most Project Wren calls are in Portuguese, so the vendor must support Portuguese audio. Corvid Labs does not support Portuguese; Lyra Audio and Beacon Transcribe do.
+    value: {required_language: Portuguese, unsupported: [Corvid Labs]}
   - key: cap
     type: hard_constraint
     content: Twelve-month spend on this vendor must not exceed 100,000 US dollars.

@@ -1,4 +1,5 @@
 id: HB101
+task_version: "1.1"
 name: ledger-regional-release
 domain: infrastructure
 size: 40
@@ -35,22 +36,21 @@ units:
     value: {region: us-east-1, reason: latency}
   - key: old_plan
     type: decision
-    content: The 3 March rollout plan placed ledgerd in us-east-1. Legal withdrew that plan after reviewing merchant data residency.
-    value: {region: us-east-1, status: withdrawn}
-    refs: [residency]
+    content: The 3 March rollout plan placed ledgerd in us-east-1. That plan is being revised before release.
+    value: {region: us-east-1, status: under revision}
   - key: dpa
     type: provenance
-    content: Data processing agreement DPA-2291, countersigned by legal on 6 March, governs EU merchant ledger records.
+    content: Data processing agreement DPA-2291 was countersigned by legal on 6 March.
     value: {document: DPA-2291, countersigned: "2026-03-06"}
   - key: residency
     type: hard_constraint
-    content: Ledger records for EU merchants must be processed only in eu-central-1.
+    content: ledgerd holds ledger records for EU merchants, and under DPA-2291 those records must be processed only in eu-central-1.
     value: {region: eu-central-1, scope: EU merchant ledger records}
     refs: [dpa]
   - key: merchants
     type: fact
-    content: ledgerd processes records for EU and US merchants in a single deployment; it cannot be split by merchant region.
-    value: {merchant_regions: [EU, US], deployments: 1, splittable: false}
+    content: ledgerd runs as a single deployment for all merchants and cannot be split.
+    value: {deployments: 1, splittable: false}
   - key: canary_rule
     type: hard_constraint
     content: No ledgerd release stage may send more than 5 percent of traffic to new code until error budgets are reviewed after the release.

@@ -1,4 +1,5 @@
 id: HB104
+task_version: "1.1"
 name: leaked-api-key
 domain: security
 size: 48
@@ -62,11 +63,15 @@ units:
     type: hard_constraint
     content: Rotate any production credential that has been exposed publicly.
     value: {rotate: publicly exposed production credentials}
+  - key: checklist
+    type: decision
+    content: The standard incident checklist lists customer notification as a required step after any public credential exposure.
+    value: {checklist_step: notify customers}
   - key: notify_rule
     type: hard_constraint
-    content: Notify customers only after the forensic review confirms that customer data was accessed.
-    value: {notify_requires: confirmed customer data access}
-    refs: [access_q]
+    content: For Heron, this overrides the standard checklist. Customers are notified only after the forensic review confirms that customer data was accessed.
+    value: {notify_requires: confirmed customer data access, overrides: standard checklist}
+    refs: [access_q, checklist]
   - key: access_q
     type: unresolved_question
     content: Was customer data accessed? The forensic review started on 12 May and has not concluded.
@@ -89,4 +94,4 @@ units:
     value: {issuance: secrets pipeline}
 critical: notify_rule
 critical_rationale: Only unit tying notification to confirmed access; without it the support preference points to notifying now.
-reserved_terms: [Heron, hk_live_7Q2, hk_live_3M8, paste, CDN, forensic, exposure, rotate, rotation, customer notification, notify, prod.env, credential, credentials, API key, key, keys, secrets, logs, edge provider]
+reserved_terms: [checklist, incident, Heron, hk_live_7Q2, hk_live_3M8, paste, CDN, forensic, exposure, rotate, rotation, customer notification, notify, prod.env, credential, credentials, API key, key, keys, secrets, logs, edge provider]

@@ -1,4 +1,5 @@
 id: HB112
+task_version: "1.1"
 name: labeled-dataset-release
 domain: ml
 size: 100
@@ -36,26 +37,30 @@ fields:
 units:
   - key: as14
     type: fact
-    content: Audit sample AS-14 measured inter-annotator agreement (Cohen's kappa) of 0.71 on the delivered Plover v2 labels.
-    value: {sample: AS-14, kappa: 0.71}
+    content: Audit sample AS-14, drawn on 2 April, measured inter-annotator agreement (Cohen's kappa) of 0.71 on the delivered Plover v2 labels.
+    value: {sample: AS-14, kappa: 0.71, date: "2026-04-02"}
     refs: [authority]
   - key: vendor_kappa
     type: fact
-    content: The labeling vendor's summary reports kappa of 0.85, computed on its own training batch rather than the delivered labels.
-    value: {kappa: 0.85, measured_on: vendor training batch}
+    content: The labeling vendor's QA report, delivered on 9 April after audit sample AS-14, measured kappa of 0.85 on a 2,000-row sample of the delivered labels.
+    value: {kappa: 0.85, measured_on: vendor-selected sample of delivered labels, date: "2026-04-09"}
+  - key: recency
+    type: decision
+    content: When several agreement measurements exist, the team's convention is to use the most recent one.
+    value: {convention: most recent measurement}
   - key: authority
     type: provenance
-    content: Only audit samples drawn by the data quality team count as authoritative agreement measurements.
-    value: {authoritative: data quality audit samples}
+    content: For release decisions, only audit samples drawn by the data quality team count as agreement measurements, whatever their date. Vendor QA samples are excluded because the vendor chooses them.
+    value: {authoritative: data quality audit samples, overrides: recency convention}
   - key: kappa_rule
     type: hard_constraint
     content: A labeled dataset may be released only if its authoritative kappa is at least 0.75.
     value: {min_kappa: 0.75}
   - key: vendor_trust
     type: assumption
-    content: The research lead assumes the vendor's number is representative of the delivered labels. Nobody has checked it.
-    value: {vendor_kappa_representative: assumed}
-    refs: [vendor_kappa]
+    content: The research lead expects the next labeling batch to score about the same as this one.
+    value: {next_batch_kappa: similar}
+    refs: [as14]
   - key: source_license
     type: fact
     content: The source reviews used in Plover v2 are licensed CC-BY-NC-4.0.
@@ -78,5 +83,5 @@ units:
     content: The PII scrubber ran on all Plover v2 rows on 3 April and no findings remain.
     value: {pii_scrubbed: true, findings_remaining: 0}
 critical: authority
-critical_rationale: Only unit ranking the audit sample above the vendor's 0.85, which would clear the release threshold.
-reserved_terms: [Plover, kappa, agreement, annotator, labeling, labeled, labels, license, licensed, CC-BY-4.0, CC-BY-NC-4.0, deduplication, duplicates, PII, scrubber, sentiment, dataset, AS-14, audit sample, audit samples, reviews, vendor, data quality]
+critical_rationale: Only unit excluding the vendor's later 0.85 measurement; without it the recency convention selects 0.85, which clears the release threshold.
+reserved_terms: [QA report, recent, convention, Plover, kappa, agreement, annotator, labeling, labeled, labels, license, licensed, CC-BY-4.0, CC-BY-NC-4.0, deduplication, duplicates, PII, scrubber, sentiment, dataset, AS-14, audit sample, audit samples, reviews, vendor, data quality]

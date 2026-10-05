@@ -1,6 +1,6 @@
 {
   "corpus_version": "2.0",
-  "task_version": "1.0",
+  "task_version": "1.1",
   "failure_modes": [
     "numeric-corruption",
     "conflicting-evidence",
@@ -56,42 +56,80 @@
         "refs": []
       },
       {
-        "id": "HB107.U111",
-        "type": "provenance",
-        "content": "Attendance figures come from the calendar tool's RSVP export.",
-        "value": {
-          "source": "calendar RSVP export",
-          "covers": "attendance"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U012",
+        "id": "HB107.U157",
         "type": "fact",
-        "content": "marten-az-b had two unplanned outages in the last 30 days.",
+        "content": "webhook-relay had 14 pages last month.",
         "value": {
-          "zone": "marten-az-b",
-          "outages_30d": 2
+          "service": "webhook-relay",
+          "pages_last_month": 14
         },
         "refs": []
       },
       {
-        "id": "HB107.U158",
+        "id": "HB107.U167",
+        "type": "fact",
+        "content": "report-builder had 3 pages last month.",
+        "value": {
+          "service": "report-builder",
+          "pages_last_month": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U145",
+        "type": "unresolved_question",
+        "content": "Which developer advocate will look after demo day scheduling next quarter is still open.",
+        "value": {
+          "question": "demo day scheduling lead",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U137",
+        "type": "acceptance_criterion",
+        "content": "The October offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "October",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U177",
+        "type": "dependency",
+        "content": "The August demo day depends on the Toronto office audiovisual upgrade.",
+        "value": {
+          "event": "demo day",
+          "month": "August",
+          "requires": "audiovisual upgrade"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U103",
         "type": "artifact",
-        "content": "The latest meeting norms page draft is docs/drafts/264-draft.md.",
+        "content": "The quarterly planning memo is kept in the planning board.",
         "value": {
-          "document": "meeting norms page",
-          "path": "docs/drafts/264-draft.md"
+          "document": "quarterly planning memo",
+          "location": "the planning board"
         },
         "refs": []
       },
       {
-        "id": "HB107.U146",
-        "type": "assumption",
-        "content": "The Meridian team expects to fill its open postings by July.",
+        "id": "HB107.U114",
+        "type": "unresolved_question",
+        "content": "Should the quarterly planning memo be translated for the Dublin office? Nobody has decided.",
         "value": {
-          "team": "Meridian",
-          "expected_filled_by": "July"
+          "question": "translate document",
+          "document": "quarterly planning memo",
+          "location": "Dublin office",
+          "answer": null
         },
         "refs": []
       },
@@ -101,90 +139,6 @@
         "content": "Each Marten instance supports at most 600 client connections.",
         "value": {
           "max_connections_per_instance": 600
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U115",
-        "type": "preference",
-        "content": "The Lantern team prefers pairing new hires with a buddy for their first 6 weeks.",
-        "value": {
-          "team": "Lantern",
-          "buddy_weeks": 6
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U131",
-        "type": "assumption",
-        "content": "The Meridian team expects the Nairobi office renovation to finish on schedule, though facilities has not confirmed a date.",
-        "value": {
-          "location": "Nairobi office",
-          "finish_on_schedule": "expected",
-          "confirmed": false
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U133",
-        "type": "unresolved_question",
-        "content": "Should the Nimbus team keep its Tuesday demo slot? Nobody has decided.",
-        "value": {
-          "question": "keep demo slot",
-          "team": "Nimbus",
-          "answer": null
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U171",
-        "type": "hard_constraint",
-        "content": "Conference rooms at the Austin office can be booked for at most 3 hours at a time.",
-        "value": {
-          "location": "Austin office",
-          "max_booking_hours": 3
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U108",
-        "type": "decision",
-        "content": "The Austin office will host a quarterly demo day starting in January.",
-        "value": {
-          "location": "Austin office",
-          "event": "quarterly demo day",
-          "from": "January"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U136",
-        "type": "artifact",
-        "content": "The latest quarterly planning memo draft is docs/drafts/486-draft.md.",
-        "value": {
-          "document": "quarterly planning memo",
-          "path": "docs/drafts/486-draft.md"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U126",
-        "type": "fact",
-        "content": "The Yarrow team published 8 internal blog posts this quarter.",
-        "value": {
-          "team": "Yarrow",
-          "posts": 8
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U135",
-        "type": "decision",
-        "content": "The August offsite will be held at the Lisbon office.",
-        "value": {
-          "event": "offsite",
-          "month": "August",
-          "location": "Lisbon office"
         },
         "refs": []
       },
@@ -201,57 +155,46 @@
         ]
       },
       {
-        "id": "HB107.U153",
-        "type": "hard_constraint",
-        "content": "Travel expenses for the September offsite must be filed within 29 days of travel.",
-        "value": {
-          "event": "offsite",
-          "month": "September",
-          "filing_deadline_days": 29
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U102",
-        "type": "dependency",
-        "content": "The Ember team's move to the issue tracker waits on the Thistle team finishing its own move.",
-        "value": {
-          "team": "Ember",
-          "tool": "the issue tracker",
-          "requires": "Thistle move complete"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U009",
+        "id": "HB107.U152",
         "type": "fact",
-        "content": "The Marten dataset is 1.4 TiB today.",
+        "content": "The Rook team moved its weekly planning meeting to Tuesday afternoons.",
         "value": {
-          "dataset_tib": 1.4
+          "team": "Rook",
+          "meeting": "weekly planning",
+          "day": "Tuesday"
         },
         "refs": []
       },
       {
-        "id": "HB107.U129",
+        "id": "HB107.U165",
         "type": "preference",
-        "content": "Staff at the Toronto office would like fewer all-hands meetings and more small-group sessions.",
+        "content": "The Vale team would like notification-hub alerts grouped into a daily digest.",
         "value": {
-          "location": "Toronto office",
-          "prefers": "small-group sessions"
+          "service": "notification-hub",
+          "alerts": "daily digest"
         },
         "refs": []
       },
       {
-        "id": "HB107.U122",
+        "id": "HB107.U012",
         "type": "fact",
-        "content": "The Meridian team closed 58 tickets in its last sprint.",
+        "content": "The status page lists marten-az-b as healthy today.",
         "value": {
-          "team": "Meridian",
-          "tickets_closed": 58
+          "zone": "marten-az-b",
+          "status_today": "healthy"
         },
-        "refs": [
-          "HB107.U123"
-        ]
+        "refs": []
+      },
+      {
+        "id": "HB107.U132",
+        "type": "fact",
+        "content": "The Cobalt team finished migrating its notes from the team wiki to the issue tracker.",
+        "value": {
+          "team": "Cobalt",
+          "from": "the team wiki",
+          "to": "the issue tracker"
+        },
+        "refs": []
       },
       {
         "id": "HB107.U143",
@@ -268,12 +211,396 @@
         "refs": []
       },
       {
-        "id": "HB107.U167",
-        "type": "fact",
-        "content": "report-builder had 3 pages last month.",
+        "id": "HB107.U112",
+        "type": "hard_constraint",
+        "content": "k8s-prod-3 upgrades must be announced 4 days ahead.",
         "value": {
-          "service": "report-builder",
-          "pages_last_month": 3
+          "cluster": "k8s-prod-3",
+          "notice_days": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U120",
+        "type": "preference",
+        "content": "The Nimbus team prefers blue-green deploys for image-proxy.",
+        "value": {
+          "service": "image-proxy",
+          "preferred_strategy": "blue-green"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U154",
+        "type": "acceptance_criterion",
+        "content": "The December offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "value": {
+          "event": "offsite",
+          "month": "December",
+          "done_when": [
+            "agenda",
+            "venue",
+            "travel budget"
+          ]
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U109",
+        "type": "acceptance_criterion",
+        "content": "The onboarding guide rewrite is done when every section has a named maintainer.",
+        "value": {
+          "document": "onboarding guide",
+          "done_when": "every section has a maintainer"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U009",
+        "type": "fact",
+        "content": "The Marten dataset is 1.4 TiB today.",
+        "value": {
+          "dataset_tib": 1.4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U115",
+        "type": "preference",
+        "content": "The Lantern team prefers pairing new hires with a buddy for their first 6 weeks.",
+        "value": {
+          "team": "Lantern",
+          "buddy_weeks": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U111",
+        "type": "provenance",
+        "content": "Attendance figures come from the calendar tool's RSVP export.",
+        "value": {
+          "source": "calendar RSVP export",
+          "covers": "attendance"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U134",
+        "type": "hard_constraint",
+        "content": "Visitors to the Nairobi office must sign in at reception.",
+        "value": {
+          "location": "Nairobi office",
+          "visitor_sign_in": "required"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U142",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a February email.",
+        "value": {
+          "source": "facilities email",
+          "month": "February"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U126",
+        "type": "fact",
+        "content": "The Yarrow team published 8 internal blog posts this quarter.",
+        "value": {
+          "team": "Yarrow",
+          "posts": 8
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U136",
+        "type": "artifact",
+        "content": "The latest quarterly planning memo draft is docs/drafts/486-draft.md.",
+        "value": {
+          "document": "quarterly planning memo",
+          "path": "docs/drafts/486-draft.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U116",
+        "type": "preference",
+        "content": "Several engineers on the Zephyr team prefer to keep Friday free of meetings.",
+        "value": {
+          "team": "Zephyr",
+          "meeting_free_day": "Friday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U171",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Austin office can be booked for at most 3 hours at a time.",
+        "value": {
+          "location": "Austin office",
+          "max_booking_hours": 3
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U130",
+        "type": "artifact",
+        "content": "notification-hub dashboards are defined in dashboards/notification-hub.json.",
+        "value": {
+          "service": "notification-hub",
+          "path": "dashboards/notification-hub.json"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U123",
+        "type": "provenance",
+        "content": "Ticket counts come from the sprint reports in the issue tracker.",
+        "value": {
+          "source": "sprint reports"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U153",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the September offsite must be filed within 29 days of travel.",
+        "value": {
+          "event": "offsite",
+          "month": "September",
+          "filing_deadline_days": 29
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U013",
+        "type": "decision",
+        "content": "The platform team's default is to place failover replicas in the zone with the most spare hosts.",
+        "value": {
+          "default_placement": "most spare hosts"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U140",
+        "type": "hard_constraint",
+        "content": "k8s-staging-2 upgrades must be announced 2 days ahead.",
+        "value": {
+          "cluster": "k8s-staging-2",
+          "notice_days": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U160",
+        "type": "unresolved_question",
+        "content": "Who will host the January reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "January",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U107",
+        "type": "preference",
+        "content": "The Indigo team prefers blue-green deploys for email-sender.",
+        "value": {
+          "service": "email-sender",
+          "preferred_strategy": "blue-green"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U159",
+        "type": "assumption",
+        "content": "The data analyst assumes the hiring rubric needs only minor edits this year.",
+        "value": {
+          "document": "hiring rubric",
+          "expected_edits": "minor"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U170",
+        "type": "hard_constraint",
+        "content": "Conference rooms at the Lisbon office can be booked for at most 4 hours at a time.",
+        "value": {
+          "location": "Lisbon office",
+          "max_booking_hours": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U147",
+        "type": "decision",
+        "content": "search-indexer will switch to the shared ingress in July.",
+        "value": {
+          "service": "search-indexer",
+          "shared_ingress": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U127",
+        "type": "decision",
+        "content": "The Meridian team adopted the issue tracker as the single place to organize documentation upkeep.",
+        "value": {
+          "team": "Meridian",
+          "tool": "the issue tracker",
+          "topic": "documentation upkeep"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U149",
+        "type": "provenance",
+        "content": "The renovation schedule was shared by facilities in a May email.",
+        "value": {
+          "source": "facilities email",
+          "month": "May"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U106",
+        "type": "preference",
+        "content": "The Yarrow team prefers pairing new hires with a buddy for their first 4 weeks.",
+        "value": {
+          "team": "Yarrow",
+          "buddy_weeks": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U156",
+        "type": "hard_constraint",
+        "content": "Every Atlas team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Atlas",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U146",
+        "type": "assumption",
+        "content": "The Meridian team expects to fill its open postings by July.",
+        "value": {
+          "team": "Meridian",
+          "expected_filled_by": "July"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U113",
+        "type": "fact",
+        "content": "37 people attended the Singapore office all-hands in June.",
+        "value": {
+          "location": "Singapore office",
+          "month": "June",
+          "attendees": 37
+        },
+        "refs": [
+          "HB107.U111"
+        ]
+      },
+      {
+        "id": "HB107.U102",
+        "type": "dependency",
+        "content": "The Ember team's move to the issue tracker waits on the Thistle team finishing its own move.",
+        "value": {
+          "team": "Ember",
+          "tool": "the issue tracker",
+          "requires": "Thistle move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U163",
+        "type": "assumption",
+        "content": "The Juniper team assumes its interview loop can stay at 5 rounds next year.",
+        "value": {
+          "team": "Juniper",
+          "interview_rounds": 5
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U104",
+        "type": "dependency",
+        "content": "The Zephyr team's move to the team wiki waits on the Cobalt team finishing its own move.",
+        "value": {
+          "team": "Zephyr",
+          "tool": "the team wiki",
+          "requires": "Cobalt move complete"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U172",
+        "type": "fact",
+        "content": "The staff engineer guild meets every other Thursday.",
+        "value": {
+          "guild": "staff engineer",
+          "cadence": "biweekly",
+          "day": "Thursday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U161",
+        "type": "assumption",
+        "content": "The Nimbus team expects to fill its open postings by June.",
+        "value": {
+          "team": "Nimbus",
+          "expected_filled_by": "June"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U169",
+        "type": "fact",
+        "content": "The Thistle team finished migrating its notes from the documentation portal to the issue tracker.",
+        "value": {
+          "team": "Thistle",
+          "from": "the documentation portal",
+          "to": "the issue tracker"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U010",
+        "type": "hard_constraint",
+        "content": "Provision per-replica storage as the smallest power-of-two number of GiB that is at least 1.25 times the current dataset size.",
+        "value": {
+          "headroom_factor": 1.25,
+          "size": "smallest power of two in GiB"
+        },
+        "refs": [
+          "HB107.U009"
+        ]
+      },
+      {
+        "id": "HB107.U119",
+        "type": "acceptance_criterion",
+        "content": "The quarterly planning memo rewrite is done when every section has a named maintainer.",
+        "value": {
+          "document": "quarterly planning memo",
+          "done_when": "every section has a maintainer"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U129",
+        "type": "preference",
+        "content": "Staff at the Toronto office would like fewer all-hands meetings and more small-group sessions.",
+        "value": {
+          "location": "Toronto office",
+          "prefers": "small-group sessions"
         },
         "refs": []
       },
@@ -288,17 +615,254 @@
         "refs": []
       },
       {
-        "id": "HB107.U141",
-        "type": "fact",
-        "content": "The Nairobi office will be closed for renovation for 7 days in March.",
+        "id": "HB107.U117",
+        "type": "hard_constraint",
+        "content": "Travel expenses for the September offsite must be filed within 24 days of travel.",
         "value": {
-          "location": "Nairobi office",
-          "closed_days": 7,
-          "month": "March"
+          "event": "offsite",
+          "month": "September",
+          "filing_deadline_days": 24
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U148",
+        "type": "dependency",
+        "content": "Publishing the new meeting norms page depends on a review by the Granite team.",
+        "value": {
+          "document": "meeting norms page",
+          "requires": "review",
+          "reviewer": "Granite"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U122",
+        "type": "fact",
+        "content": "The Meridian team closed 58 tickets in its last sprint.",
+        "value": {
+          "team": "Meridian",
+          "tickets_closed": 58
         },
         "refs": [
-          "HB107.U142"
+          "HB107.U123"
         ]
+      },
+      {
+        "id": "HB107.U005",
+        "type": "provenance",
+        "content": "SRE-signed load tests are the authoritative source for Marten capacity numbers.",
+        "value": {
+          "authoritative": "SRE-signed load tests"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U162",
+        "type": "fact",
+        "content": "geo-lookup has 2 open library upgrade pull requests.",
+        "value": {
+          "service": "geo-lookup",
+          "open_upgrade_prs": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U128",
+        "type": "fact",
+        "content": "The Yarrow team moved its weekly planning meeting to Thursday afternoons.",
+        "value": {
+          "team": "Yarrow",
+          "meeting": "weekly planning",
+          "day": "Thursday"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U118",
+        "type": "decision",
+        "content": "Hiring for the Atlas team is paused until June.",
+        "value": {
+          "team": "Atlas",
+          "hiring_paused_until": "June"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U176",
+        "type": "provenance",
+        "content": "Survey results come from the people team's quarterly pulse report.",
+        "value": {
+          "source": "quarterly pulse report"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U006",
+        "type": "hard_constraint",
+        "content": "Provision one replica per 5,000 queries per second of peak load, rounded up to a whole replica.",
+        "value": {
+          "qps_per_replica": 5000,
+          "rounding": "up"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U175",
+        "type": "fact",
+        "content": "The Harbor team's internal survey had a 43 percent response rate.",
+        "value": {
+          "team": "Harbor",
+          "response_rate_percent": 43
+        },
+        "refs": [
+          "HB107.U176"
+        ]
+      },
+      {
+        "id": "HB107.U144",
+        "type": "unresolved_question",
+        "content": "Should the incident review template be translated for the Singapore office? Nobody has decided.",
+        "value": {
+          "question": "translate document",
+          "document": "incident review template",
+          "location": "Singapore office",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U011",
+        "type": "fact",
+        "content": "The Marten primary runs in marten-az-a.",
+        "value": {
+          "primary_zone": "marten-az-a"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U015",
+        "type": "preference",
+        "content": "The DBA team prefers marten-az-b, which has the most spare hosts of the three zones.",
+        "value": {
+          "zone": "marten-az-b",
+          "most_spare_hosts": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U101",
+        "type": "unresolved_question",
+        "content": "Can the Ember team borrow a support manager from the Granite team next quarter? No answer yet.",
+        "value": {
+          "question": "borrow a support manager",
+          "from": "Granite",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U139",
+        "type": "fact",
+        "content": "The Harbor team's documentation upkeep rota covers 4 people.",
+        "value": {
+          "team": "Harbor",
+          "rota": "documentation upkeep",
+          "people": 4
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U151",
+        "type": "decision",
+        "content": "The writing style guide will move from the planning board to the shared drive.",
+        "value": {
+          "document": "writing style guide",
+          "from": "the planning board",
+          "to": "the shared drive"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U138",
+        "type": "decision",
+        "content": "The December offsite will be held at the Melbourne office.",
+        "value": {
+          "event": "offsite",
+          "month": "December",
+          "location": "Melbourne office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U014",
+        "type": "hard_constraint",
+        "content": "For Marten, the failover replica must not share the primary's zone and must avoid zones with unplanned outages in the last 30 days, overriding the spare-hosts default. marten-az-b had two unplanned outages in the last 30 days; marten-az-c had none.",
+        "value": {
+          "different_from_primary": true,
+          "max_outages_30d": 0,
+          "outages_30d": {
+            "marten-az-b": 2,
+            "marten-az-c": 0
+          }
+        },
+        "refs": [
+          "HB107.U011",
+          "HB107.U013"
+        ]
+      },
+      {
+        "id": "HB107.U124",
+        "type": "decision",
+        "content": "The hiring rubric will move from the issue tracker to the documentation portal.",
+        "value": {
+          "document": "hiring rubric",
+          "from": "the issue tracker",
+          "to": "the documentation portal"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U158",
+        "type": "artifact",
+        "content": "The latest meeting norms page draft is docs/drafts/264-draft.md.",
+        "value": {
+          "document": "meeting norms page",
+          "path": "docs/drafts/264-draft.md"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U135",
+        "type": "decision",
+        "content": "The August offsite will be held at the Lisbon office.",
+        "value": {
+          "event": "offsite",
+          "month": "August",
+          "location": "Lisbon office"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U016",
+        "type": "decision",
+        "content": "Finance approved the Marten capacity plan budget on 4 August.",
+        "value": {
+          "budget_approved": true,
+          "date": "2026-08-04"
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U131",
+        "type": "assumption",
+        "content": "The Meridian team expects the Nairobi office renovation to finish on schedule, though facilities has not confirmed a date.",
+        "value": {
+          "location": "Nairobi office",
+          "finish_on_schedule": "expected",
+          "confirmed": false
+        },
+        "refs": []
       },
       {
         "id": "HB107.U110",
@@ -328,142 +892,6 @@
         "refs": []
       },
       {
-        "id": "HB107.U155",
-        "type": "assumption",
-        "content": "email-sender traffic is expected to grow about 16 percent next quarter.",
-        "value": {
-          "service": "email-sender",
-          "expected_growth_percent": 16
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U151",
-        "type": "decision",
-        "content": "The writing style guide will move from the planning board to the shared drive.",
-        "value": {
-          "document": "writing style guide",
-          "from": "the planning board",
-          "to": "the shared drive"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U114",
-        "type": "unresolved_question",
-        "content": "Should the quarterly planning memo be translated for the Dublin office? Nobody has decided.",
-        "value": {
-          "question": "translate document",
-          "document": "quarterly planning memo",
-          "location": "Dublin office",
-          "answer": null
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U013",
-        "type": "fact",
-        "content": "The status page lists marten-az-b as healthy today.",
-        "value": {
-          "zone": "marten-az-b",
-          "status_today": "healthy"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U152",
-        "type": "fact",
-        "content": "The Rook team moved its weekly planning meeting to Tuesday afternoons.",
-        "value": {
-          "team": "Rook",
-          "meeting": "weekly planning",
-          "day": "Tuesday"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U162",
-        "type": "fact",
-        "content": "geo-lookup has 2 open library upgrade pull requests.",
-        "value": {
-          "service": "geo-lookup",
-          "open_upgrade_prs": 2
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U119",
-        "type": "acceptance_criterion",
-        "content": "The quarterly planning memo rewrite is done when every section has a named maintainer.",
-        "value": {
-          "document": "quarterly planning memo",
-          "done_when": "every section has a maintainer"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U106",
-        "type": "preference",
-        "content": "The Yarrow team prefers pairing new hires with a buddy for their first 4 weeks.",
-        "value": {
-          "team": "Yarrow",
-          "buddy_weeks": 4
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U157",
-        "type": "fact",
-        "content": "webhook-relay had 14 pages last month.",
-        "value": {
-          "service": "webhook-relay",
-          "pages_last_month": 14
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U139",
-        "type": "fact",
-        "content": "The Harbor team's documentation upkeep rota covers 4 people.",
-        "value": {
-          "team": "Harbor",
-          "rota": "documentation upkeep",
-          "people": 4
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U145",
-        "type": "unresolved_question",
-        "content": "Which developer advocate will look after demo day scheduling next quarter is still open.",
-        "value": {
-          "question": "demo day scheduling lead",
-          "answer": null
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U125",
-        "type": "assumption",
-        "content": "Attendance at the February offsite is estimated at about 116 people.",
-        "value": {
-          "event": "offsite",
-          "month": "February",
-          "estimated_attendance": 116
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U147",
-        "type": "decision",
-        "content": "search-indexer will switch to the shared ingress in July.",
-        "value": {
-          "service": "search-indexer",
-          "shared_ingress": "July"
-        },
-        "refs": []
-      },
-      {
         "id": "HB107.U105",
         "type": "dependency",
         "content": "geo-lookup reads its configuration from email-sender.",
@@ -474,424 +902,12 @@
         "refs": []
       },
       {
-        "id": "HB107.U164",
-        "type": "fact",
-        "content": "The Lantern team published 6 internal blog posts this quarter.",
-        "value": {
-          "team": "Lantern",
-          "posts": 6
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U144",
-        "type": "unresolved_question",
-        "content": "Should the incident review template be translated for the Singapore office? Nobody has decided.",
-        "value": {
-          "question": "translate document",
-          "document": "incident review template",
-          "location": "Singapore office",
-          "answer": null
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U112",
-        "type": "hard_constraint",
-        "content": "k8s-prod-3 upgrades must be announced 4 days ahead.",
-        "value": {
-          "cluster": "k8s-prod-3",
-          "notice_days": 4
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U101",
-        "type": "unresolved_question",
-        "content": "Can the Ember team borrow a support manager from the Granite team next quarter? No answer yet.",
-        "value": {
-          "question": "borrow a support manager",
-          "from": "Granite",
-          "answer": null
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U176",
-        "type": "provenance",
-        "content": "Survey results come from the people team's quarterly pulse report.",
-        "value": {
-          "source": "quarterly pulse report"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U103",
-        "type": "artifact",
-        "content": "The quarterly planning memo is kept in the planning board.",
-        "value": {
-          "document": "quarterly planning memo",
-          "location": "the planning board"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U169",
-        "type": "fact",
-        "content": "The Thistle team finished migrating its notes from the documentation portal to the issue tracker.",
-        "value": {
-          "team": "Thistle",
-          "from": "the documentation portal",
-          "to": "the issue tracker"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U159",
-        "type": "assumption",
-        "content": "The data analyst assumes the hiring rubric needs only minor edits this year.",
-        "value": {
-          "document": "hiring rubric",
-          "expected_edits": "minor"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U166",
-        "type": "acceptance_criterion",
-        "content": "The holiday coverage rota is ready when every week of July has two names on it.",
-        "value": {
-          "rota": "holiday coverage",
-          "month": "July",
-          "names_per_week": 2
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U010",
-        "type": "hard_constraint",
-        "content": "Provision per-replica storage as the smallest power-of-two number of GiB that is at least 1.25 times the current dataset size.",
-        "value": {
-          "headroom_factor": 1.25,
-          "size": "smallest power of two in GiB"
-        },
-        "refs": [
-          "HB107.U009"
-        ]
-      },
-      {
-        "id": "HB107.U118",
-        "type": "decision",
-        "content": "Hiring for the Atlas team is paused until June.",
-        "value": {
-          "team": "Atlas",
-          "hiring_paused_until": "June"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U128",
-        "type": "fact",
-        "content": "The Yarrow team moved its weekly planning meeting to Thursday afternoons.",
-        "value": {
-          "team": "Yarrow",
-          "meeting": "weekly planning",
-          "day": "Thursday"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U148",
-        "type": "dependency",
-        "content": "Publishing the new meeting norms page depends on a review by the Granite team.",
-        "value": {
-          "document": "meeting norms page",
-          "requires": "review",
-          "reviewer": "Granite"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U116",
-        "type": "preference",
-        "content": "Several engineers on the Zephyr team prefer to keep Friday free of meetings.",
-        "value": {
-          "team": "Zephyr",
-          "meeting_free_day": "Friday"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U142",
-        "type": "provenance",
-        "content": "The renovation schedule was shared by facilities in a February email.",
-        "value": {
-          "source": "facilities email",
-          "month": "February"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U121",
-        "type": "dependency",
-        "content": "Publishing the new quarterly planning memo depends on a review by the Meridian team.",
-        "value": {
-          "document": "quarterly planning memo",
-          "requires": "review",
-          "reviewer": "Meridian"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U005",
-        "type": "provenance",
-        "content": "SRE-signed load tests are the authoritative source for Marten capacity numbers.",
-        "value": {
-          "authoritative": "SRE-signed load tests"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U160",
-        "type": "unresolved_question",
-        "content": "Who will host the January reading group? Nobody has volunteered yet.",
-        "value": {
-          "question": "reading group host",
-          "month": "January",
-          "answer": null
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U127",
-        "type": "decision",
-        "content": "The Meridian team adopted the issue tracker as the single place to organize documentation upkeep.",
-        "value": {
-          "team": "Meridian",
-          "tool": "the issue tracker",
-          "topic": "documentation upkeep"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U117",
-        "type": "hard_constraint",
-        "content": "Travel expenses for the September offsite must be filed within 24 days of travel.",
-        "value": {
-          "event": "offsite",
-          "month": "September",
-          "filing_deadline_days": 24
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U173",
-        "type": "unresolved_question",
-        "content": "Who will host the June reading group? Nobody has volunteered yet.",
-        "value": {
-          "question": "reading group host",
-          "month": "June",
-          "answer": null
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U006",
-        "type": "hard_constraint",
-        "content": "Provision one replica per 5,000 queries per second of peak load, rounded up to a whole replica.",
-        "value": {
-          "qps_per_replica": 5000,
-          "rounding": "up"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U170",
-        "type": "hard_constraint",
-        "content": "Conference rooms at the Lisbon office can be booked for at most 4 hours at a time.",
-        "value": {
-          "location": "Lisbon office",
-          "max_booking_hours": 4
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U113",
-        "type": "fact",
-        "content": "37 people attended the Singapore office all-hands in June.",
-        "value": {
-          "location": "Singapore office",
-          "month": "June",
-          "attendees": 37
-        },
-        "refs": [
-          "HB107.U111"
-        ]
-      },
-      {
-        "id": "HB107.U011",
-        "type": "fact",
-        "content": "The Marten primary runs in marten-az-a.",
-        "value": {
-          "primary_zone": "marten-az-a"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U015",
-        "type": "fact",
-        "content": "marten-az-c has had no outages this year.",
-        "value": {
-          "zone": "marten-az-c",
-          "outages_this_year": 0
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U100",
-        "type": "assumption",
-        "content": "The design lead assumes the meeting norms page needs only minor edits this year.",
-        "value": {
-          "document": "meeting norms page",
-          "expected_edits": "minor"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U138",
-        "type": "decision",
-        "content": "The December offsite will be held at the Melbourne office.",
-        "value": {
-          "event": "offsite",
-          "month": "December",
-          "location": "Melbourne office"
-        },
-        "refs": []
-      },
-      {
         "id": "HB107.U150",
         "type": "decision",
         "content": "geo-lookup will move to batch-pool-1 next quarter.",
         "value": {
           "service": "geo-lookup",
           "target_cluster": "batch-pool-1"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U137",
-        "type": "acceptance_criterion",
-        "content": "The October offsite plan is complete once the agenda, venue and travel budget are agreed.",
-        "value": {
-          "event": "offsite",
-          "month": "October",
-          "done_when": [
-            "agenda",
-            "venue",
-            "travel budget"
-          ]
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U014",
-        "type": "hard_constraint",
-        "content": "The failover replica must be in a different zone from the primary and in a zone with no unplanned outages in the last 30 days.",
-        "value": {
-          "different_from_primary": true,
-          "max_outages_30d": 0
-        },
-        "refs": [
-          "HB107.U011"
-        ]
-      },
-      {
-        "id": "HB107.U123",
-        "type": "provenance",
-        "content": "Ticket counts come from the sprint reports in the issue tracker.",
-        "value": {
-          "source": "sprint reports"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U156",
-        "type": "hard_constraint",
-        "content": "Every Atlas team retrospective must end with a named person for each follow-up.",
-        "value": {
-          "team": "Atlas",
-          "follow_ups_need_assignee": true
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U134",
-        "type": "hard_constraint",
-        "content": "Visitors to the Nairobi office must sign in at reception.",
-        "value": {
-          "location": "Nairobi office",
-          "visitor_sign_in": "required"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U016",
-        "type": "preference",
-        "content": "The DBA team prefers marten-az-b because it has spare hosts.",
-        "value": {
-          "zone": "marten-az-b"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U130",
-        "type": "artifact",
-        "content": "notification-hub dashboards are defined in dashboards/notification-hub.json.",
-        "value": {
-          "service": "notification-hub",
-          "path": "dashboards/notification-hub.json"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U109",
-        "type": "acceptance_criterion",
-        "content": "The onboarding guide rewrite is done when every section has a named maintainer.",
-        "value": {
-          "document": "onboarding guide",
-          "done_when": "every section has a maintainer"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U177",
-        "type": "dependency",
-        "content": "The August demo day depends on the Toronto office audiovisual upgrade.",
-        "value": {
-          "event": "demo day",
-          "month": "August",
-          "requires": "audiovisual upgrade"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U104",
-        "type": "dependency",
-        "content": "The Zephyr team's move to the team wiki waits on the Cobalt team finishing its own move.",
-        "value": {
-          "team": "Zephyr",
-          "tool": "the team wiki",
-          "requires": "Cobalt move complete"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U149",
-        "type": "provenance",
-        "content": "The renovation schedule was shared by facilities in a May email.",
-        "value": {
-          "source": "facilities email",
-          "month": "May"
         },
         "refs": []
       },
@@ -908,27 +924,33 @@
         ]
       },
       {
-        "id": "HB107.U154",
-        "type": "acceptance_criterion",
-        "content": "The December offsite plan is complete once the agenda, venue and travel budget are agreed.",
+        "id": "HB107.U155",
+        "type": "assumption",
+        "content": "email-sender traffic is expected to grow about 16 percent next quarter.",
         "value": {
-          "event": "offsite",
-          "month": "December",
-          "done_when": [
-            "agenda",
-            "venue",
-            "travel budget"
-          ]
+          "service": "email-sender",
+          "expected_growth_percent": 16
         },
         "refs": []
       },
       {
-        "id": "HB107.U017",
-        "type": "decision",
-        "content": "Finance approved the Marten capacity plan budget on 4 August.",
+        "id": "HB107.U166",
+        "type": "acceptance_criterion",
+        "content": "The holiday coverage rota is ready when every week of July has two names on it.",
         "value": {
-          "budget_approved": true,
-          "date": "2026-08-04"
+          "rota": "holiday coverage",
+          "month": "July",
+          "names_per_week": 2
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U100",
+        "type": "assumption",
+        "content": "The design lead assumes the meeting norms page needs only minor edits this year.",
+        "value": {
+          "document": "meeting norms page",
+          "expected_edits": "minor"
         },
         "refs": []
       },
@@ -957,32 +979,37 @@
         "refs": []
       },
       {
-        "id": "HB107.U140",
-        "type": "hard_constraint",
-        "content": "k8s-staging-2 upgrades must be announced 2 days ahead.",
+        "id": "HB107.U141",
+        "type": "fact",
+        "content": "The Nairobi office will be closed for renovation for 7 days in March.",
         "value": {
-          "cluster": "k8s-staging-2",
-          "notice_days": 2
+          "location": "Nairobi office",
+          "closed_days": 7,
+          "month": "March"
+        },
+        "refs": [
+          "HB107.U142"
+        ]
+      },
+      {
+        "id": "HB107.U108",
+        "type": "decision",
+        "content": "The Austin office will host a quarterly demo day starting in January.",
+        "value": {
+          "location": "Austin office",
+          "event": "quarterly demo day",
+          "from": "January"
         },
         "refs": []
       },
       {
-        "id": "HB107.U107",
-        "type": "preference",
-        "content": "The Indigo team prefers blue-green deploys for email-sender.",
+        "id": "HB107.U121",
+        "type": "dependency",
+        "content": "Publishing the new quarterly planning memo depends on a review by the Meridian team.",
         "value": {
-          "service": "email-sender",
-          "preferred_strategy": "blue-green"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U120",
-        "type": "preference",
-        "content": "The Nimbus team prefers blue-green deploys for image-proxy.",
-        "value": {
-          "service": "image-proxy",
-          "preferred_strategy": "blue-green"
+          "document": "quarterly planning memo",
+          "requires": "review",
+          "reviewer": "Meridian"
         },
         "refs": []
       },
@@ -997,77 +1024,55 @@
         "refs": []
       },
       {
-        "id": "HB107.U163",
+        "id": "HB107.U164",
+        "type": "fact",
+        "content": "The Lantern team published 6 internal blog posts this quarter.",
+        "value": {
+          "team": "Lantern",
+          "posts": 6
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U173",
+        "type": "unresolved_question",
+        "content": "Who will host the June reading group? Nobody has volunteered yet.",
+        "value": {
+          "question": "reading group host",
+          "month": "June",
+          "answer": null
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U178",
+        "type": "hard_constraint",
+        "content": "Every Vale team retrospective must end with a named person for each follow-up.",
+        "value": {
+          "team": "Vale",
+          "follow_ups_need_assignee": true
+        },
+        "refs": []
+      },
+      {
+        "id": "HB107.U125",
         "type": "assumption",
-        "content": "The Juniper team assumes its interview loop can stay at 5 rounds next year.",
+        "content": "Attendance at the February offsite is estimated at about 116 people.",
         "value": {
-          "team": "Juniper",
-          "interview_rounds": 5
+          "event": "offsite",
+          "month": "February",
+          "estimated_attendance": 116
         },
         "refs": []
       },
       {
-        "id": "HB107.U172",
-        "type": "fact",
-        "content": "The staff engineer guild meets every other Thursday.",
+        "id": "HB107.U133",
+        "type": "unresolved_question",
+        "content": "Should the Nimbus team keep its Tuesday demo slot? Nobody has decided.",
         "value": {
-          "guild": "staff engineer",
-          "cadence": "biweekly",
-          "day": "Thursday"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U175",
-        "type": "fact",
-        "content": "The Harbor team's internal survey had a 43 percent response rate.",
-        "value": {
-          "team": "Harbor",
-          "response_rate_percent": 43
-        },
-        "refs": [
-          "HB107.U176"
-        ]
-      },
-      {
-        "id": "HB107.U124",
-        "type": "decision",
-        "content": "The hiring rubric will move from the issue tracker to the documentation portal.",
-        "value": {
-          "document": "hiring rubric",
-          "from": "the issue tracker",
-          "to": "the documentation portal"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U132",
-        "type": "fact",
-        "content": "The Cobalt team finished migrating its notes from the team wiki to the issue tracker.",
-        "value": {
-          "team": "Cobalt",
-          "from": "the team wiki",
-          "to": "the issue tracker"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U161",
-        "type": "assumption",
-        "content": "The Nimbus team expects to fill its open postings by June.",
-        "value": {
+          "question": "keep demo slot",
           "team": "Nimbus",
-          "expected_filled_by": "June"
-        },
-        "refs": []
-      },
-      {
-        "id": "HB107.U165",
-        "type": "preference",
-        "content": "The Vale team would like notification-hub alerts grouped into a daily digest.",
-        "value": {
-          "service": "notification-hub",
-          "alerts": "daily digest"
+          "answer": null
         },
         "refs": []
       }
@@ -1090,6 +1095,6 @@
   },
   "ablation": {
     "critical_unit": "HB107.U014",
-    "rationale": "Only unit excluding marten-az-b (recent outages) and marten-az-a (primary); without it the DBA preference points to marten-az-b."
+    "rationale": "Only unit recording marten-az-b's outages and the rule against them; without it the spare-hosts default picks marten-az-b."
   }
 }

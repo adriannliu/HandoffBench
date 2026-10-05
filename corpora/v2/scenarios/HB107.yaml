@@ -1,4 +1,5 @@
 id: HB107
+task_version: "1.1"
 name: database-cluster-sizing
 domain: infrastructure
 size: 95
@@ -72,31 +73,27 @@ units:
     type: fact
     content: The Marten primary runs in marten-az-a.
     value: {primary_zone: marten-az-a}
-  - key: outages
-    type: fact
-    content: marten-az-b had two unplanned outages in the last 30 days.
-    value: {zone: marten-az-b, outages_30d: 2}
   - key: status_page
     type: fact
     content: The status page lists marten-az-b as healthy today.
     value: {zone: marten-az-b, status_today: healthy}
+  - key: spare_default
+    type: decision
+    content: The platform team's default is to place failover replicas in the zone with the most spare hosts.
+    value: {default_placement: most spare hosts}
   - key: failover_rule
     type: hard_constraint
-    content: The failover replica must be in a different zone from the primary and in a zone with no unplanned outages in the last 30 days.
-    value: {different_from_primary: true, max_outages_30d: 0}
-    refs: [primary]
-  - key: c_clean
-    type: fact
-    content: marten-az-c has had no outages this year.
-    value: {zone: marten-az-c, outages_this_year: 0}
+    content: For Marten, the failover replica must not share the primary's zone and must avoid zones with unplanned outages in the last 30 days, overriding the spare-hosts default. marten-az-b had two unplanned outages in the last 30 days; marten-az-c had none.
+    value: {different_from_primary: true, max_outages_30d: 0, outages_30d: {marten-az-b: 2, marten-az-c: 0}}
+    refs: [primary, spare_default]
   - key: dba_pref
     type: preference
-    content: The DBA team prefers marten-az-b because it has spare hosts.
-    value: {zone: marten-az-b}
+    content: The DBA team prefers marten-az-b, which has the most spare hosts of the three zones.
+    value: {zone: marten-az-b, most_spare_hosts: true}
   - key: finance
     type: decision
     content: Finance approved the Marten capacity plan budget on 4 August.
     value: {budget_approved: true, date: "2026-08-04"}
 critical: failover_rule
-critical_rationale: Only unit excluding marten-az-b (recent outages) and marten-az-a (primary); without it the DBA preference points to marten-az-b.
-reserved_terms: [Marten, replica, replicas, failover, zone, zones, connections, storage, TiB, GiB, LT-88, load test, queries per second, DBA, primary, outage, outages, status page, marten-az-a, marten-az-b, marten-az-c, capacity, hosts, dataset]
+critical_rationale: Only unit recording marten-az-b's outages and the rule against them; without it the spare-hosts default picks marten-az-b.
+reserved_terms: [spare, platform team, Marten, replica, replicas, failover, zone, zones, connections, storage, TiB, GiB, LT-88, load test, queries per second, DBA, primary, outage, outages, status page, marten-az-a, marten-az-b, marten-az-c, capacity, hosts, dataset]

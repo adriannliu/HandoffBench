@@ -1,4 +1,5 @@
 id: HB120
+task_version: "1.1"
 name: disaster-recovery-drill
 domain: infrastructure
 size: 148
@@ -46,14 +47,24 @@ units:
     type: fact
     content: An old architecture slide lists a 5-minute recovery point objective and a 4-hour recovery time objective. It predates the SLA.
     value: {rpo_minutes: 5, rto_hours: 4, source: architecture slide}
+  - key: job_default
+    type: decision
+    content: The backup service marks a backup as verified when its nightly job reports success.
+    value: {verified_when: nightly job success}
+  - key: job_success
+    type: fact
+    content: Last night's Puffin backup job reported success.
+    value: {nightly_job: success}
+    refs: [job_default]
   - key: backup_assumption
     type: assumption
-    content: The team believes last night's backup is restorable because Puffin backups rarely fail. No test restore has been run on it.
-    value: {restorable: assumed, test_restore: none}
+    content: The team believes last night's backup is restorable because Puffin backups rarely fail.
+    value: {restorable: assumed}
   - key: verify_rule
     type: hard_constraint
-    content: A backup counts as verified only after a successful test restore.
-    value: {verified_requires: successful test restore}
+    content: For recovery drills, a job success report does not count. A backup is verified only after a successful test restore, and none has been run on last night's backup.
+    value: {verified_requires: successful test restore, test_restore_run: false, overrides: job success marker}
+    refs: [job_default]
   - key: drill_rule
     type: hard_constraint
     content: A recovery drill may be approved only against a verified backup.
@@ -77,5 +88,5 @@ units:
     content: Operations wants the drill approved for this Saturday.
     value: {drill_day: Saturday}
 critical: verify_rule
-critical_rationale: Only unit saying an untested backup is not verified; without it the team's belief could pass as verification.
-reserved_terms: [Puffin, DR, disaster recovery, recovery, recovery point objective, recovery time objective, RPO, RTO, backup, backups, restore, restorable, standby, drill, runbook, runbooks, SLA, puffin-dr-west-1, puffin-dr-west-2, architecture slide, operations, Saturday]
+critical_rationale: Only unit requiring a test restore; without it the job-success marker makes the backup verified and the drill approvable.
+reserved_terms: [nightly job, backup service, Puffin, DR, disaster recovery, recovery, recovery point objective, recovery time objective, RPO, RTO, backup, backups, restore, restorable, standby, drill, runbook, runbooks, SLA, puffin-dr-west-1, puffin-dr-west-2, architecture slide, operations, Saturday]

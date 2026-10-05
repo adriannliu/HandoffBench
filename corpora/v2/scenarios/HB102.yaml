@@ -1,4 +1,5 @@
 id: HB102
+task_version: "1.1"
 name: warehouse-backfill
 domain: data
 size: 55
@@ -59,9 +60,14 @@ units:
     type: dependency
     content: The backfill reads from the 14 February storage snapshot, which must be restored before the backfill starts (dependency snapshot_restore).
     value: {requires: snapshot_restore}
+  - key: restore_scheduled
+    type: decision
+    content: Storage operations scheduled the snapshot restore for 20 February.
+    value: {snapshot_restore: scheduled, date: "2026-02-20"}
+    refs: [snapshot_dep]
   - key: restore_failed
     type: fact
-    content: The snapshot restore attempt on 20 February failed with a checksum error and has not been retried.
+    content: The 20 February snapshot restore failed with a checksum error and has not been retried.
     value: {snapshot_restore: failed, retried: false}
     refs: [snapshot_dep]
   - key: dep_rule
