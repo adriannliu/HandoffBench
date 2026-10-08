@@ -309,7 +309,11 @@ phases:
       tasks: v2 corpus (>= 20)
       formats: [json, yaml, markdown, prose, guided_prose]
       hops: [0, 1, 3, 5]
-      hop_types: [relay, budgeted_summary]
+      hop_types: >
+        [relay, budgeted_summary, work_then_handoff, distractor_injection], decided
+        2026-10-08 from the hop-types pilot. work_then_handoff gives the strongest decision
+        curves. distractor_injection barely moves decisions but shows that JSON carries
+        injected noise forward while prose drops it, a format effect on size and cost.
       budget_levels: >
         [0.25, 0.1], decided 2026-10-08 from the two budget pilots. 0.25x shows the
         effect of the condense instruction without a binding limit; 0.1x is where
@@ -319,10 +323,10 @@ phases:
       repeats: 3
       temperature: fixed non-zero (or multiple seeds) so repeats are informative
       chains: >
-        About 9,000: 20 tasks x 5 formats x 3 models x 3 repeats x (hop 0 once, plus
-        hops 1, 3 and 5 under relay and two budget levels). Hop types added after the
-        work_then_handoff and distractor_injection pilot raise this. Re-check against
-        the main-stage cap using the pilot cost dry-run.
+        About 14,400: 20 tasks x 5 formats x 3 models x 3 repeats x (hop 0 once, plus
+        hops 1, 3 and 5 under relay, two budget levels, work_then_handoff and
+        distractor_injection). Re-check against the main-stage cap using the pilot cost
+        dry-run.
       probe_reader: Primary reader chosen in the pilot (D3)
     replication:
       id: P5.replication
