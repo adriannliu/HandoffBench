@@ -309,14 +309,19 @@ phases:
       formats: [json, yaml, markdown, prose, guided_prose]
       hops: [0, 1, 3, 5]
       hop_types: [relay, budgeted_summary]
-      budget_levels: Chosen from the pilot by the P3.1 level_selection rule (one or two of 0.5 and 0.25).
+      budget_levels: >
+        [0.25, 0.1], decided 2026-10-08 from the two budget pilots. 0.25x shows the
+        effect of the condense instruction without a binding limit; 0.1x is where
+        budgets start to bind while most handoffs still comply. 0.05x was dropped
+        because it mostly measures models ignoring the limit.
       models: [openai.gpt-oss-20b-1:0, openai.gpt-oss-120b-1:0, us.anthropic.claude-sonnet-4-6]
       repeats: 3
       temperature: fixed non-zero (or multiple seeds) so repeats are informative
       chains: >
-        About 7,200 with one budget level (20 tasks x 5 formats x 4 hop counts x
-        2 hop types x 3 models x 3 repeats). About 10,800 with two budget levels.
-        Re-check against the main-stage cap using the pilot cost dry-run.
+        About 9,000: 20 tasks x 5 formats x 3 models x 3 repeats x (hop 0 once, plus
+        hops 1, 3 and 5 under relay and two budget levels). Hop types added after the
+        work_then_handoff and distractor_injection pilot raise this. Re-check against
+        the main-stage cap using the pilot cost dry-run.
       probe_reader: Primary reader chosen in the pilot (D3)
     replication:
       id: P5.replication
