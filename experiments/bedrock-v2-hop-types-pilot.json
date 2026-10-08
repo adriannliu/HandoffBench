@@ -1,0 +1,44 @@
+{
+  "provider": "bedrock",
+  "aws_region": "us-west-2",
+  "tasks": "corpora/v2/tasks",
+  "task_ids": [
+    "HB105",
+    "HB108",
+    "HB110",
+    "HB111",
+    "HB113",
+    "HB114",
+    "HB116",
+    "HB117",
+    "HB119",
+    "HB120"
+  ],
+  "models": [
+    "openai.gpt-oss-20b-1:0",
+    "openai.gpt-oss-120b-1:0",
+    "us.anthropic.claude-sonnet-4-6"
+  ],
+  "formats": [
+    "json",
+    "prose"
+  ],
+  "hops": [
+    1,
+    3,
+    5
+  ],
+  "hop_types": [
+    "relay",
+    "work_then_handoff",
+    "distractor_injection"
+  ],
+  "repeats": 1,
+  "order_seed": 42,
+  "max_tokens": 32768,
+  "read_timeout_seconds": 900,
+  "aws_profile": "handoffbench",
+  "workers": 4,
+  "input_protocol": "id-free-v3",
+  "distractor_units_per_hop": 20
+}
