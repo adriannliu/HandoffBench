@@ -1,0 +1,8 @@
+{
+  "note": "Assumed on-demand USD prices per million tokens, not verified against current Bedrock pricing. Check the Bedrock pricing page before relying on an estimate.",
+  "models": {
+    "openai.gpt-oss-20b-1:0": {"input_per_million": 0.07, "output_per_million": 0.30},
+    "openai.gpt-oss-120b-1:0": {"input_per_million": 0.15, "output_per_million": 0.60},
+    "us.anthropic.claude-sonnet-4-6": {"input_per_million": 3.00, "output_per_million": 15.00}
+  }
+}
