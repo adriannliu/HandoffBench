@@ -4,13 +4,14 @@ import urllib.request
 
 
 class OpenAI:
-    def __init__(self):
+    def __init__(self, temperature=0):
+        self.temperature = temperature
         self.key = os.environ.get('OPENAI_API_KEY')
         if not self.key:
             raise ValueError('Set OPENAI_API_KEY in your local environment; do not commit it.')
 
     def complete(self, model, messages, max_tokens):
-        body = {'model': model, 'messages': messages, 'temperature': 0,
+        body = {'model': model, 'messages': messages, 'temperature': self.temperature,
                 'max_completion_tokens': max_tokens}
         request = urllib.request.Request('https://api.openai.com/v1/chat/completions',
             data=json.dumps(body).encode(), headers={'Authorization': 'Bearer ' + self.key,
@@ -37,7 +38,8 @@ class Echo:
 
 class Bedrock:
     """AWS-billed inference via Converse and the standard AWS credential chain."""
-    def __init__(self, region=None, profile=None, client=None, read_timeout=90):
+    def __init__(self, region=None, profile=None, client=None, read_timeout=90, temperature=0):
+        self.temperature = temperature
         if client is not None:
             self.client = client
             return
@@ -59,7 +61,7 @@ class Bedrock:
             modelId=model,
             system=[{'text':m['content']} for m in messages if m['role']=='system'],
             messages=[{'role':m['role'],'content':[{'text':m['content']}]} for m in messages if m['role']!='system'],
-            inferenceConfig={'temperature':0,'maxTokens':max_tokens})
+            inferenceConfig={'temperature':self.temperature,'maxTokens':max_tokens})
         blocks = result['output']['message']['content']
         usage = result.get('usage',{})
         return {'text': ''.join(b['text'] for b in blocks if 'text' in b),

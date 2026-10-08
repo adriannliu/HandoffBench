@@ -34,3 +34,18 @@ class TransientTests(unittest.TestCase):
         class NoResponse(Exception):
             response = None
         self.assertFalse(transient(NoResponse('dropped')))
+
+
+class TemperatureTests(unittest.TestCase):
+    def test_bedrock_sends_configured_temperature(self):
+        sent = {}
+
+        class Client:
+            def converse(self, **kwargs):
+                sent.update(kwargs)
+                return {'output': {'message': {'content': [{'text': 'ok'}]}}, 'usage': {}, 'stopReason': 'end_turn'}
+        from handoffbench.providers import Bedrock
+        Bedrock(client=Client(), temperature=0.7).complete('m', [{'role': 'user', 'content': 'hi'}], 8)
+        self.assertEqual(sent['inferenceConfig']['temperature'], 0.7)
+        Bedrock(client=Client()).complete('m', [{'role': 'user', 'content': 'hi'}], 8)
+        self.assertEqual(sent['inferenceConfig']['temperature'], 0)

@@ -30,6 +30,9 @@ def main():
         parser.error('Models, repeats and max_tokens must be nonempty/positive')
     if type(config.get('read_timeout_seconds',90)) is not int or not 10 <= config.get('read_timeout_seconds',90) <= 3600:
         parser.error('read_timeout_seconds must be an integer between 10 and 3600')
+    temperature=config.get('temperature',0)
+    if type(temperature) not in (int,float) or not 0 <= temperature <= 1:
+        parser.error('temperature must be a number from 0 to 1')
     if type(config.get('workers',1)) is not int or not 1 <= config.get('workers',1) <= 16:
         parser.error('workers must be an integer between 1 and 16')
     try:
@@ -65,9 +68,9 @@ def main():
                       'maximum_token_count_calls':counts if live and counts>len(config['models']) else 0,
                       'provider':config['provider']}))
     if not args.dry_run:
-        provider = (OpenAI() if config['provider']=='openai' else
+        provider = (OpenAI(temperature) if config['provider']=='openai' else
                     Bedrock(region=config.get('aws_region'), profile=config.get('aws_profile'),
-                            read_timeout=config.get('read_timeout_seconds', 90))
+                            read_timeout=config.get('read_timeout_seconds', 90), temperature=temperature)
                     if config['provider']=='bedrock' else Echo())
         from .runtime import awake
         with awake(config.get('prevent_idle_sleep',True)):
