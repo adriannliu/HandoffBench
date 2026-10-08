@@ -9,7 +9,8 @@ from pathlib import Path
 from .core import corpus_version, decode, score, verify
 from .conditions import condition_state, removed_units
 from .budget import (pressures, budget_clause, hop_type, TokenCounter, FixtureCounter,
-                     BUDGET_PROMPT_VERSION)
+                     BUDGET_PROMPT_VERSION, WORK_PROMPT_VERSION, INJECTION_VERSION, INJECTION_HEADER,
+                     DEFAULT_BANK, DEFAULT_SCENARIOS, Injector, work_clause, work_field)
 from .formats import STRUCTURED_FORMATS, protocol, initial_payload, handoff_prompt, LEGACY_HANDOFF, prose_diagnostics, decode_public
 
 PROMPT_VERSION = '3.1'
@@ -82,6 +83,21 @@ def run(tasks, config, provider, output):
                               'token_counting': 'fixture estimate' if config['provider'] == 'echo' else
                                   'provider-reported input tokens of the text minus a one-character baseline',
                               'hard_cap': 'max_tokens (reasoning tokens share the output limit)'}
+    kinds = {kind for kind, _ in pressures(config)}
+    if 'work_then_handoff' in kinds:
+        manifest['prompts']['work'] = work_clause('{field}')
+        manifest['work'] = {'prompt_version': WORK_PROMPT_VERSION,
+                            'steps': 'one output field per hop, rotating in contract order'}
+    injector = None
+    if 'distractor_injection' in kinds:
+        bank = config.get('distractor_bank', DEFAULT_BANK)
+        scenarios = config.get('scenario_dir', DEFAULT_SCENARIOS)
+        injector = Injector(bank, config.get('distractor_units_per_hop', 20), scenarios)
+        manifest['injection'] = {'version': INJECTION_VERSION, 'header': INJECTION_HEADER,
+                                 'units_per_hop': injector.count, 'bank': bank,
+                                 'bank_sha256': hashlib.sha256(injector.text.encode()).hexdigest(),
+                                 'scenario_dir': scenarios, 'placement': 'appended to each hop input',
+                                 'seed': 'injection version, task, hop and repeat (same for every model and format)'}
     # Archive exact inputs and implementation hashes for replay/audit.
     manifest['code_hashes'] = {p.name:hashlib.sha256(p.read_bytes()).hexdigest()
                                for p in Path(__file__).parent.glob('*.py')}
@@ -118,7 +134,7 @@ def run(tasks, config, provider, output):
         stream.flush()
         with ThreadPoolExecutor(max_workers=workers) as pool:
             futures = [pool.submit(run_chain, task, model, fmt, hops, repeat, config, provider, condition,
-                                   pressure, counter, sources)
+                                   pressure, counter, sources, injector)
                        for task, condition, pressure, model, fmt, hops, repeat in jobs]
             for future in as_completed(futures):
                 row = future.result()
@@ -130,7 +146,7 @@ def run(tasks, config, provider, output):
 
 
 def run_chain(task, model, fmt, hops, repeat, config, provider, condition='full',
-              pressure=None, counter=None, sources=None):
+              pressure=None, counter=None, sources=None, injector=None):
     kind, level = pressure or (('none', None) if hops == 0 else ('relay', None))
     row = {'task_id':task['state']['task_id'], 'model':model, 'format':fmt,
            'hops':hops, 'repeat':repeat, 'fixture':config['provider']=='echo', 'transfers':[],
@@ -156,8 +172,17 @@ def run_chain(task, model, fmt, hops, repeat, config, provider, condition='full'
         row['budget_tokens'] = max(round(level * row['source_tokens']), 1)
         system += budget_clause(row['budget_tokens'])
     for hop in range(1,hops+1):
-        messages=[{'role':'system','content':system}, {'role':'user','content':payload}]
-        event = {'hop':hop, 'messages':messages}
+        hop_system, hop_input, extra = system, payload, {}
+        if kind == 'work_then_handoff':
+            field = work_field(task, hop)
+            hop_system += work_clause(field)
+            # Gold delta for this hop: the decision the agent should add (P3.2).
+            extra = {'work_field': field, 'gold_delta': {field: task['verifier']['expected'][field]}}
+        elif kind == 'distractor_injection':
+            hop_input, notes = (injector or Injector()).inject(payload, task, hop, repeat)
+            extra = {'injected_notes': notes}
+        messages=[{'role':'system','content':hop_system}, {'role':'user','content':hop_input}]
+        event = dict({'hop':hop, 'messages':messages}, **extra)
         try:
             result = request(provider, model, messages, config['max_tokens'], f'handoff:{hop}')
             event['response'] = result

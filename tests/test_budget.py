@@ -107,3 +107,56 @@ class BudgetedChainTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class WorkAndInjectionTests(unittest.TestCase):
+    def test_work_steps_rotate_fields_and_record_gold_deltas(self):
+        task = json.loads(next(Path('corpora/v2/tasks').glob('HB117*.json')).read_text())
+        config = dict(BASE, hops=[6], hop_types=['work_then_handoff'])
+        row = run_chain(task, 'm', 'json', 6, 0, config, Echo(), 'full', ('work_then_handoff', None))
+        fields = list(task['verifier']['expected'])
+        self.assertEqual([e['work_field'] for e in row['transfers']], (fields * 2)[:6])
+        for event in row['transfers']:
+            self.assertIn(f'"{event["work_field"]}"', event['messages'][0]['content'])
+            self.assertEqual(event['gold_delta'], {event['work_field']: task['verifier']['expected'][event['work_field']]})
+
+    def test_injected_notes_are_appended_and_identical_across_models_and_formats(self):
+        config = dict(BASE, hops=[2], hop_types=['distractor_injection'])
+        a = run_chain(TASK, 'm1', 'json', 2, 0, config, Echo(), 'full', ('distractor_injection', None))
+        b = run_chain(TASK, 'm2', 'prose', 2, 0, config, Echo(), 'full', ('distractor_injection', None))
+        for x, y in zip(a['transfers'], b['transfers']):
+            self.assertEqual(len(x['injected_notes']), 20)
+            self.assertEqual(x['injected_notes'], y['injected_notes'])
+            self.assertTrue(x['messages'][1]['content'].endswith(x['injected_notes'][-1]))
+        self.assertNotEqual(a['transfers'][0]['injected_notes'], a['transfers'][1]['injected_notes'])
+
+    def test_injection_never_mentions_reserved_terms(self):
+        from handoffbench.budget import Injector
+        from handoffbench.generate import reserved_pattern
+        import yaml
+        injector = Injector()
+        for path in sorted(Path('corpora/v2/tasks').glob('*.json')):
+            task = json.loads(path.read_text())
+            scenario = yaml.safe_load(Path(f"corpora/v2/scenarios/{task['state']['task_id']}.yaml").read_text())
+            pattern = reserved_pattern(scenario['reserved_terms'] + list(task['verifier']['expected']))
+            for note in injector.messages(task, 1, 0):
+                self.assertIsNone(pattern.search(note), (task['state']['task_id'], note))
+
+    def test_injection_requires_v2_tasks(self):
+        v1 = json.loads(next(Path('tasks').glob('*.json')).read_text())
+        from handoffbench.budget import Injector
+        with self.assertRaises(ValueError):
+            Injector().messages(v1, 1, 0)
+
+    def test_run_records_new_hop_types_in_manifest(self):
+        config = dict(BASE, hops=[1], hop_types=['relay', 'work_then_handoff', 'distractor_injection'])
+        with tempfile.TemporaryDirectory() as root:
+            out = Path(root) / 'run'
+            self.assertEqual(run([TASK], config, Echo(), out), 3)
+            manifest = json.loads((out / 'manifest.json').read_text())
+            self.assertIn('work', manifest['prompts'])
+            self.assertEqual(manifest['injection']['units_per_hop'], 20)
+            rows = [json.loads(l) for l in (out / 'results.jsonl').read_text().splitlines()]
+            self.assertEqual({r['hop_type'] for r in rows}, {'relay', 'work_then_handoff', 'distractor_injection'})
+            self.assertEqual({g['hop_type'] for g in summarize(rows)['groups']},
+                             {'relay', 'work_then_handoff', 'distractor_injection'})

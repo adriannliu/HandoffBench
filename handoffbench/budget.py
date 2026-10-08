@@ -1,10 +1,19 @@
-"""Hop pressure: hop types and token budgets for budgeted_summary handoffs."""
+"""Hop pressure: hop types, token budgets, work steps and injected distractors."""
 import hashlib
+import random
 import threading
+from pathlib import Path
+import yaml
 from .runtime import request
 
-HOP_TYPES = ('relay', 'budgeted_summary')
+HOP_TYPES = ('relay', 'budgeted_summary', 'work_then_handoff', 'distractor_injection')
+LEVELLED = ('budgeted_summary',)
 BUDGET_PROMPT_VERSION = '1.0'
+WORK_PROMPT_VERSION = '1.0'
+INJECTION_VERSION = '1.0'
+INJECTION_HEADER = 'New messages from the project channel since the last handoff:'
+DEFAULT_BANK = 'corpora/v2/distractors.yaml'
+DEFAULT_SCENARIOS = 'corpora/v2/scenarios'
 BASELINE_TEXT = '.'
 
 
@@ -13,15 +22,28 @@ def budget_clause(budget):
             'complete the task correctly and condense or drop the rest. ')
 
 
+def work_clause(field):
+    return ('Exception to the instruction not to execute the task: before handing off, complete '
+            f'one work step. Determine the value of the output field "{field}" from the state, '
+            'record it in the handoff as a decision together with what it was based on, and then '
+            'hand off the complete updated state for the remaining work. ')
+
+
+def work_field(task, hop):
+    """Work steps rotate through the output fields in contract order."""
+    fields = list(task['verifier']['expected'])
+    return fields[(hop - 1) % len(fields)]
+
+
 def pressures(config):
-    """Expand hop types into (hop_type, budget_level) treatments; relay has no level."""
+    """Expand hop types into (hop_type, level) treatments; only budgets have levels."""
     levels = config.get('budget_levels', [])
     result = []
     for hop_type in config.get('hop_types', ['relay']):
-        if hop_type == 'relay':
-            result.append(('relay', None))
-        else:
+        if hop_type in LEVELLED:
             result += [(hop_type, level) for level in levels]
+        else:
+            result.append((hop_type, None))
     return result
 
 
@@ -34,6 +56,40 @@ def check(config):
         raise ValueError('budget_levels must be set exactly when budgeted_summary is used')
     if len(set(levels)) != len(levels) or any(type(l) not in (int, float) or not 0 < l <= 1 for l in levels):
         raise ValueError('budget_levels must be distinct numbers in (0, 1]')
+    count = config.get('distractor_units_per_hop', 20)
+    if type(count) is not int or not 1 <= count <= 100:
+        raise ValueError('distractor_units_per_hop must be an integer from 1 to 100')
+
+
+class Injector:
+    """Unrelated channel messages appended before each hop, identical for every model and format."""
+    def __init__(self, bank_path=DEFAULT_BANK, count=20, scenario_dir=DEFAULT_SCENARIOS):
+        self.text = Path(bank_path).read_text()
+        self.bank = yaml.safe_load(self.text)
+        self.count = count
+        # Scenario reserved terms keep injected messages off every answer-bearing topic.
+        self.reserved = {}
+        for path in sorted(Path(scenario_dir).glob('*.yaml')):
+            scenario = yaml.safe_load(path.read_text())
+            self.reserved[scenario['id']] = scenario['reserved_terms']
+
+    def messages(self, task, hop, repeat):
+        from .generate import distractors, reserved_pattern
+        if 'domain' not in task:
+            raise ValueError('distractor_injection needs tasks with a domain (corpus v2)')
+        sid = task['state']['task_id']
+        if sid not in self.reserved:
+            raise ValueError('No scenario reserved terms for ' + sid)
+        fields = list(task['verifier']['expected'])
+        reserved = reserved_pattern(self.reserved[sid] + fields + [f.replace('_', ' ') for f in fields])
+        rng = random.Random(f'{INJECTION_VERSION}:{sid}:{hop}:{repeat}')
+        scenario = {'id': sid, 'domain': task['domain'], 'units': task['state']['units']}
+        taken = {u['content'] for u in task['state']['units']}
+        return [d['content'] for d in distractors(scenario, self.bank, self.count, reserved, taken, rng)]
+
+    def inject(self, payload, task, hop, repeat):
+        notes = self.messages(task, hop, repeat)
+        return payload + '\n\n' + INJECTION_HEADER + '\n' + '\n'.join('- ' + n for n in notes), notes
 
 
 class TokenCounter:

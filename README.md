@@ -167,6 +167,18 @@ Deviation from the plan: the hard output cap stays at `max_tokens` rather than t
 the budget, because gpt-oss reasoning tokens share the output limit. A cap near the
 budget would truncate reasoning, not the handoff.
 
+Two more hop types add pressure without a budget:
+
+- `work_then_handoff`: before handing off, each agent determines one output field,
+  rotating through the fields in contract order. It records that field as a decision,
+  then hands off the updated state. Each hop records `work_field` and its
+  `gold_delta`, the expected value, for later per-hop scoring.
+- `distractor_injection`: before each hop, `distractor_units_per_hop` (default 20)
+  unrelated messages from the distractor bank are appended under a neutral header.
+  Messages are seeded by task, hop and repeat, so every model and format sees the
+  same noise. They are filtered against the scenario's reserved terms and output
+  fields, and this hop type requires v2 tasks.
+
 Hop-0 chains run once, with `hop_type` `none`, because there is no handoff to
 pressure. Summary groups and chain identities include `hop_type` and `budget_level`.
 Rows from older runs count as `relay`, or `none` at hop 0. `task_ids` in a config
