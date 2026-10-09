@@ -1,0 +1,209 @@
+# HandoffBench agent handoff
+# Read this first, then docs/next-steps.yaml (the plan: decisions D1-D5, budget,
+# pilot_findings, phases P1-P6). This file records where the work stands and how
+# to continue it. Update it when you hand off again.
+
+version: 1
+date: 2026-10-09
+status: pilot stage complete; P4 (probe scoring) is next; P5 cannot start until P4 and the pre-registration are done
+
+repository:
+  branch: pilot-stage
+  base: main
+  merged: false   # the user has not merged pilot-stage; ask before merging or pushing
+  head: 5c34e5b (feat - add pilot-based cost dry-run and draft P5 config)
+  commits_ahead_of_main: 15
+  working_tree: clean
+  tests: 86 passing (.venv/bin/python -m unittest discover -s tests -q)
+  not_committed: >
+    runs/ is gitignored. All pilot outputs, the IAM policy draft and small resume
+    configs live there, on the user's laptop only.
+
+read_first:
+  - path: docs/next-steps.yaml
+    why: The plan. pilot_findings has every pilot result with run paths. P5 design holds the decided levels and hop types.
+  - path: README.md
+    why: Protocol and metrics. Sections "Guessability controls (P1)", "v2 task corpus (P2)", "Hop pressure (P3)" and "Contract versus decision failures (P4.3)" describe everything built in this stage.
+
+user:
+  preferences:
+    - Commit early and often. Commit each coherent, tested step without being asked, with conventional prefixes (feat, docs) and the Co-Authored-By trailer from the system prompt. Keep every commit green.
+    - Short answers. When asked what to do, reply in about two sentences.
+    - Cost is not a constraint. On 2026-10-09 the user said "price is not an issue". Still report spend, but don't trim experiments for cost.
+    - The user does AWS admin actions (IAM, model access, billing). Draft the change, explain the console steps, then verify with test calls.
+    - The user often closes the laptop during long runs. Plan for sleep-interrupted runs; see gotchas.
+  pronouns: unknown; use they/them
+
+environment:
+  python: .venv/bin/python (3.9). Installed editable; console script .venv/bin/handoffbench.
+  aws:
+    profile: handoffbench
+    region: us-west-2
+    account_id: "073158194660"
+    iam_policy_draft: runs/handoffbench-bedrock-policy.json (local only; it is the inline policy the user applied)
+    permissions: >
+      InvokeModel on the models below plus List/Get lookups. bedrock:CountTokens is NOT
+      allowed, so token budgets are measured with 1-token Converse calls instead.
+  models:
+    tested:
+      - id: openai.gpt-oss-20b-1:0
+        notes: Reasoning tokens share the output cap; truncates about 10% of long chains even at 32768 (counted as model failure).
+      - id: openai.gpt-oss-120b-1:0
+        notes: About 2 minutes per 150-unit handoff; needs read_timeout_seconds 600-900.
+      - id: us.anthropic.claude-sonnet-4-6
+        notes: >
+          US cross-region profile (routes to us-east-1, us-east-2 and us-west-2). Replaced
+          Sonnet 5.5 on 2026-10-02, because Bedrock says Sonnet 5.5 and Sonnet 5 are "not
+          available for this account" even though a (stale hackathon) Anthropic use case is
+          on file and both are ACTIVE in us-west-2. Switching back later is a new experiment.
+    readers:
+      - id: mistral.mistral-large-3-675b-instruct
+        status: works (on-demand model ID)
+      - id: us.meta.llama3-3-70b-instruct-v1:0
+        status: works (inference profile)
+      - id: us.amazon.nova-premier-v1:0
+        status: END OF LIFE on Bedrock. D3's backup reader needs a replacement before the P4.2 ceiling check.
+
+decisions:
+  - date: 2026-10-02
+    what: The tested Claude model is Sonnet 4.6 (D1 revised in next-steps.yaml).
+  - date: 2026-10-05
+    what: The output cap is 32768 for all models. gpt-oss-20b truncation is counted as a model failure, not raised further.
+  - date: 2026-10-05
+    what: v1 HB002 is guessable (no-context success 1.0) and flagged. v1 stays frozen as the Sept 29 baseline; redesign lives in v2.
+  - date: 2026-10-08
+    what: P5 budget levels are [0.25, 0.1]. 0.05 was dropped because it mostly measures models ignoring the limit.
+  - date: 2026-10-08
+    what: P5 hop types are relay, budgeted_summary, work_then_handoff and distractor_injection. 14,400 chains.
+  - date: pending
+    what: >
+      P5 temperature. experiments/bedrock-p5-main.json uses 0.7 as a placeholder the
+      user has NOT approved. It must be fixed in the pre-registration.
+
+built_this_stage:
+  P1_guessability:
+    files: [handoffbench/conditions.py, tests/test_conditions.py]
+    summary: >
+      context_conditions factor (full, objective_only, critical_ablated). Each task names
+      ablation.critical_unit. Summaries include a per-task guessability section and set
+      flagged_for_redesign when objective-only success is at least 0.5.
+  P2_v2_corpus:
+    files: [handoffbench/generate.py, corpora/v2/, tests/test_corpus_v2.py]
+    summary: >
+      20 hand-authored scenarios (HB101-HB120) plus a distractor bank, generated
+      deterministically into corpora/v2/tasks with a hash manifest. Edit scenarios or the
+      bank, never generated task files, then run python -m handoffbench.generate
+      (--check verifies). corpus_version 2.0 is enforced, so runs and summaries refuse to
+      mix corpora. 11 scenarios were rewritten (task_version 1.1): a plausible default
+      unit points to the wrong answer and the critical unit is the only exception.
+  P3_hop_pressure:
+    files: [handoffbench/budget.py, tests/test_budget.py]
+    summary: >
+      hop_types relay, budgeted_summary (budget_levels; budgets in the chain model's own
+      tokens, fixed fraction of the source, compliance and overshoot recorded),
+      work_then_handoff (one output field per hop, gold_delta recorded) and
+      distractor_injection (seeded unrelated messages appended per hop, filtered by
+      scenario reserved terms). Hop 0 runs once with hop_type none.
+  P4_3_diagnosis:
+    files: [handoffbench/diagnose.py, tests/test_diagnose.py]
+    summary: >
+      Derived from recorded outputs. Strict success stays primary, while
+      decision_success_rate recovers the answer from code fences or surrounding text.
+      Contract failure kinds and wrong-value counts are reported per summary group.
+  tooling:
+    - Configurable read_timeout_seconds, temperature, tasks (task directory) and task_ids (subset) in configs.
+    - Resume reruns provider-error chains only and keeps every outcome, including truncations.
+    - python -m handoffbench.estimate projects P5 tokens and cost from pilot usage (prices in experiments/prices.json, unverified).
+
+pilot_results:
+  # Details and run paths: docs/next-steps.yaml pilot_findings.
+  - v2 tasks can't be guessed: no-context success is 0/20 on all three models.
+  - With full context, decisions are near ceiling for every model; one plain JSON relay hop loses nothing (P2 headroom fails for relay alone).
+  - Sonnet 4.6 fences most execution JSON. Strict and decision success differ wildly (v2 hop 0 is 0.25 strict and 1.0 decision). Never compare models on strict success alone.
+  - Budgets bind only at 0.1x and below. Decision loss under budgets is modest (hop-5 pooled 0.86-0.93).
+  - work_then_handoff is the strongest pressure. Prose hop-5 decision success is 19/30 against 23/27 for relay; 29 of 48 wrong fields were decided mid-chain.
+  - distractor_injection barely moves decisions, but JSON carries injected noise forward (gpt-oss-120b keeps 99 of 100 notes by hop 5) while prose drops it.
+  - Run-to-run variance is large. With 10-task cells and 1 repeat, results swing by about 3 tasks between identical runs. Trust only repeated results.
+  - Spend so far is about $100. The P5 estimate is about $983 (chain calls only).
+
+gotchas:
+  - Laptop sleep. In-flight calls fail as "Signature expired" or read timeouts. These become provider_error rows; finish with a resume config (resume_from) to rerun only those.
+  - Resume refuses if task hashes changed since the run. To rerun with the exact original inputs, write the run's archived tasks.json into a directory and pass it with --tasks (runs/pilot-20261005/tight-budget-archived-tasks is an example).
+  - Don't pipe run output through grep -v in background jobs. grep exits 1 when it filters everything, so the job reports failure, and a killed Python loses its buffered output. Use PYTHONUNBUFFERED=1 and check results.jsonl line counts.
+  - IAM changes take a few minutes to propagate, and calls flip between allowed and denied meanwhile. Probe until about 20 calls in a row succeed before launching.
+  - The runner measures budget source sizes up front, so a single denied measurement call aborts the run before any chain starts. That is the intended fail-fast; check access first.
+  - Background jobs die if the Claude Code session or terminal is closed. Closing the lid only pauses them.
+  - experiments/prices.json values are assumptions. The estimator excludes P4 reader and evaluator costs.
+
+commands:
+  tests: .venv/bin/python -m unittest discover -s tests -q
+  corpus_check: .venv/bin/python -m handoffbench.generate --check
+  regenerate_corpus: .venv/bin/python -m handoffbench.generate
+  dry_run: .venv/bin/handoffbench --config experiments/<config>.json --output runs/<new-dir> --dry-run
+  run: PYTHONUNBUFFERED=1 .venv/bin/handoffbench --config experiments/<config>.json --output runs/<new-dir>
+  summarize: .venv/bin/python -m handoffbench.summarize runs/<run-dir>   # writes summary.json with decision diagnosis
+  estimate: >
+    .venv/bin/python -m handoffbench.estimate --config experiments/bedrock-p5-main.json --pilot
+    runs/pilot-20260929/v2-guessability-gptoss runs/pilot-20261002/v2-guessability-sonnet46
+    runs/pilot-20261002/v2-budget-pilot-resumed runs/pilot-20261005/v2-tight-budget-pilot-resumed
+    runs/pilot-20261008/v2-hop-types-pilot-resumed
+  resume: Copy the config, add "resume_from" set to the run dir, and run to a new output dir.
+
+next_steps:
+  # In order. Steps 1-5 must finish before P5.
+  - id: 1
+    phase: P4.1
+    task: Probe questions per unit
+    detail: >
+      Author 1-3 closed-form probes per answer-bearing unit (value, modality,
+      provenance) with exact-match keys. Put them in the v2 scenarios so the generator
+      emits them, and version the probe set. Distractor units need no probes. Check the
+      leak scan so probes don't appear in model-visible text.
+  - id: 2
+    phase: P4.2
+    task: Reader pilot
+    detail: >
+      Implement probe-reader-v1: the fixed reader answers probes from a handoff text, and
+      answers are scored deterministically. Run the gold-source ceiling check with
+      Mistral Large 3 and Llama 3.3 70B. The higher scorer becomes primary and the other
+      the sensitivity reader; ceiling must reach at least 0.95. Pick a replacement backup
+      for the retired Nova Premier. Readers answer probes on every hop of recorded pilot
+      runs, so no new chains are needed.
+  - id: 3
+    phase: P4.4
+    task: Move the LLM evaluator (v0.5) onto the primary reader model
+    detail: Changing the model makes a new evaluator version, so validate it on calibration/semantic-holdout-v04.json first.
+  - id: 4
+    phase: P4.5
+    task: Blind review export for the user's human labeling
+    detail: >
+      Add a mode to review_packet that omits evaluator_score and aligned_claim_ids, hides
+      format, model and hop where possible, and shuffles cases. The user labels at least
+      150 states and re-labels 20% one to two weeks later for self-agreement (kappa >= 0.7).
+  - id: 5
+    phase: P5
+    task: Pre-registration
+    detail: >
+      Primary metric (probe retention at the final hop) and secondary metrics (decision
+      success, strict success, budget compliance, noise carried), minimum effect size,
+      stability criterion (format-ranking Kendall tau >= 0.8 across repeats) and
+      temperature. Commit it with its hash before the main stage. Ask the user to confirm
+      temperature and the criteria.
+  - id: 6
+    phase: P5
+    task: Main run
+    detail: >
+      experiments/bedrock-p5-main.json (14,400 chains, 3 repeats). Run where sleep can't
+      interrupt it, or plan resumes. Then the replication at least 2 weeks later and the
+      reader-sensitivity check.
+  - id: 7
+    phase: P6
+    task: Cleanup (parallel, low priority)
+    detail: Retire legacy protocol paths, slim the README, do the readability pass, and report tokens per hop.
+  - id: 8
+    task: Ask the user about merging pilot-stage into main.
+
+open_questions_for_user:
+  - P5 temperature (placeholder 0.7).
+  - Whether to tighten the remaining leaky v2 tasks (HB102, HB109, HB118 still solvable after ablation by some models).
+  - Whether to update the stale Anthropic use case on file or ask AWS Support about Sonnet 5.5 access.
