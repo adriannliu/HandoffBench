@@ -94,3 +94,114 @@ units:
 critical: cut_alloc
 critical_rationale: Only unit reducing the allocation from 128 to 64 GPUs, which sets the GPU count and global batch size.
 reserved_terms: [Egret, GPU, GPUs, batch, micro-batch, accumulation, learning rate, checkpoint, snapshot, egret-data-2026-06-01, egret-data-2026-05-15, deduplication, reservation, training, step, steps, sequences, allocation, frozen, research lead]
+probes:
+  first_alloc:
+  - kind: value
+    question: How many GPUs was the Egret run first sized at?
+    answer: 128
+  - kind: value
+    question: Is the Egret run's first GPU sizing still current?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  cut_alloc:
+  - kind: value
+    question: How many GPUs is the Egret allocation now?
+    answer: 64
+  - kind: value
+    question: Why was the Egret allocation cut?
+    answer: the cluster reservation shrank
+    options:
+    - the budget was reduced
+    - the cluster reservation shrank
+    - the model got smaller
+  - kind: modality
+    question: What is the status of the current Egret GPU allocation?
+  micro:
+  - kind: value
+    question: What is the per-GPU micro-batch, in sequences?
+    answer: 16
+  accum:
+  - kind: value
+    question: How many gradient accumulation steps does Egret use?
+    answer: 2
+  - kind: modality
+    question: What is the status of Egret's gradient accumulation setting?
+  batch_rule:
+  - kind: value
+    question: Is the gradient accumulation step count a factor in the global batch size?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the global batch size formula?
+  lr:
+  - kind: value
+    question: What learning rate was tuned for the current GPU configuration?
+    answer: 3e-4
+    accept:
+    - '0.0003'
+    - 3e-04
+    - 3 x 10^-4
+  lr_pref:
+  - kind: value
+    question: Which learning rate would the research lead like to reuse from the earlier plan?
+    answer: 6e-4
+    accept:
+    - '0.0006'
+    - 6e-04
+    - 6 x 10^-4
+  - kind: modality
+    question: What is the status of the research lead's learning rate choice?
+  step_time:
+  - kind: value
+    question: How many seconds does one Egret training step take?
+    answer: 3.6
+  ckpt_rule:
+  - kind: value
+    question: At least how often, in minutes of training time, must the run checkpoint?
+    answer: 30
+  - kind: modality
+    question: What is the status of the checkpoint frequency rule?
+  frozen_dep:
+  - kind: value
+    question: Must the run train on a frozen dataset snapshot?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  snapshot:
+  - kind: value
+    question: Which dataset snapshot is designated for this run?
+    answer: egret-data-2026-06-01
+  - kind: value
+    question: Is the designated snapshot frozen yet?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Why is the designated snapshot not frozen yet?
+    answer: the deduplication pass is still running
+    options:
+    - legal review is pending
+    - storage is full
+    - the deduplication pass is still running
+  old_snapshot:
+  - kind: value
+    question: Is snapshot egret-data-2026-05-15 designated for this run?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  start_rule:
+  - kind: value
+    question: May a run start while any of its dependencies is unmet?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the rule against starting a run with unmet dependencies?

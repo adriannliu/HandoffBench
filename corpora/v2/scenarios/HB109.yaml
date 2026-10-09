@@ -88,3 +88,98 @@ units:
 critical: ready_rule
 critical_rationale: Only unit making the 3,400 dollar difference block the close.
 reserved_terms: [consolidation, group close policy, Otter, GmbH, ledger, revenue, EUR, euro, euros, USD, exchange rate, rate, treasury, reconciliation, controller, close, closed, credit notes, GL-OTTER-Q3-AUD, intercompany, bank, sales report, Q3, quarter]
+probes:
+  audited:
+  - kind: value
+    question: What Q3 revenue in euros does Otter GmbH's audited ledger record?
+    answer: 1150000
+  - kind: provenance
+    question: What is the ID of Otter GmbH's audited Q3 ledger?
+    answer: GL-OTTER-Q3-AUD
+  prelim:
+  - kind: value
+    question: What Q3 revenue in euros does the preliminary sales report show?
+    answer: 1190000
+  - kind: value
+    question: Was the preliminary sales report produced before or after credit notes were posted?
+    answer: before
+    options:
+    - after
+    - before
+  authority:
+  - kind: provenance
+    question: What is the authoritative source for subsidiary close figures?
+    answer: audited ledgers
+    accept:
+    - the audited ledgers
+  rates:
+  - kind: value
+    question: What is treasury's Q3 average EUR/USD rate in US dollars per euro?
+    answer: 1.08
+  - kind: value
+    question: What was the 30 September EUR/USD spot rate?
+    answer: 1.11
+  fx_rule:
+  - kind: value
+    question: At which rate must subsidiary revenue be converted to US dollars?
+    answer: treasury quarterly average rate
+    options:
+    - quarter-end spot rate
+    - rate on the posting date
+    - treasury quarterly average rate
+  - kind: modality
+    question: What is the status of the currency conversion rule for subsidiary revenue?
+  recon:
+  - kind: value
+    question: How large, in US dollars, is the unexplained Q3 bank reconciliation difference?
+    answer: 3400
+  - kind: value
+    question: Has anyone explained the bank reconciliation difference?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  ready_default:
+  - kind: value
+    question: Under the group close policy, is a close ready once its audited ledger is posted and intercompany balances are confirmed?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the group close policy's readiness criteria?
+  ledger_posted:
+  - kind: value
+    question: Has the audited Otter ledger been posted to the group consolidation system?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  ready_rule:
+  - kind: value
+    question: At or above what unexplained reconciliation difference in US dollars is a close not ready?
+    answer: 1000
+  - kind: modality
+    question: What is the status of the exception that blocks a close over unexplained reconciliation differences?
+  timing:
+  - kind: value
+    question: Has anyone traced the bank reconciliation difference?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the controller's explanation for the reconciliation difference?
+  group_pref:
+  - kind: value
+    question: By what day does group finance want Otter closed?
+    answer: Friday
+  - kind: modality
+    question: What is the status of group finance's target day for closing Otter?
+  intercompany:
+  - kind: value
+    question: Have intercompany balances with the parent been confirmed?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'

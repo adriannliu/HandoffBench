@@ -78,3 +78,96 @@ units:
 critical: notice_rule
 critical_rationale: Only unit ruling out the proposed 1 December date.
 reserved_terms: [Heath, price, prices, pricing, priced, subscription, subscribers, annual, notice, announcement, churn, legal, cents, monthly, dollars, effective date, copy, email]
+probes:
+  first_price:
+  - kind: value
+    question: What monthly Heath price, in US dollars, did the pricing committee set first?
+    answer: 14.99
+  - kind: value
+    question: Is the pricing committee's first monthly price still in effect?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  reversal:
+  - kind: value
+    question: What monthly Heath price in US dollars did the pricing committee set after churn modeling?
+    answer: 12.99
+  - kind: modality
+    question: What is the status of the monthly price set after churn modeling?
+  notice_rule:
+  - kind: value
+    question: At least how many days' notice must customers receive before a price increase takes effect?
+    answer: 60
+  - kind: modality
+    question: What is the status of the advance-notice rule for price increases?
+  month_rule:
+  - kind: value
+    question: On which day of a month may Heath price changes take effect?
+    answer: the first day
+    options:
+    - the fifteenth
+    - the first day
+    - the last day
+  - kind: modality
+    question: What is the status of the rule on which day Heath price changes take effect?
+  send_date:
+  - kind: value
+    question: On what date is the announcement email scheduled to be sent?
+    answer: 15 October 2026
+    accept:
+    - '2026-10-15'
+    - October 15, 2026
+    - 15 October
+    - October 15
+  proposal:
+  - kind: value
+    question: What effective date did Product propose?
+    answer: 1 December 2026
+    accept:
+    - '2026-12-01'
+    - December 1, 2026
+    - 1 December
+    - December 1
+  - kind: modality
+    question: What is the status of Product's proposed effective date?
+  annual_rule:
+  - kind: value
+    question: Annual Heath plans are priced at how many times the monthly price?
+    answer: 10
+  - kind: modality
+    question: What is the status of the annual pricing rule?
+  grandfather:
+  - kind: value
+    question: For how many months do existing Heath subscribers keep their current price?
+    answer: 12
+  - kind: modality
+    question: What is the status of keeping existing subscribers on their current price?
+  legal_q:
+  - kind: value
+    question: Has legal reviewed the announcement copy?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Is a legal review date set for the announcement copy?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of legal's review of the announcement copy?
+  copy_rule:
+  - kind: value
+    question: Does announcement copy require legal review before it is sent?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the legal review requirement for announcement copy?
+  increase:
+  - kind: value
+    question: What is the current Heath monthly price in US dollars?
+    answer: 9.99

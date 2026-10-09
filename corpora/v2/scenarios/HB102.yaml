@@ -102,3 +102,143 @@ units:
 critical: restore_failed
 critical_rationale: Only unit saying the snapshot restore is unmet; without it the dependency looks satisfiable and the backfill looks ready.
 reserved_terms: [Quarry, orders_daily, backfill, snapshot, reconciliation, partition, partitions, partitioned, quota, schema review, row count, rows, owner, order_date, created_at, restore, checksum, reorganization]
+probes:
+  gap:
+  - kind: value
+    question: What is the first missing daily partition date in orders_daily?
+    answer: '2026-01-01'
+    accept:
+    - 1 January 2026
+    - January 1, 2026
+  - kind: value
+    question: What is the last missing daily partition date in orders_daily?
+    answer: '2026-02-14'
+    accept:
+    - 14 February 2026
+    - February 14, 2026
+  audit:
+  - kind: provenance
+    question: Which check identified the orders_daily missing-partition range?
+    answer: Quarry catalog audit
+    accept:
+    - catalog audit
+    - the Quarry catalog audit
+    - the catalog audit
+  estimate:
+  - kind: value
+    question: About how many million rows does the analyst estimate the backfill will write?
+    answer: 48
+  - kind: modality
+    question: What is the status of the backfill row estimate?
+  verify_rule:
+  - kind: value
+    question: What must run before a backfill row count counts as verified?
+    answer: reconciliation job
+    accept:
+    - a reconciliation job
+  - kind: modality
+    question: What is the status of the rule for when a backfill row count counts as verified?
+  no_recon:
+  - kind: value
+    question: Has any job compared source and target counts for orders_daily this quarter?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  snapshot_dep:
+  - kind: value
+    question: Which storage snapshot does the backfill read from?
+    answer: 14 February
+    accept:
+    - February 14
+    - the 14 February snapshot
+    - 14 February snapshot
+    - 2026-02-14 snapshot
+  restore_scheduled:
+  - kind: value
+    question: For what date did storage operations schedule the snapshot restore?
+    answer: 20 February
+    accept:
+    - February 20
+    - '2026-02-20'
+    - 20 Feb
+    - Feb 20
+  - kind: modality
+    question: What is the status of the snapshot restore schedule set by storage operations?
+  restore_failed:
+  - kind: value
+    question: Did the scheduled snapshot restore succeed?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: What error did the snapshot restore fail with?
+    answer: checksum error
+    accept:
+    - checksum
+    - a checksum error
+    - checksum mismatch
+  - kind: value
+    question: Has the failed snapshot restore been retried?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  dep_rule:
+  - kind: value
+    question: May a backfill start while a dependency it relies on is unmet?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the rule about starting a backfill with unmet dependencies?
+  schema:
+  - kind: value
+    question: What was the outcome of the orders_daily schema review?
+    answer: approved
+    options:
+    - approved
+    - pending
+    - rejected
+  - kind: modality
+    question: What is the status of the orders_daily schema review outcome?
+  quota:
+  - kind: value
+    question: Has the warehouse quota increase for the backfill been granted?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  owner_q:
+  - kind: value
+    question: Who is the named owner of orders_daily following the reorganization?
+    answer: no owner named
+    options:
+    - analytics engineering
+    - finance analytics
+    - no owner named
+  - kind: modality
+    question: What is the status of the orders_daily ownership question?
+  rush:
+  - kind: value
+    question: When does the finance analytics lead want the backfill started?
+    answer: today
+  - kind: modality
+    question: What is the status of the finance analytics lead's requested start time?
+  partition:
+  - kind: value
+    question: Which column partitions orders_daily?
+    answer: order_date
+    options:
+    - created_at
+    - order_date
+    - updated_at
+  job:
+  - kind: value
+    question: Which file defines the backfill job?
+    answer: jobs/orders_daily_backfill.sql
+  - kind: provenance
+    question: At which commit is the backfill job definition pinned?
+    answer: 9f31c2

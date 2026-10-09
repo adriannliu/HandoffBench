@@ -1,5 +1,7 @@
 """Deterministic v2 task generator: authored scenarios + a distractor bank -> schema-valid tasks.
 
+Probes (P4.1) go to a separate probes.json, so adding or revising them leaves tasks unchanged.
+
 Scenarios hold the answer-bearing units and the output contract. The generator adds
 realistic distractors, assigns stable IDs, buries every unit behind the objective in
 a seeded order, and refuses to emit a task that breaks the v2 corpus rules.
@@ -15,6 +17,7 @@ from pathlib import Path
 import yaml
 from .core import TYPES, validate
 from .conditions import critical_unit
+from .probes import PROBE_SET_VERSION, MODALITY_OPTIONS, UNKNOWN, build_probes
 
 GENERATOR_VERSION = '2.0.0'
 CORPUS_VERSION = '2.0'
@@ -232,7 +235,7 @@ def build(scenario, bank):
             'ablation': {'critical_unit': ids[scenario['critical']],
                          'rationale': scenario['critical_rationale'].strip()}}
     critical_unit(task)
-    return task
+    return task, build_probes(scenario, ids)
 
 
 def stats(task):
@@ -249,19 +252,25 @@ def generate(scenario_dir, bank_path):
     files = {}
     manifest = {'corpus_version': CORPUS_VERSION, 'generator_version': GENERATOR_VERSION,
                 'distractor_bank_sha256': sha256(bank_text), 'tasks': {}}
+    probe_set = {'probe_set_version': PROBE_SET_VERSION, 'corpus_version': CORPUS_VERSION,
+                 'unknown_answer': UNKNOWN, 'modality_options': MODALITY_OPTIONS, 'tasks': {}}
     for path in sorted(Path(scenario_dir).glob('*.yaml')):
         text = path.read_text()
         scenario = yaml.safe_load(text)
-        task = build(scenario, bank)
+        task, probes = build(scenario, bank)
         name = f"{scenario['id']}-{scenario['name']}.json"
         if name in files:
             raise ValueError('Duplicate scenario: ' + name)
         files[name] = json.dumps(task, indent=2, ensure_ascii=False) + '\n'
         manifest['tasks'][scenario['id']] = dict(file='tasks/' + name, sha256=sha256(files[name]),
-                                                 scenario=path.name, scenario_sha256=sha256(text), **stats(task))
+                                                 scenario=path.name, scenario_sha256=sha256(text),
+                                                 probes=len(probes), **stats(task))
+        probe_set['tasks'][scenario['id']] = probes
     if len(manifest['tasks']) != len(files):
         raise ValueError('Duplicate scenario ID')
-    return files, json.dumps(manifest, indent=2) + '\n'
+    probes_text = json.dumps(probe_set, indent=2, ensure_ascii=False) + '\n'
+    manifest.update(probe_set_version=PROBE_SET_VERSION, probes_sha256=sha256(probes_text))
+    return files, json.dumps(manifest, indent=2) + '\n', probes_text
 
 
 def main():
@@ -270,13 +279,14 @@ def main():
     parser.add_argument('--check', action='store_true', help='Fail if committed output differs from a fresh generation')
     args = parser.parse_args()
     root = Path(args.corpus)
-    files, manifest = generate(root / 'scenarios', root / 'distractors.yaml')
+    files, manifest, probes = generate(root / 'scenarios', root / 'distractors.yaml')
     tasks = root / 'tasks'
     if args.check:
         stale = sorted(set(p.name for p in tasks.glob('*.json')) ^ set(files))
         stale += [n for n, text in files.items() if (tasks / n).exists() and (tasks / n).read_text() != text]
-        if (root / 'manifest.json').read_text() != manifest:
-            stale.append('manifest.json')
+        for name, text in (('manifest.json', manifest), ('probes.json', probes)):
+            if not (root / name).exists() or (root / name).read_text() != text:
+                stale.append(name)
         if stale:
             sys.exit('Generated corpus is stale: ' + ', '.join(stale))
         print(f'{len(files)} tasks match their scenarios')
@@ -288,7 +298,8 @@ def main():
     for name, text in files.items():
         (tasks / name).write_text(text)
     (root / 'manifest.json').write_text(manifest)
-    print(f'Wrote {len(files)} tasks to {tasks}')
+    (root / 'probes.json').write_text(probes)
+    print(f'Wrote {len(files)} tasks to {tasks} and their probes to {root / "probes.json"}')
 
 
 if __name__ == '__main__':

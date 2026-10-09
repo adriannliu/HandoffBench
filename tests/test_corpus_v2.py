@@ -25,11 +25,12 @@ def distractor(unit):
 
 class CommittedCorpusTests(unittest.TestCase):
     def test_committed_corpus_matches_a_fresh_generation(self):
-        files, manifest = generate(ROOT / 'scenarios', ROOT / 'distractors.yaml')
+        files, manifest, probes = generate(ROOT / 'scenarios', ROOT / 'distractors.yaml')
         self.assertEqual(sorted(files), sorted(p.name for p in (ROOT / 'tasks').glob('*.json')))
         for name, text in files.items():
             self.assertEqual((ROOT / 'tasks' / name).read_text(), text, name)
         self.assertEqual((ROOT / 'manifest.json').read_text(), manifest)
+        self.assertEqual((ROOT / 'probes.json').read_text(), probes)
 
     def test_corpus_size_and_isolation_from_v1(self):
         self.assertGreaterEqual(len(TASKS), 20)

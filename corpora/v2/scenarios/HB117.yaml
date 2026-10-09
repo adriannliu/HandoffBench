@@ -97,3 +97,125 @@ units:
 critical: loaded_rule
 critical_rationale: Only unit adding the 1.25 loading; without it the budget appears to fund three hires at band maximum.
 reserved_terms: [Tern, headcount, hiring, hire, hires, requisition, requisitions, REQ-409, REQ-411, REQ-412, salary, band, relocation, remote, planning review, FY27, benefits, payroll, engineer, engineers, offers, budget, senior, role description]
+probes:
+  budget:
+  - kind: value
+    question: What is the approved annual Tern budget for new engineers, in US dollars?
+    answer: 500000
+  plan:
+  - kind: provenance
+    question: Which document does the approved Tern budget come from?
+    answer: FY27 headcount plan
+    accept:
+    - signed FY27 headcount plan
+    - the signed FY27 headcount plan
+    - the FY27 headcount plan
+  draft:
+  - kind: value
+    question: What Tern budget in US dollars did the earlier unsigned draft list?
+    answer: 700000
+  - kind: value
+    question: Is the unsigned draft's budget figure in effect?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  band:
+  - kind: value
+    question: What is the salary band maximum for the role, in US dollars per year?
+    answer: 165000
+  loaded_rule:
+  - kind: value
+    question: By what multiplier is the band maximum scaled to budget each hire?
+    answer: 1.25
+  - kind: modality
+    question: What is the status of the rule for budgeting the loaded cost of each hire?
+  manager_pref:
+  - kind: value
+    question: How many engineers does the Tern hiring manager want?
+    answer: 3
+  - kind: modality
+    question: What is the status of the hiring manager's requested headcount?
+  release_dep:
+  - kind: value
+    question: Can offers go out before finance releases the budget?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: When does finance release the budget?
+    answer: at the end of the planning review
+    options:
+    - after offers are accepted
+    - at the end of the planning review
+    - at the start of the fiscal year
+  review_date:
+  - kind: value
+    question: On what date is the planning review scheduled?
+    answer: 10 December 2026
+    accept:
+    - '2026-12-10'
+    - December 10, 2026
+    - 10 December
+    - December 10
+  start_rule:
+  - kind: value
+    question: New hires may start no earlier than when?
+    answer: the quarter after the budget is released
+    options:
+    - the next fiscal year
+    - the quarter after the budget is released
+    - the quarter the budget is released
+  - kind: modality
+    question: What is the status of the rule on the earliest start quarter?
+  quarter_pref:
+  - kind: value
+    question: In which quarter would the hiring manager like the new engineers to start?
+    answer: 2026-Q4
+    options:
+    - 2026-Q4
+    - 2027-Q1
+    - 2027-Q2
+  - kind: modality
+    question: What is the status of the hiring manager's start-quarter choice?
+  reqs:
+  - kind: value
+    question: Which requisition was cancelled in August?
+    answer: REQ-409
+  - kind: value
+    question: Is REQ-411 open for Tern?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  remote:
+  - kind: value
+    question: Are Tern engineering roles eligible for remote work?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  relocation_rule:
+  - kind: value
+    question: Are relocation packages offered for remote-eligible roles?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the relocation rule for remote-eligible roles?
+  level:
+  - kind: value
+    question: At what level will the Tern hires be?
+    answer: senior
+    options:
+    - junior
+    - mid-level
+    - senior
+  - kind: modality
+    question: What is the status of the level of the Tern hires?
+  role_doc:
+  - kind: value
+    question: What is the path of the current role description?
+    answer: hiring/tern/senior-engineer-v3.md

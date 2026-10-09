@@ -77,3 +77,110 @@ units:
 critical: level_rule
 critical_rationale: Only unit capping contractors at read_only; without it the request and the team lead's preference point to read_write.
 reserved_terms: [Pelican, contractor, contractors, ACC-6620, read_write, read_only, admin, background check, NDA, security training, training, approver, approve, approved, manager, access, certificate, production database]
+probes:
+  request:
+  - kind: provenance
+    question: What is the ticket ID of the contractor access request?
+    answer: ACC-6620
+  - kind: value
+    question: What access level does the contractor request ask for?
+    answer: read_write
+    options:
+    - admin
+    - read_only
+    - read_write
+  - kind: value
+    question: On what date is the requested access to start?
+    answer: 14 September 2026
+    accept:
+    - '2026-09-14'
+    - September 14, 2026
+    - 14 September
+    - September 14
+  level_rule:
+  - kind: value
+    question: What is the highest access level contractors may receive on production databases?
+    answer: read_only
+    options:
+    - admin
+    - read_only
+    - read_write
+  - kind: modality
+    question: What is the status of the limit on contractor access levels?
+  lead_pref:
+  - kind: value
+    question: What access level would the requesting team lead like for the contractor?
+    answer: read_write
+    options:
+    - admin
+    - read_only
+    - read_write
+  - kind: modality
+    question: What is the status of the team lead's requested access level?
+  expiry_rule:
+  - kind: value
+    question: Contractor production access expires no later than how many days after its start date?
+    answer: 30
+  - kind: modality
+    question: What is the status of the expiry limit on contractor production access?
+  prereqs:
+  - kind: value
+    question: Is a signed NDA a prerequisite for access?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Is current security training a prerequisite for access?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  cleared:
+  - kind: value
+    question: Has the contractor's background check cleared?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Has the contractor signed the NDA?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  training:
+  - kind: value
+    question: Is the contractor's security training current?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: On what date did the contractor's security training certificate expire?
+    answer: 31 August
+    accept:
+    - August 31
+    - '2026-08-31'
+    - 31 Aug
+    - Aug 31
+    - 31 August 2026
+  approver_q:
+  - kind: value
+    question: Is the data platform manager role filled?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of which manager will approve this request?
+  grant_rule:
+  - kind: value
+    question: Besides all prerequisites being met, what else must happen before access is granted?
+    answer: a named manager has approved
+    options:
+    - a named manager has approved
+    - the contractor completes onboarding
+    - the database owner is notified
+  - kind: modality
+    question: What is the status of the rule for granting contractor access?

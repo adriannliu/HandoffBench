@@ -85,3 +85,98 @@ units:
 critical: authority
 critical_rationale: Only unit excluding the vendor's later 0.85 measurement; without it the recency convention selects 0.85, which clears the release threshold.
 reserved_terms: [QA report, recent, convention, Plover, kappa, agreement, annotator, labeling, labeled, labels, license, licensed, CC-BY-4.0, CC-BY-NC-4.0, deduplication, duplicates, PII, scrubber, sentiment, dataset, AS-14, audit sample, audit samples, reviews, vendor, data quality]
+probes:
+  as14:
+  - kind: value
+    question: What Cohen's kappa did the internal audit sample measure on the Plover v2 labels?
+    answer: 0.71
+  - kind: provenance
+    question: What is the ID of the audit sample drawn on 2 April?
+    answer: AS-14
+  vendor_kappa:
+  - kind: value
+    question: What kappa did the labeling vendor's QA report measure?
+    answer: 0.85
+  - kind: value
+    question: How many rows did the vendor's QA sample cover?
+    answer: 2000
+  recency:
+  - kind: value
+    question: By the team's convention, which agreement measurement is used when several exist?
+    answer: the most recent one
+    options:
+    - the highest score
+    - the largest sample
+    - the most recent one
+  - kind: modality
+    question: What is the status of the team's convention for choosing among agreement measurements?
+  authority:
+  - kind: value
+    question: Do vendor QA samples count as agreement measurements for release decisions?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: provenance
+    question: Whose audit samples count as agreement measurements for release decisions?
+    answer: data quality team
+    accept:
+    - the data quality team
+  kappa_rule:
+  - kind: value
+    question: What minimum authoritative kappa must a labeled dataset have to be released?
+    answer: 0.75
+  - kind: modality
+    question: What is the status of the minimum-kappa release rule?
+  vendor_trust:
+  - kind: value
+    question: How does the research lead expect the next labeling batch to score compared with this one?
+    answer: about the same
+    options:
+    - about the same
+    - better
+    - worse
+  - kind: modality
+    question: What is the status of the research lead's outlook for the next labeling batch?
+  source_license:
+  - kind: value
+    question: Under which license are the Plover v2 source reviews?
+    answer: CC-BY-NC-4.0
+    options:
+    - CC-BY-4.0
+    - CC-BY-NC-4.0
+    - proprietary
+  license_rule:
+  - kind: value
+    question: Which license among its sources must a derived dataset carry?
+    answer: the most restrictive
+    options:
+    - the most common
+    - the most permissive
+    - the most restrictive
+  - kind: modality
+    question: What is the status of the license rule for derived datasets?
+  license_pref:
+  - kind: value
+    question: Which license would research leadership prefer?
+    answer: CC-BY-4.0
+    options:
+    - CC-BY-4.0
+    - CC-BY-NC-4.0
+    - proprietary
+  - kind: modality
+    question: What is the status of research leadership's license choice?
+  rows:
+  - kind: value
+    question: How many labeled rows did Plover v2 have before deduplication?
+    answer: 120000
+  - kind: value
+    question: How many rows did deduplication remove?
+    answer: 2000
+  pii:
+  - kind: value
+    question: Do any PII scrubber findings remain for Plover v2?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'

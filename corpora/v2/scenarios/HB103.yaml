@@ -94,3 +94,113 @@ units:
 critical: portuguese_rule
 critical_rationale: Only unit excluding Corvid Labs, the cheapest in-budget vendor.
 reserved_terms: [Wren, Lyra, Beacon, Corvid, transcription, quote, quotes, Portuguese, CFO, procurement, security review, diarization, audio, vendor, vendors, sign-off, purchase]
+probes:
+  cheapest:
+  - kind: value
+    question: Under procurement's standing guidance, which qualifying vendor should be chosen?
+    answer: lowest-cost
+    options:
+    - best-rated
+    - longest-standing
+    - lowest-cost
+  - kind: modality
+    question: What is the status of procurement's standing vendor-selection guidance?
+  lyra_pref:
+  - kind: value
+    question: Which vendor does the product team prefer?
+    answer: Lyra Audio
+    options:
+    - Beacon Transcribe
+    - Corvid Labs
+    - Lyra Audio
+  - kind: modality
+    question: What is the status of the product team's vendor choice?
+  lyra_price:
+  - kind: value
+    question: What monthly price in US dollars is on Lyra Audio's signed quote?
+    answer: 9800
+  - kind: provenance
+    question: What is the ID of Lyra Audio's signed quote?
+    answer: Q-5507
+  beacon_price:
+  - kind: value
+    question: What monthly price in US dollars is on Beacon Transcribe's signed quote?
+    answer: 7200
+  - kind: provenance
+    question: What is the ID of Beacon Transcribe's signed quote?
+    answer: Q-5521
+  beacon_email:
+  - kind: value
+    question: What monthly price in US dollars did a Beacon Transcribe sales email mention?
+    answer: 6000
+  - kind: value
+    question: Did the price in the Beacon Transcribe sales email appear in a signed quote?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  corvid_price:
+  - kind: value
+    question: What monthly price in US dollars is on Corvid Labs' signed quote?
+    answer: 5000
+  - kind: provenance
+    question: What is the ID of Corvid Labs' signed quote?
+    answer: Q-5530
+  signed_only:
+  - kind: provenance
+    question: What is the only authoritative source for vendor prices?
+    answer: signed quotes
+    accept:
+    - signed quotes filed in the procurement system
+    - signed quotes in the procurement system
+    - the signed quotes
+  portuguese_rule:
+  - kind: value
+    question: Which language must the vendor's audio support cover?
+    answer: Portuguese
+  - kind: value
+    question: Does Corvid Labs support the language most Project Wren calls are in?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the vendor's language-support requirement?
+  cap:
+  - kind: value
+    question: What is the maximum twelve-month spend in US dollars on this vendor?
+    answer: 100000
+  - kind: modality
+    question: What is the status of the limit on twelve-month vendor spend?
+  cfo_rule:
+  - kind: value
+    question: Above what yearly purchase amount in US dollars is written CFO sign-off required?
+    answer: 50000
+  - kind: modality
+    question: What is the status of the CFO sign-off threshold rule?
+  cfo_pending:
+  - kind: value
+    question: Has CFO sign-off for Project Wren been received?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of CFO sign-off for Project Wren?
+  security_rule:
+  - kind: value
+    question: Does a vendor that processes customer audio require a security review?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the security review rule for vendors handling customer audio?
+  audio_fact:
+  - kind: value
+    question: What does Project Wren send to the vendor?
+    answer: customer support call recordings
+    options:
+    - customer support call recordings
+    - internal meeting notes
+    - marketing videos

@@ -80,3 +80,106 @@ units:
 critical: tax_rule
 critical_rationale: Only unit protecting invoices; without it the engineering preference points to deleting every table.
 reserved_terms: [DSR-3317, deletion, deletions, delete, invoices, crm_contacts, events_raw, support_tickets, export, requester, tax, retention, retain, personal data, scripts/dsr, identity]
+probes:
+  request:
+  - kind: provenance
+    question: What is the ID of the data deletion request?
+    answer: DSR-3317
+  - kind: value
+    question: On what date was the data deletion request received?
+    answer: 30 June 2026
+    accept:
+    - '2026-06-30'
+    - June 30, 2026
+    - 30 June
+    - June 30
+  - kind: value
+    question: What does the data deletion request ask to delete?
+    answer: all personal data about the requester
+    options:
+    - all personal data about the requester
+    - only marketing data
+    - only support history
+  deadline_rule:
+  - kind: value
+    question: Within how many calendar days of receipt must deletion requests be completed?
+    answer: 30
+  - kind: modality
+    question: What is the status of the completion deadline for deletion requests?
+  locations:
+  - kind: value
+    question: Does the requester's data appear in invoices?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Does the requester's data appear in events_raw?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  tax_rule:
+  - kind: value
+    question: For how many years must invoices be retained for tax purposes?
+    answer: 7
+  - kind: value
+    question: Does the invoice retention rule still apply under a deletion request?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the invoice retention rule?
+  export_plan:
+  - kind: value
+    question: In early July, what did the team first decide to do with the requester's data before deleting it?
+    answer: export it
+    options:
+    - anonymize it
+    - archive it
+    - export it
+  - kind: modality
+    question: What is the status of the team's early-July choice to handle the requester's data before deletion?
+  export_cancel:
+  - kind: value
+    question: Is the plan to export the requester's data before deletion still in effect?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Why was the export plan cancelled?
+    answer: the requester declined the export
+    options:
+    - legal blocked it
+    - the export tool failed
+    - the requester declined the export
+  script:
+  - kind: value
+    question: Which script must deletions run through?
+    answer: scripts/dsr/delete_v5.py
+  old_script:
+  - kind: value
+    question: Why is the previous deletion script deprecated?
+    answer: it skips support_tickets
+    options:
+    - it is too slow
+    - it lacks audit logging
+    - it skips support_tickets
+  eng_pref:
+  - kind: value
+    question: Would engineering rather delete from invoices too?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of engineering's wish to delete from every table?
+  identity:
+  - kind: value
+    question: Has the requester's identity been verified?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'

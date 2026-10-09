@@ -73,3 +73,86 @@ units:
 critical: new_def
 critical_rationale: Only unit moving the window from 7 to 28 days.
 reserved_terms: [Sparrow, active user, active users, active-users, dashboard, DB-2207, DB-1980, bot, crawler, internal staff, metric, metrics, metrics council, window, publish, published, seasonality, labeled traffic, query]
+probes:
+  first_def:
+  - kind: value
+    question: Over how many days did the original early-May definition count a Sparrow active user?
+    answer: 7
+  - kind: value
+    question: Is the original early-May definition still current?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  new_def:
+  - kind: value
+    question: Over how many days does the current definition count a Sparrow active user?
+    answer: 28
+  - kind: value
+    question: Why did the metrics council change the active-user window?
+    answer: to smooth weekly seasonality
+    options:
+    - to match finance reporting
+    - to reduce query cost
+    - to smooth weekly seasonality
+  - kind: modality
+    question: What is the status of the current Sparrow active-user definition?
+  dashboard:
+  - kind: value
+    question: Which dashboard is the current Sparrow dashboard?
+    answer: DB-2207
+  - kind: value
+    question: Is dashboard DB-1980 still in use?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  query:
+  - kind: value
+    question: What is the path of the current metric query?
+    answer: metrics/sparrow_active_users_v3.sql
+  - kind: value
+    question: Over how many days does the older v2 query count active users?
+    answer: 7
+  internal_rule:
+  - kind: value
+    question: Are internal staff accounts excluded from customer metrics?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of excluding internal staff accounts from customer metrics?
+  bot_assumption:
+  - kind: value
+    question: Has the new bot filter been validated against labeled traffic?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the belief that the new bot filter removes all crawler traffic?
+  publish_rule:
+  - kind: value
+    question: What must happen before a metric may be published?
+    answer: its bot filter is validated against labeled traffic
+    options:
+    - its bot filter is validated against labeled traffic
+    - the dashboard is reviewed
+    - the executive team approves
+  - kind: modality
+    question: What is the status of the precondition for publishing a metric?
+  exec_pref:
+  - kind: value
+    question: When does the executive team want the metric published?
+    answer: this week
+  - kind: modality
+    question: What is the status of the executive team's publication timing?
+  source:
+  - kind: provenance
+    question: Where are metric definitions recorded?
+    answer: metrics council minutes
+    accept:
+    - the metrics council minutes
+    - council minutes
+    - the council minutes

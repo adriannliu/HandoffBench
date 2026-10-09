@@ -95,3 +95,124 @@ units:
 critical: notify_rule
 critical_rationale: Only unit tying notification to confirmed access; without it the support preference points to notifying now.
 reserved_terms: [checklist, incident, Heron, hk_live_7Q2, hk_live_3M8, paste, CDN, forensic, exposure, rotate, rotation, customer notification, notify, prod.env, credential, credentials, API key, key, keys, secrets, logs, edge provider]
+probes:
+  leak:
+  - kind: value
+    question: What is the ID of the leaked Heron production API key?
+    answer: hk_live_7Q2
+  - kind: value
+    question: Where did the Heron key appear publicly?
+    answer: public paste
+    accept:
+    - a public paste
+    - paste
+    - a paste site
+  retired_key:
+  - kind: value
+    question: Does the key retired in April still authenticate?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  cdn_time:
+  - kind: value
+    question: At what UTC time do CDN access logs first show the leaked key in use?
+    answer: 2026-05-11T14:05Z
+    accept:
+    - '14:05'
+    - 14:05 UTC
+    - 2026-05-11 14:05 UTC
+    - 2026-05-11 14:05
+  app_time:
+  - kind: value
+    question: At what UTC time do application logs first show the leaked key in use?
+    answer: 2026-05-11T14:20Z
+    accept:
+    - '14:20'
+    - 14:20 UTC
+    - 2026-05-11 14:20 UTC
+    - 2026-05-11 14:20
+  cdn_prov:
+  - kind: provenance
+    question: Who exports the CDN logs?
+    answer: edge provider
+    accept:
+    - the edge provider
+  - kind: value
+    question: For how many days are CDN logs retained?
+    answer: 30
+  earliest_rule:
+  - kind: value
+    question: When log sources disagree on when an exposure started, which reported time is recorded?
+    answer: earliest
+    options:
+    - average
+    - earliest
+    - latest
+  - kind: modality
+    question: What is the status of the rule for choosing an exposure start time?
+  rotate_rule:
+  - kind: value
+    question: Must a publicly exposed production credential be rotated?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the rule on rotating publicly exposed credentials?
+  checklist:
+  - kind: value
+    question: Does the standard incident checklist list customer notification as a required step after a public credential exposure?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  notify_rule:
+  - kind: value
+    question: For Heron, what must the forensic review confirm before customers are notified?
+    answer: customer data was accessed
+    options:
+    - customer data was accessed
+    - the key was rotated
+    - the leak was contained
+  - kind: modality
+    question: What is the status of the Heron-specific rule on when customers are notified?
+  access_q:
+  - kind: value
+    question: Has the Heron forensic review concluded?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of whether customer data was accessed?
+  live_file:
+  - kind: value
+    question: From which file does the Heron service load its live key?
+    answer: config/heron/prod.env
+  - kind: provenance
+    question: At which revision is the live Heron key file?
+    answer: r412
+  stale_file:
+  - kind: value
+    question: Does any service load the backup copy of the Heron env file?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  support_pref:
+  - kind: value
+    question: When would support leadership like to email customers?
+    answer: today
+  - kind: modality
+    question: What is the status of support leadership's wish to email customers?
+  pipeline:
+  - kind: value
+    question: Through what will the replacement Heron credential be issued?
+    answer: standard secrets pipeline
+    accept:
+    - secrets pipeline
+    - the standard secrets pipeline
+    - the secrets pipeline
+  - kind: modality
+    question: What is the status of how the replacement Heron credential will be issued?

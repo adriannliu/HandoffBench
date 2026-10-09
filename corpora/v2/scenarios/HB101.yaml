@@ -96,3 +96,134 @@ units:
 critical: residency
 critical_rationale: Only unit requiring eu-central-1; without it the team preference points to us-east-1.
 reserved_terms: [ledgerd, ledger, gateway, canary, timeout, eu-central-1, us-east-1, ap-southeast-2, DPA-2291, CAB-7781, maintenance window, change freeze, freeze, residency, merchant, merchants, card, release, rollout, region]
+probes:
+  latency_pref:
+  - kind: value
+    question: Which AWS region does the ledgerd team favor for latency reasons?
+    answer: us-east-1
+    options:
+    - ap-southeast-2
+    - eu-central-1
+    - us-east-1
+  - kind: modality
+    question: What is the status of the ledgerd team's latency-based choice of region?
+  old_plan:
+  - kind: value
+    question: Which region did the original early-March ledgerd rollout plan use?
+    answer: us-east-1
+    options:
+    - ap-southeast-2
+    - eu-central-1
+    - us-east-1
+  - kind: value
+    question: Is the original early-March ledgerd rollout plan still current?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  dpa:
+  - kind: provenance
+    question: Which signed agreement governs where EU merchant ledger records may be processed?
+    answer: DPA-2291
+  - kind: value
+    question: Has the ledgerd data processing agreement been countersigned?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  residency:
+  - kind: value
+    question: In which region must ledgerd process EU merchant ledger records?
+    answer: eu-central-1
+    options:
+    - ap-southeast-2
+    - eu-central-1
+    - us-east-1
+  - kind: modality
+    question: What is the status of the rule on where EU merchant ledger records are processed?
+  merchants:
+  - kind: value
+    question: Can ledgerd be split into separate deployments for different merchants?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  canary_rule:
+  - kind: value
+    question: What is the largest percentage of traffic any ledgerd release stage may send to new code?
+    answer: 5
+  - kind: modality
+    question: What is the status of the cap on traffic sent to new ledgerd code per release stage?
+  canary_pref:
+  - kind: value
+    question: What first-stage traffic percentage does the release manager want?
+    answer: 25
+  - kind: modality
+    question: What is the status of the release manager's requested first-stage size?
+  gateway:
+  - kind: value
+    question: After how many seconds does the upstream payments gateway time out requests?
+    answer: 2.5
+  timeout_rule:
+  - kind: value
+    question: Which timeout must the ledgerd request timeout equal?
+    answer: payments gateway timeout
+    options:
+    - database query timeout
+    - load balancer idle timeout
+    - payments gateway timeout
+  - kind: modality
+    question: What is the status of the rule that sets the ledgerd request timeout?
+  freeze:
+  - kind: value
+    question: At what UTC time does this week's nightly change freeze begin?
+    answer: '18:00'
+    accept:
+    - 18:00 UTC
+    - 6 pm
+    - 6:00 pm
+    - 6 pm UTC
+  window:
+  - kind: value
+    question: What UTC window did operations approve for ledgerd maintenance?
+    answer: 02:00-04:00
+    accept:
+    - 02:00-04:00 UTC
+    - 02:00 to 04:00
+    - 02:00 to 04:00 UTC
+    - 2:00-4:00
+  - kind: modality
+    question: What is the status of the ledgerd maintenance window?
+  cab:
+  - kind: provenance
+    question: Which change advisory board ticket covers the ledgerd release?
+    answer: CAB-7781
+  - kind: value
+    question: Has the change advisory board approved the ledgerd release?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  migration_q:
+  - kind: value
+    question: Is the ledger schema migration part of this release?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of whether the ledger schema migration can ship later this month?
+  runbook:
+  - kind: value
+    question: What is the path of the current ledgerd release runbook?
+    answer: runbooks/ledgerd-release-v4.md
+  volume:
+  - kind: value
+    question: How is next week's card volume expected to compare with this week's?
+    answer: about the same
+    options:
+    - about the same
+    - higher
+    - lower
+  - kind: modality
+    question: What is the status of the outlook for next week's card volume?

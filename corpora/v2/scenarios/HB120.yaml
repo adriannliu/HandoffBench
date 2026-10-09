@@ -90,3 +90,108 @@ units:
 critical: verify_rule
 critical_rationale: Only unit requiring a test restore; without it the job-success marker makes the backup verified and the drill approvable.
 reserved_terms: [nightly job, backup service, Puffin, DR, disaster recovery, recovery, recovery point objective, recovery time objective, RPO, RTO, backup, backups, restore, restorable, standby, drill, runbook, runbooks, SLA, puffin-dr-west-1, puffin-dr-west-2, architecture slide, operations, Saturday]
+probes:
+  sla:
+  - kind: value
+    question: What recovery point objective, in minutes, does Puffin's customer agreement set?
+    answer: 15
+  - kind: value
+    question: What recovery time objective, in hours, does Puffin's customer agreement set?
+    answer: 1
+  authority:
+  - kind: provenance
+    question: What is the authoritative source for Puffin recovery objectives?
+    answer: signed customer SLA
+    accept:
+    - the signed customer SLA
+    - customer SLA
+    - the customer SLA
+    - signed SLA
+    - the signed SLA
+  slide:
+  - kind: value
+    question: What recovery point objective, in minutes, does the old architecture slide list?
+    answer: 5
+  - kind: value
+    question: Does the old architecture slide predate the SLA?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  job_default:
+  - kind: value
+    question: When does the backup service mark a backup as verified?
+    answer: when its nightly job reports success
+    options:
+    - after a manual review
+    - after a test restore
+    - when its nightly job reports success
+  - kind: modality
+    question: What is the status of the backup service's default verification behavior?
+  job_success:
+  - kind: value
+    question: Did last night's Puffin backup job report success?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  backup_assumption:
+  - kind: value
+    question: Why does the team believe last night's backup is restorable?
+    answer: Puffin backups rarely fail
+    options:
+    - Puffin backups rarely fail
+    - a test restore succeeded
+    - the vendor guaranteed it
+  - kind: modality
+    question: What is the status of the belief that last night's backup is restorable?
+  verify_rule:
+  - kind: value
+    question: Has a test restore been run on last night's backup?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: For recovery drills, does a job success report count as verification?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the test-restore requirement for verifying backups?
+  drill_rule:
+  - kind: value
+    question: May a recovery drill be approved against an unverified backup?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the rule on approving recovery drills?
+  target:
+  - kind: value
+    question: Which environment is the current Puffin standby?
+    answer: puffin-dr-west-2
+  retired:
+  - kind: value
+    question: Which Puffin environment was retired in April?
+    answer: puffin-dr-west-1
+  runbooks:
+  - kind: value
+    question: What is the path of the runbook that targets the current standby?
+    answer: runbooks/puffin-dr-v7.md
+  - kind: value
+    question: Does the v6 runbook still target the retired environment?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  ops_pref:
+  - kind: value
+    question: For which day does operations want the drill approved?
+    answer: Saturday
+    accept:
+    - this Saturday
+  - kind: modality
+    question: What is the status of operations' requested drill day?

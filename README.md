@@ -202,6 +202,38 @@ answers despite the prompt. Its strict success understates its decisions (v2 hop
 0.25 strict versus 1.0 decision), so report both and never compare models on strict
 success alone.
 
+### Probe questions (P4.1)
+
+Each v2 scenario has a top-level `probes:` map that gives every core unit 1-3
+closed-form questions. A fixed reader answers them from a handoff text (P4.2). Kinds:
+
+- `value`: a stated value, such as a number with its unit, a path, an ID or a yes/no fact;
+- `modality`: the unit's status. The answer key comes from the unit type
+  (binding requirement, preference, decision, open question, assumption, established fact),
+  so authors cannot mis-key it;
+- `provenance`: the source, document, ticket or commit behind a unit.
+
+`python -m handoffbench.generate` writes them to `corpora/v2/probes.json`
+(`probe_set_version` 1.0, hash in `manifest.json`), never into task files. Adding or
+revising probes therefore leaves task hashes and recorded runs valid, and chain models
+never see a probe. Probe IDs are `<unit id>.P<n>`, so they apply to every recorded v2 run.
+
+The generator rejects a probe set unless:
+
+- every core unit has 1-3 probes and no probe names a missing unit;
+- a choice key is one of at least 2 options, and no option is `unknown`;
+- a number or text key is stated in its unit or in a unit it cites or is cited by;
+- no question in a task contains another probe's number or text key, so a reader
+  can be shown all of a task's probes at once.
+
+`handoffbench.probes.score` grades an answer as `correct`, `wrong` or `unknown`
+(abstained). Text and choices match exactly after case, whitespace and punctuation
+normalization, against the key or its `accept` variants. Numbers compare as numbers
+(`52,428,800` and `three` both parse). The set has 433 probes: 158 value-choice
+(88 of them yes/no), 72 value-number, 58 value-text, 118 modality and 27 provenance.
+Yes/no and other choices can be guessed, so P4.2 must measure the reader's no-context
+guess rate next to its gold-source ceiling.
+
 Calls use temperature 0 and a shared output-token ceiling. This is a preservation
 baseline, not a compression benchmark. Format overhead is part of the treatment.
 Context pressure and equal-byte budgets should be separate experiments.

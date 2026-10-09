@@ -94,3 +94,131 @@ units:
 critical: manual_wins
 critical_rationale: Only unit letting the manual focus-order failure override audit A-51, which sign-off otherwise uses.
 reserved_terms: [sign-off, of record, Linnet, checkout, WCAG, AA, AAA, contrast, focus order, focus_order, screen reader, keyboard, accessibility, audit, A-51, promo-code, redesign, redesigned, linnet_checkout_v2, linnet_checkout_v3, form label, form_labels, color_contrast, holiday season, design team, ship, shipping]
+probes:
+  level_rule:
+  - kind: value
+    question: Which WCAG 2.2 level must checkout changes meet before shipping?
+    answer: AA
+    options:
+    - A
+    - AA
+    - AAA
+  - kind: modality
+    question: What is the status of the WCAG level requirement for checkout changes?
+  aaa_pref:
+  - kind: value
+    question: Which WCAG level would the design team like to reach eventually?
+    answer: AAA
+    options:
+    - A
+    - AA
+    - AAA
+  - kind: modality
+    question: What is the status of the design team's eventual WCAG target?
+  contrast_rule:
+  - kind: value
+    question: What minimum contrast ratio, to 1, must normal-size text have?
+    answer: 4.5
+  - kind: modality
+    question: What is the status of the minimum contrast ratio for normal-size text?
+  automated:
+  - kind: provenance
+    question: Which automated audit reports that the redesigned checkout passes the focus order check?
+    answer: A-51
+  - kind: value
+    question: According to the automated audit, does the redesigned checkout pass the focus order check?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  manual:
+  - kind: value
+    question: Which field does manual keyboard testing find the focus order skips?
+    answer: promo-code field
+    accept:
+    - promo-code
+    - promo code field
+    - the promo-code field
+    - promo code
+    - the promo code field
+  - kind: value
+    question: On what date was the manual keyboard testing done?
+    answer: 2 September
+    accept:
+    - September 2
+    - 2 Sep
+    - Sep 2
+    - 2 September 2026
+  record_default:
+  - kind: value
+    question: Which source does accessibility sign-off normally use?
+    answer: the automated audit of record
+    options:
+    - manual testing
+    - the automated audit of record
+    - user research
+  - kind: modality
+    question: What is the status of the normal source for accessibility sign-off?
+  manual_wins:
+  - kind: value
+    question: For checkout changes, which wins when manual testing finds a failure the automated audit of record does not?
+    answer: manual testing
+    options:
+    - manual testing
+    - the automated audit
+  - kind: modality
+    question: What is the status of the checkout rule on manual testing versus the automated audit?
+  others_pass:
+  - kind: value
+    question: Did the color contrast check pass?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Did the form label check pass?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  sr_question:
+  - kind: value
+    question: Has the screen reader test happened?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the screen reader test?
+  sr_rule:
+  - kind: value
+    question: Does shipping a checkout change require a passed screen reader test?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the screen reader requirement for shipping checkout changes?
+  pass_rule:
+  - kind: value
+    question: Must every accessibility check pass before a checkout change ships?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the all-checks-pass requirement for checkout changes?
+  flag:
+  - kind: value
+    question: Which flag is the checkout redesign behind?
+    answer: linnet_checkout_v3
+  growth_pref:
+  - kind: value
+    question: By when does the growth team want to ship the redesign?
+    answer: before the holiday season
+    accept:
+    - holiday season
+    - the holiday season
+    - before the holidays
+  - kind: modality
+    question: What is the status of the growth team's ship timing?

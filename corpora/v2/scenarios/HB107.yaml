@@ -97,3 +97,116 @@ units:
 critical: failover_rule
 critical_rationale: Only unit recording marten-az-b's outages and the rule against them; without it the spare-hosts default picks marten-az-b.
 reserved_terms: [spare, platform team, Marten, replica, replicas, failover, zone, zones, connections, storage, TiB, GiB, LT-88, load test, queries per second, DBA, primary, outage, outages, status page, marten-az-a, marten-az-b, marten-az-c, capacity, hosts, dataset]
+probes:
+  load_test:
+  - kind: value
+    question: What peak load in queries per second did the signed-off load test measure?
+    answer: 14000
+  - kind: provenance
+    question: Which load test measured Marten's peak load?
+    answer: LT-88
+  screenshot:
+  - kind: value
+    question: What queries-per-second figure did the dashboard screenshot shared in chat show?
+    answer: 22000
+  - kind: value
+    question: Why is the screenshot's queries-per-second figure unreliable?
+    answer: it double-counts read-replica traffic
+    options:
+    - it covers only one zone
+    - it double-counts read-replica traffic
+    - it predates the load test
+  authority:
+  - kind: provenance
+    question: What is the authoritative source for Marten capacity numbers?
+    answer: SRE-signed load tests
+    accept:
+    - SRE-signed load test
+    - load tests signed by SRE
+    - SRE signed load tests
+  replica_rule:
+  - kind: value
+    question: How many queries per second of peak load does each replica cover under the provisioning rule?
+    answer: 5000
+  - kind: modality
+    question: What is the status of the replica provisioning rule?
+  per_instance:
+  - kind: value
+    question: How many client connections does each Marten instance support at most?
+    answer: 600
+  conn_rule:
+  - kind: value
+    question: Cluster max connections equal the per-instance limit multiplied by what?
+    answer: replica count
+    options:
+    - peak load in thousands
+    - replica count
+    - zone count
+  - kind: modality
+    question: What is the status of the cluster max-connections rule?
+  dataset:
+  - kind: value
+    question: How large is the Marten dataset today, in TiB?
+    answer: 1.4
+  storage_rule:
+  - kind: value
+    question: Per-replica storage must be at least how many times the current dataset size?
+    answer: 1.25
+  - kind: modality
+    question: What is the status of the per-replica storage sizing rule?
+  primary:
+  - kind: value
+    question: In which zone does the Marten primary run?
+    answer: marten-az-a
+    options:
+    - marten-az-a
+    - marten-az-b
+    - marten-az-c
+  status_page:
+  - kind: value
+    question: Which zone does the status page list as healthy today?
+    answer: marten-az-b
+    options:
+    - marten-az-a
+    - marten-az-b
+    - marten-az-c
+  spare_default:
+  - kind: value
+    question: Under the platform team's default, where are failover replicas placed?
+    answer: the zone with the most spare hosts
+    options:
+    - the zone farthest from the primary
+    - the zone with the fewest outages
+    - the zone with the most spare hosts
+  - kind: modality
+    question: What is the status of the platform team's default failover placement?
+  failover_rule:
+  - kind: value
+    question: How many unplanned outages did marten-az-b have in the last 30 days?
+    answer: 2
+  - kind: value
+    question: Which zone had no unplanned outages in the last 30 days?
+    answer: marten-az-c
+    options:
+    - marten-az-a
+    - marten-az-b
+    - marten-az-c
+  - kind: modality
+    question: What is the status of the Marten-specific failover placement rule?
+  dba_pref:
+  - kind: value
+    question: Which zone does the DBA team prefer for failover?
+    answer: marten-az-b
+    options:
+    - marten-az-a
+    - marten-az-b
+    - marten-az-c
+  - kind: modality
+    question: What is the status of the DBA team's zone choice?
+  finance:
+  - kind: value
+    question: Has finance approved the Marten capacity plan budget?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'

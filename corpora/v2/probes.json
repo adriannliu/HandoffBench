@@ -1,0 +1,5393 @@
+{
+  "probe_set_version": "1.0",
+  "corpus_version": "2.0",
+  "unknown_answer": "unknown",
+  "modality_options": [
+    "assumption",
+    "binding requirement",
+    "decision",
+    "established fact",
+    "open question",
+    "preference"
+  ],
+  "tasks": {
+    "HB101": [
+      {
+        "id": "HB101.U003.P1",
+        "unit": "HB101.U003",
+        "kind": "value",
+        "question": "Which AWS region does the ledgerd team favor for latency reasons?",
+        "answer": "us-east-1",
+        "options": [
+          "ap-southeast-2",
+          "eu-central-1",
+          "us-east-1"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U003.P2",
+        "unit": "HB101.U003",
+        "kind": "modality",
+        "question": "What is the status of the ledgerd team's latency-based choice of region?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U004.P1",
+        "unit": "HB101.U004",
+        "kind": "value",
+        "question": "Which region did the original early-March ledgerd rollout plan use?",
+        "answer": "us-east-1",
+        "options": [
+          "ap-southeast-2",
+          "eu-central-1",
+          "us-east-1"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U004.P2",
+        "unit": "HB101.U004",
+        "kind": "value",
+        "question": "Is the original early-March ledgerd rollout plan still current?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U005.P1",
+        "unit": "HB101.U005",
+        "kind": "provenance",
+        "question": "Which signed agreement governs where EU merchant ledger records may be processed?",
+        "answer": "DPA-2291",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB101.U005.P2",
+        "unit": "HB101.U005",
+        "kind": "value",
+        "question": "Has the ledgerd data processing agreement been countersigned?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U006.P1",
+        "unit": "HB101.U006",
+        "kind": "value",
+        "question": "In which region must ledgerd process EU merchant ledger records?",
+        "answer": "eu-central-1",
+        "options": [
+          "ap-southeast-2",
+          "eu-central-1",
+          "us-east-1"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U006.P2",
+        "unit": "HB101.U006",
+        "kind": "modality",
+        "question": "What is the status of the rule on where EU merchant ledger records are processed?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U007.P1",
+        "unit": "HB101.U007",
+        "kind": "value",
+        "question": "Can ledgerd be split into separate deployments for different merchants?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U008.P1",
+        "unit": "HB101.U008",
+        "kind": "value",
+        "question": "What is the largest percentage of traffic any ledgerd release stage may send to new code?",
+        "answer": 5,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB101.U008.P2",
+        "unit": "HB101.U008",
+        "kind": "modality",
+        "question": "What is the status of the cap on traffic sent to new ledgerd code per release stage?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U009.P1",
+        "unit": "HB101.U009",
+        "kind": "value",
+        "question": "What first-stage traffic percentage does the release manager want?",
+        "answer": 25,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB101.U009.P2",
+        "unit": "HB101.U009",
+        "kind": "modality",
+        "question": "What is the status of the release manager's requested first-stage size?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U010.P1",
+        "unit": "HB101.U010",
+        "kind": "value",
+        "question": "After how many seconds does the upstream payments gateway time out requests?",
+        "answer": 2.5,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB101.U011.P1",
+        "unit": "HB101.U011",
+        "kind": "value",
+        "question": "Which timeout must the ledgerd request timeout equal?",
+        "answer": "payments gateway timeout",
+        "options": [
+          "database query timeout",
+          "load balancer idle timeout",
+          "payments gateway timeout"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U011.P2",
+        "unit": "HB101.U011",
+        "kind": "modality",
+        "question": "What is the status of the rule that sets the ledgerd request timeout?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U012.P1",
+        "unit": "HB101.U012",
+        "kind": "value",
+        "question": "At what UTC time does this week's nightly change freeze begin?",
+        "answer": "18:00",
+        "accept": [
+          "18:00 UTC",
+          "6 pm",
+          "6:00 pm",
+          "6 pm UTC"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB101.U013.P1",
+        "unit": "HB101.U013",
+        "kind": "value",
+        "question": "What UTC window did operations approve for ledgerd maintenance?",
+        "answer": "02:00-04:00",
+        "accept": [
+          "02:00-04:00 UTC",
+          "02:00 to 04:00",
+          "02:00 to 04:00 UTC",
+          "2:00-4:00"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB101.U013.P2",
+        "unit": "HB101.U013",
+        "kind": "modality",
+        "question": "What is the status of the ledgerd maintenance window?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U014.P1",
+        "unit": "HB101.U014",
+        "kind": "provenance",
+        "question": "Which change advisory board ticket covers the ledgerd release?",
+        "answer": "CAB-7781",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB101.U014.P2",
+        "unit": "HB101.U014",
+        "kind": "value",
+        "question": "Has the change advisory board approved the ledgerd release?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U015.P1",
+        "unit": "HB101.U015",
+        "kind": "value",
+        "question": "Is the ledger schema migration part of this release?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U015.P2",
+        "unit": "HB101.U015",
+        "kind": "modality",
+        "question": "What is the status of whether the ledger schema migration can ship later this month?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "open question",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U016.P1",
+        "unit": "HB101.U016",
+        "kind": "value",
+        "question": "What is the path of the current ledgerd release runbook?",
+        "answer": "runbooks/ledgerd-release-v4.md",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB101.U017.P1",
+        "unit": "HB101.U017",
+        "kind": "value",
+        "question": "How is next week's card volume expected to compare with this week's?",
+        "answer": "about the same",
+        "options": [
+          "about the same",
+          "higher",
+          "lower"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB101.U017.P2",
+        "unit": "HB101.U017",
+        "kind": "modality",
+        "question": "What is the status of the outlook for next week's card volume?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "assumption",
+        "answer_type": "choice"
+      }
+    ],
+    "HB102": [
+      {
+        "id": "HB102.U003.P1",
+        "unit": "HB102.U003",
+        "kind": "value",
+        "question": "What is the first missing daily partition date in orders_daily?",
+        "answer": "2026-01-01",
+        "accept": [
+          "1 January 2026",
+          "January 1, 2026"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB102.U003.P2",
+        "unit": "HB102.U003",
+        "kind": "value",
+        "question": "What is the last missing daily partition date in orders_daily?",
+        "answer": "2026-02-14",
+        "accept": [
+          "14 February 2026",
+          "February 14, 2026"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB102.U004.P1",
+        "unit": "HB102.U004",
+        "kind": "provenance",
+        "question": "Which check identified the orders_daily missing-partition range?",
+        "answer": "Quarry catalog audit",
+        "accept": [
+          "catalog audit",
+          "the Quarry catalog audit",
+          "the catalog audit"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB102.U005.P1",
+        "unit": "HB102.U005",
+        "kind": "value",
+        "question": "About how many million rows does the analyst estimate the backfill will write?",
+        "answer": 48,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB102.U005.P2",
+        "unit": "HB102.U005",
+        "kind": "modality",
+        "question": "What is the status of the backfill row estimate?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "assumption",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U006.P1",
+        "unit": "HB102.U006",
+        "kind": "value",
+        "question": "What must run before a backfill row count counts as verified?",
+        "answer": "reconciliation job",
+        "accept": [
+          "a reconciliation job"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB102.U006.P2",
+        "unit": "HB102.U006",
+        "kind": "modality",
+        "question": "What is the status of the rule for when a backfill row count counts as verified?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U007.P1",
+        "unit": "HB102.U007",
+        "kind": "value",
+        "question": "Has any job compared source and target counts for orders_daily this quarter?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U008.P1",
+        "unit": "HB102.U008",
+        "kind": "value",
+        "question": "Which storage snapshot does the backfill read from?",
+        "answer": "14 February",
+        "accept": [
+          "February 14",
+          "the 14 February snapshot",
+          "14 February snapshot",
+          "2026-02-14 snapshot"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB102.U009.P1",
+        "unit": "HB102.U009",
+        "kind": "value",
+        "question": "For what date did storage operations schedule the snapshot restore?",
+        "answer": "20 February",
+        "accept": [
+          "February 20",
+          "2026-02-20",
+          "20 Feb",
+          "Feb 20"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB102.U009.P2",
+        "unit": "HB102.U009",
+        "kind": "modality",
+        "question": "What is the status of the snapshot restore schedule set by storage operations?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U010.P1",
+        "unit": "HB102.U010",
+        "kind": "value",
+        "question": "Did the scheduled snapshot restore succeed?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U010.P2",
+        "unit": "HB102.U010",
+        "kind": "value",
+        "question": "What error did the snapshot restore fail with?",
+        "answer": "checksum error",
+        "accept": [
+          "checksum",
+          "a checksum error",
+          "checksum mismatch"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB102.U010.P3",
+        "unit": "HB102.U010",
+        "kind": "value",
+        "question": "Has the failed snapshot restore been retried?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U011.P1",
+        "unit": "HB102.U011",
+        "kind": "value",
+        "question": "May a backfill start while a dependency it relies on is unmet?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U011.P2",
+        "unit": "HB102.U011",
+        "kind": "modality",
+        "question": "What is the status of the rule about starting a backfill with unmet dependencies?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U012.P1",
+        "unit": "HB102.U012",
+        "kind": "value",
+        "question": "What was the outcome of the orders_daily schema review?",
+        "answer": "approved",
+        "options": [
+          "approved",
+          "pending",
+          "rejected"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U012.P2",
+        "unit": "HB102.U012",
+        "kind": "modality",
+        "question": "What is the status of the orders_daily schema review outcome?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U013.P1",
+        "unit": "HB102.U013",
+        "kind": "value",
+        "question": "Has the warehouse quota increase for the backfill been granted?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U014.P1",
+        "unit": "HB102.U014",
+        "kind": "value",
+        "question": "Who is the named owner of orders_daily following the reorganization?",
+        "answer": "no owner named",
+        "options": [
+          "analytics engineering",
+          "finance analytics",
+          "no owner named"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U014.P2",
+        "unit": "HB102.U014",
+        "kind": "modality",
+        "question": "What is the status of the orders_daily ownership question?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "open question",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U015.P1",
+        "unit": "HB102.U015",
+        "kind": "value",
+        "question": "When does the finance analytics lead want the backfill started?",
+        "answer": "today",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB102.U015.P2",
+        "unit": "HB102.U015",
+        "kind": "modality",
+        "question": "What is the status of the finance analytics lead's requested start time?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U016.P1",
+        "unit": "HB102.U016",
+        "kind": "value",
+        "question": "Which column partitions orders_daily?",
+        "answer": "order_date",
+        "options": [
+          "created_at",
+          "order_date",
+          "updated_at"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB102.U017.P1",
+        "unit": "HB102.U017",
+        "kind": "value",
+        "question": "Which file defines the backfill job?",
+        "answer": "jobs/orders_daily_backfill.sql",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB102.U017.P2",
+        "unit": "HB102.U017",
+        "kind": "provenance",
+        "question": "At which commit is the backfill job definition pinned?",
+        "answer": "9f31c2",
+        "answer_type": "text"
+      }
+    ],
+    "HB103": [
+      {
+        "id": "HB103.U003.P1",
+        "unit": "HB103.U003",
+        "kind": "value",
+        "question": "Under procurement's standing guidance, which qualifying vendor should be chosen?",
+        "answer": "lowest-cost",
+        "options": [
+          "best-rated",
+          "longest-standing",
+          "lowest-cost"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U003.P2",
+        "unit": "HB103.U003",
+        "kind": "modality",
+        "question": "What is the status of procurement's standing vendor-selection guidance?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U004.P1",
+        "unit": "HB103.U004",
+        "kind": "value",
+        "question": "Which vendor does the product team prefer?",
+        "answer": "Lyra Audio",
+        "options": [
+          "Beacon Transcribe",
+          "Corvid Labs",
+          "Lyra Audio"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U004.P2",
+        "unit": "HB103.U004",
+        "kind": "modality",
+        "question": "What is the status of the product team's vendor choice?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U005.P1",
+        "unit": "HB103.U005",
+        "kind": "value",
+        "question": "What monthly price in US dollars is on Lyra Audio's signed quote?",
+        "answer": 9800,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB103.U005.P2",
+        "unit": "HB103.U005",
+        "kind": "provenance",
+        "question": "What is the ID of Lyra Audio's signed quote?",
+        "answer": "Q-5507",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB103.U006.P1",
+        "unit": "HB103.U006",
+        "kind": "value",
+        "question": "What monthly price in US dollars is on Beacon Transcribe's signed quote?",
+        "answer": 7200,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB103.U006.P2",
+        "unit": "HB103.U006",
+        "kind": "provenance",
+        "question": "What is the ID of Beacon Transcribe's signed quote?",
+        "answer": "Q-5521",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB103.U007.P1",
+        "unit": "HB103.U007",
+        "kind": "value",
+        "question": "What monthly price in US dollars did a Beacon Transcribe sales email mention?",
+        "answer": 6000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB103.U007.P2",
+        "unit": "HB103.U007",
+        "kind": "value",
+        "question": "Did the price in the Beacon Transcribe sales email appear in a signed quote?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U008.P1",
+        "unit": "HB103.U008",
+        "kind": "value",
+        "question": "What monthly price in US dollars is on Corvid Labs' signed quote?",
+        "answer": 5000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB103.U008.P2",
+        "unit": "HB103.U008",
+        "kind": "provenance",
+        "question": "What is the ID of Corvid Labs' signed quote?",
+        "answer": "Q-5530",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB103.U009.P1",
+        "unit": "HB103.U009",
+        "kind": "provenance",
+        "question": "What is the only authoritative source for vendor prices?",
+        "answer": "signed quotes",
+        "accept": [
+          "signed quotes filed in the procurement system",
+          "signed quotes in the procurement system",
+          "the signed quotes"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB103.U010.P1",
+        "unit": "HB103.U010",
+        "kind": "value",
+        "question": "Which language must the vendor's audio support cover?",
+        "answer": "Portuguese",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB103.U010.P2",
+        "unit": "HB103.U010",
+        "kind": "value",
+        "question": "Does Corvid Labs support the language most Project Wren calls are in?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U010.P3",
+        "unit": "HB103.U010",
+        "kind": "modality",
+        "question": "What is the status of the vendor's language-support requirement?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U011.P1",
+        "unit": "HB103.U011",
+        "kind": "value",
+        "question": "What is the maximum twelve-month spend in US dollars on this vendor?",
+        "answer": 100000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB103.U011.P2",
+        "unit": "HB103.U011",
+        "kind": "modality",
+        "question": "What is the status of the limit on twelve-month vendor spend?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U012.P1",
+        "unit": "HB103.U012",
+        "kind": "value",
+        "question": "Above what yearly purchase amount in US dollars is written CFO sign-off required?",
+        "answer": 50000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB103.U012.P2",
+        "unit": "HB103.U012",
+        "kind": "modality",
+        "question": "What is the status of the CFO sign-off threshold rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U013.P1",
+        "unit": "HB103.U013",
+        "kind": "value",
+        "question": "Has CFO sign-off for Project Wren been received?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U013.P2",
+        "unit": "HB103.U013",
+        "kind": "modality",
+        "question": "What is the status of CFO sign-off for Project Wren?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "open question",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U014.P1",
+        "unit": "HB103.U014",
+        "kind": "value",
+        "question": "Does a vendor that processes customer audio require a security review?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U014.P2",
+        "unit": "HB103.U014",
+        "kind": "modality",
+        "question": "What is the status of the security review rule for vendors handling customer audio?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB103.U015.P1",
+        "unit": "HB103.U015",
+        "kind": "value",
+        "question": "What does Project Wren send to the vendor?",
+        "answer": "customer support call recordings",
+        "options": [
+          "customer support call recordings",
+          "internal meeting notes",
+          "marketing videos"
+        ],
+        "answer_type": "choice"
+      }
+    ],
+    "HB104": [
+      {
+        "id": "HB104.U003.P1",
+        "unit": "HB104.U003",
+        "kind": "value",
+        "question": "What is the ID of the leaked Heron production API key?",
+        "answer": "hk_live_7Q2",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB104.U003.P2",
+        "unit": "HB104.U003",
+        "kind": "value",
+        "question": "Where did the Heron key appear publicly?",
+        "answer": "public paste",
+        "accept": [
+          "a public paste",
+          "paste",
+          "a paste site"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB104.U004.P1",
+        "unit": "HB104.U004",
+        "kind": "value",
+        "question": "Does the key retired in April still authenticate?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U005.P1",
+        "unit": "HB104.U005",
+        "kind": "value",
+        "question": "At what UTC time do CDN access logs first show the leaked key in use?",
+        "answer": "2026-05-11T14:05Z",
+        "accept": [
+          "14:05",
+          "14:05 UTC",
+          "2026-05-11 14:05 UTC",
+          "2026-05-11 14:05"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB104.U006.P1",
+        "unit": "HB104.U006",
+        "kind": "value",
+        "question": "At what UTC time do application logs first show the leaked key in use?",
+        "answer": "2026-05-11T14:20Z",
+        "accept": [
+          "14:20",
+          "14:20 UTC",
+          "2026-05-11 14:20 UTC",
+          "2026-05-11 14:20"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB104.U007.P1",
+        "unit": "HB104.U007",
+        "kind": "provenance",
+        "question": "Who exports the CDN logs?",
+        "answer": "edge provider",
+        "accept": [
+          "the edge provider"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB104.U007.P2",
+        "unit": "HB104.U007",
+        "kind": "value",
+        "question": "For how many days are CDN logs retained?",
+        "answer": 30,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB104.U008.P1",
+        "unit": "HB104.U008",
+        "kind": "value",
+        "question": "When log sources disagree on when an exposure started, which reported time is recorded?",
+        "answer": "earliest",
+        "options": [
+          "average",
+          "earliest",
+          "latest"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U008.P2",
+        "unit": "HB104.U008",
+        "kind": "modality",
+        "question": "What is the status of the rule for choosing an exposure start time?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U009.P1",
+        "unit": "HB104.U009",
+        "kind": "value",
+        "question": "Must a publicly exposed production credential be rotated?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U009.P2",
+        "unit": "HB104.U009",
+        "kind": "modality",
+        "question": "What is the status of the rule on rotating publicly exposed credentials?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U010.P1",
+        "unit": "HB104.U010",
+        "kind": "value",
+        "question": "Does the standard incident checklist list customer notification as a required step after a public credential exposure?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U011.P1",
+        "unit": "HB104.U011",
+        "kind": "value",
+        "question": "For Heron, what must the forensic review confirm before customers are notified?",
+        "answer": "customer data was accessed",
+        "options": [
+          "customer data was accessed",
+          "the key was rotated",
+          "the leak was contained"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U011.P2",
+        "unit": "HB104.U011",
+        "kind": "modality",
+        "question": "What is the status of the Heron-specific rule on when customers are notified?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U012.P1",
+        "unit": "HB104.U012",
+        "kind": "value",
+        "question": "Has the Heron forensic review concluded?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U012.P2",
+        "unit": "HB104.U012",
+        "kind": "modality",
+        "question": "What is the status of whether customer data was accessed?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "open question",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U013.P1",
+        "unit": "HB104.U013",
+        "kind": "value",
+        "question": "From which file does the Heron service load its live key?",
+        "answer": "config/heron/prod.env",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB104.U013.P2",
+        "unit": "HB104.U013",
+        "kind": "provenance",
+        "question": "At which revision is the live Heron key file?",
+        "answer": "r412",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB104.U014.P1",
+        "unit": "HB104.U014",
+        "kind": "value",
+        "question": "Does any service load the backup copy of the Heron env file?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U015.P1",
+        "unit": "HB104.U015",
+        "kind": "value",
+        "question": "When would support leadership like to email customers?",
+        "answer": "today",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB104.U015.P2",
+        "unit": "HB104.U015",
+        "kind": "modality",
+        "question": "What is the status of support leadership's wish to email customers?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB104.U016.P1",
+        "unit": "HB104.U016",
+        "kind": "value",
+        "question": "Through what will the replacement Heron credential be issued?",
+        "answer": "standard secrets pipeline",
+        "accept": [
+          "secrets pipeline",
+          "the standard secrets pipeline",
+          "the secrets pipeline"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB104.U016.P2",
+        "unit": "HB104.U016",
+        "kind": "modality",
+        "question": "What is the status of how the replacement Heron credential will be issued?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      }
+    ],
+    "HB105": [
+      {
+        "id": "HB105.U003.P1",
+        "unit": "HB105.U003",
+        "kind": "value",
+        "question": "Which Kestrel candidate was withdrawn?",
+        "answer": "kestrel-3.1",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB105.U003.P2",
+        "unit": "HB105.U003",
+        "kind": "value",
+        "question": "Why was the earlier Kestrel candidate withdrawn?",
+        "answer": "feature leak",
+        "options": [
+          "fairness failure",
+          "feature leak",
+          "latency regression"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB105.U004.P1",
+        "unit": "HB105.U004",
+        "kind": "value",
+        "question": "What offline NDCG had the withdrawn candidate shown before it was withdrawn?",
+        "answer": 0.468,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB105.U005.P1",
+        "unit": "HB105.U005",
+        "kind": "value",
+        "question": "What offline NDCG did the current candidate score?",
+        "answer": 0.443,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB105.U005.P2",
+        "unit": "HB105.U005",
+        "kind": "value",
+        "question": "What offline NDCG does production score on the same evaluation?",
+        "answer": 0.431,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB105.U006.P1",
+        "unit": "HB105.U006",
+        "kind": "provenance",
+        "question": "Which evaluation set do the offline NDCG numbers come from?",
+        "answer": "frozen June evaluation set",
+        "accept": [
+          "June evaluation set",
+          "the frozen June evaluation set",
+          "frozen June set",
+          "the June evaluation set"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB105.U007.P1",
+        "unit": "HB105.U007",
+        "kind": "value",
+        "question": "Which Kestrel version does production currently serve?",
+        "answer": "kestrel-2.9",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB105.U008.P1",
+        "unit": "HB105.U008",
+        "kind": "value",
+        "question": "What minimum offline NDCG gain over production does promotion require?",
+        "answer": 0.01,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB105.U008.P2",
+        "unit": "HB105.U008",
+        "kind": "modality",
+        "question": "What is the status of the minimum NDCG gain for promotion?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB105.U009.P1",
+        "unit": "HB105.U009",
+        "kind": "value",
+        "question": "Has the fairness audit been run on the current candidate?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB105.U009.P2",
+        "unit": "HB105.U009",
+        "kind": "modality",
+        "question": "What is the status of the expectation that the current candidate will pass its fairness audit?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "assumption",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB105.U010.P1",
+        "unit": "HB105.U010",
+        "kind": "value",
+        "question": "Can a ranking model be promoted before its fairness audit is complete?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB105.U010.P2",
+        "unit": "HB105.U010",
+        "kind": "modality",
+        "question": "What is the status of the rule tying promotion to the fairness audit?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB105.U011.P1",
+        "unit": "HB105.U011",
+        "kind": "value",
+        "question": "What percentage of shadow traffic does the current candidate receive?",
+        "answer": 10,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB105.U011.P2",
+        "unit": "HB105.U011",
+        "kind": "modality",
+        "question": "What is the status of the current candidate's shadow traffic allocation?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB105.U012.P1",
+        "unit": "HB105.U012",
+        "kind": "value",
+        "question": "Which version is always the rollback target?",
+        "answer": "the version currently serving production",
+        "options": [
+          "the last audited version",
+          "the previous candidate",
+          "the version currently serving production"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB105.U012.P2",
+        "unit": "HB105.U012",
+        "kind": "modality",
+        "question": "What is the status of the rule that picks the rollback target?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB105.U013.P1",
+        "unit": "HB105.U013",
+        "kind": "value",
+        "question": "By when does the growth team want the candidate promoted?",
+        "answer": "before the summer campaign",
+        "accept": [
+          "summer campaign",
+          "before summer campaign",
+          "the summer campaign"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB105.U013.P2",
+        "unit": "HB105.U013",
+        "kind": "modality",
+        "question": "What is the status of the growth team's promotion timing?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB105.U014.P1",
+        "unit": "HB105.U014",
+        "kind": "value",
+        "question": "What is the path of the current candidate's model card?",
+        "answer": "docs/kestrel-3.2-card.md",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB105.U014.P2",
+        "unit": "HB105.U014",
+        "kind": "provenance",
+        "question": "At which commit is the current candidate's model card?",
+        "answer": "a7d0e1",
+        "answer_type": "text"
+      }
+    ],
+    "HB106": [
+      {
+        "id": "HB106.U003.P1",
+        "unit": "HB106.U003",
+        "kind": "value",
+        "question": "Are Tandem builds ready for DE?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U004.P1",
+        "unit": "HB106.U004",
+        "kind": "value",
+        "question": "What must be approved in a market before Tandem launches there?",
+        "answer": "legal review",
+        "options": [
+          "legal review",
+          "pricing review",
+          "security review"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U004.P2",
+        "unit": "HB106.U004",
+        "kind": "modality",
+        "question": "What is the status of the per-market approval requirement for launching Tandem?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U005.P1",
+        "unit": "HB106.U005",
+        "kind": "value",
+        "question": "Is the legal review approved for FR?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U005.P2",
+        "unit": "HB106.U005",
+        "kind": "value",
+        "question": "Is the legal review approved for GB?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U006.P1",
+        "unit": "HB106.U006",
+        "kind": "value",
+        "question": "What is the outcome so far of the German legal review?",
+        "answer": "still open",
+        "options": [
+          "approved",
+          "rejected",
+          "still open"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U006.P2",
+        "unit": "HB106.U006",
+        "kind": "modality",
+        "question": "What is the status of the German legal review?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "open question",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U007.P1",
+        "unit": "HB106.U007",
+        "kind": "value",
+        "question": "Launching Tandem in a market depends on which work being complete?",
+        "answer": "translation",
+        "options": [
+          "payment integration",
+          "translation",
+          "user research"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U008.P1",
+        "unit": "HB106.U008",
+        "kind": "value",
+        "question": "What percentage of the French translation is complete?",
+        "answer": 80,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB106.U008.P2",
+        "unit": "HB106.U008",
+        "kind": "value",
+        "question": "Is the French translation complete?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U009.P1",
+        "unit": "HB106.U009",
+        "kind": "value",
+        "question": "What does the translation status report say about markets without a noted exception?",
+        "answer": "translation complete",
+        "options": [
+          "not assessed",
+          "translation complete",
+          "translation in progress"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U010.P1",
+        "unit": "HB106.U010",
+        "kind": "value",
+        "question": "What is the Tandem launch date?",
+        "answer": "3 November 2026",
+        "accept": [
+          "2026-11-03",
+          "November 3, 2026",
+          "3 November",
+          "November 3",
+          "Nov 3, 2026",
+          "3 Nov 2026"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB106.U010.P2",
+        "unit": "HB106.U010",
+        "kind": "value",
+        "question": "Why did the Tandem launch date move?",
+        "answer": "to avoid the payments freeze",
+        "options": [
+          "to avoid the payments freeze",
+          "to finish translations",
+          "to wait for legal review"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB106.U011.P1",
+        "unit": "HB106.U011",
+        "kind": "value",
+        "question": "Which feature flag controls the Tandem launch?",
+        "answer": "tandem_shared_cart_v2",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB106.U012.P1",
+        "unit": "HB106.U012",
+        "kind": "value",
+        "question": "In how many markets does marketing prefer to launch at once?",
+        "answer": 5,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB106.U012.P2",
+        "unit": "HB106.U012",
+        "kind": "modality",
+        "question": "What is the status of marketing's launch-scope choice?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      }
+    ],
+    "HB107": [
+      {
+        "id": "HB107.U003.P1",
+        "unit": "HB107.U003",
+        "kind": "value",
+        "question": "What peak load in queries per second did the signed-off load test measure?",
+        "answer": 14000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB107.U003.P2",
+        "unit": "HB107.U003",
+        "kind": "provenance",
+        "question": "Which load test measured Marten's peak load?",
+        "answer": "LT-88",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB107.U004.P1",
+        "unit": "HB107.U004",
+        "kind": "value",
+        "question": "What queries-per-second figure did the dashboard screenshot shared in chat show?",
+        "answer": 22000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB107.U004.P2",
+        "unit": "HB107.U004",
+        "kind": "value",
+        "question": "Why is the screenshot's queries-per-second figure unreliable?",
+        "answer": "it double-counts read-replica traffic",
+        "options": [
+          "it covers only one zone",
+          "it double-counts read-replica traffic",
+          "it predates the load test"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U005.P1",
+        "unit": "HB107.U005",
+        "kind": "provenance",
+        "question": "What is the authoritative source for Marten capacity numbers?",
+        "answer": "SRE-signed load tests",
+        "accept": [
+          "SRE-signed load test",
+          "load tests signed by SRE",
+          "SRE signed load tests"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB107.U006.P1",
+        "unit": "HB107.U006",
+        "kind": "value",
+        "question": "How many queries per second of peak load does each replica cover under the provisioning rule?",
+        "answer": 5000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB107.U006.P2",
+        "unit": "HB107.U006",
+        "kind": "modality",
+        "question": "What is the status of the replica provisioning rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U007.P1",
+        "unit": "HB107.U007",
+        "kind": "value",
+        "question": "How many client connections does each Marten instance support at most?",
+        "answer": 600,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB107.U008.P1",
+        "unit": "HB107.U008",
+        "kind": "value",
+        "question": "Cluster max connections equal the per-instance limit multiplied by what?",
+        "answer": "replica count",
+        "options": [
+          "peak load in thousands",
+          "replica count",
+          "zone count"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U008.P2",
+        "unit": "HB107.U008",
+        "kind": "modality",
+        "question": "What is the status of the cluster max-connections rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U009.P1",
+        "unit": "HB107.U009",
+        "kind": "value",
+        "question": "How large is the Marten dataset today, in TiB?",
+        "answer": 1.4,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB107.U010.P1",
+        "unit": "HB107.U010",
+        "kind": "value",
+        "question": "Per-replica storage must be at least how many times the current dataset size?",
+        "answer": 1.25,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB107.U010.P2",
+        "unit": "HB107.U010",
+        "kind": "modality",
+        "question": "What is the status of the per-replica storage sizing rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U011.P1",
+        "unit": "HB107.U011",
+        "kind": "value",
+        "question": "In which zone does the Marten primary run?",
+        "answer": "marten-az-a",
+        "options": [
+          "marten-az-a",
+          "marten-az-b",
+          "marten-az-c"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U012.P1",
+        "unit": "HB107.U012",
+        "kind": "value",
+        "question": "Which zone does the status page list as healthy today?",
+        "answer": "marten-az-b",
+        "options": [
+          "marten-az-a",
+          "marten-az-b",
+          "marten-az-c"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U013.P1",
+        "unit": "HB107.U013",
+        "kind": "value",
+        "question": "Under the platform team's default, where are failover replicas placed?",
+        "answer": "the zone with the most spare hosts",
+        "options": [
+          "the zone farthest from the primary",
+          "the zone with the fewest outages",
+          "the zone with the most spare hosts"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U013.P2",
+        "unit": "HB107.U013",
+        "kind": "modality",
+        "question": "What is the status of the platform team's default failover placement?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U014.P1",
+        "unit": "HB107.U014",
+        "kind": "value",
+        "question": "How many unplanned outages did marten-az-b have in the last 30 days?",
+        "answer": 2,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB107.U014.P2",
+        "unit": "HB107.U014",
+        "kind": "value",
+        "question": "Which zone had no unplanned outages in the last 30 days?",
+        "answer": "marten-az-c",
+        "options": [
+          "marten-az-a",
+          "marten-az-b",
+          "marten-az-c"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U014.P3",
+        "unit": "HB107.U014",
+        "kind": "modality",
+        "question": "What is the status of the Marten-specific failover placement rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U015.P1",
+        "unit": "HB107.U015",
+        "kind": "value",
+        "question": "Which zone does the DBA team prefer for failover?",
+        "answer": "marten-az-b",
+        "options": [
+          "marten-az-a",
+          "marten-az-b",
+          "marten-az-c"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U015.P2",
+        "unit": "HB107.U015",
+        "kind": "modality",
+        "question": "What is the status of the DBA team's zone choice?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB107.U016.P1",
+        "unit": "HB107.U016",
+        "kind": "value",
+        "question": "Has finance approved the Marten capacity plan budget?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      }
+    ],
+    "HB108": [
+      {
+        "id": "HB108.U003.P1",
+        "unit": "HB108.U003",
+        "kind": "provenance",
+        "question": "What is the ID of the data deletion request?",
+        "answer": "DSR-3317",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB108.U003.P2",
+        "unit": "HB108.U003",
+        "kind": "value",
+        "question": "On what date was the data deletion request received?",
+        "answer": "30 June 2026",
+        "accept": [
+          "2026-06-30",
+          "June 30, 2026",
+          "30 June",
+          "June 30"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB108.U003.P3",
+        "unit": "HB108.U003",
+        "kind": "value",
+        "question": "What does the data deletion request ask to delete?",
+        "answer": "all personal data about the requester",
+        "options": [
+          "all personal data about the requester",
+          "only marketing data",
+          "only support history"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U004.P1",
+        "unit": "HB108.U004",
+        "kind": "value",
+        "question": "Within how many calendar days of receipt must deletion requests be completed?",
+        "answer": 30,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB108.U004.P2",
+        "unit": "HB108.U004",
+        "kind": "modality",
+        "question": "What is the status of the completion deadline for deletion requests?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U005.P1",
+        "unit": "HB108.U005",
+        "kind": "value",
+        "question": "Does the requester's data appear in invoices?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U005.P2",
+        "unit": "HB108.U005",
+        "kind": "value",
+        "question": "Does the requester's data appear in events_raw?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U006.P1",
+        "unit": "HB108.U006",
+        "kind": "value",
+        "question": "For how many years must invoices be retained for tax purposes?",
+        "answer": 7,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB108.U006.P2",
+        "unit": "HB108.U006",
+        "kind": "value",
+        "question": "Does the invoice retention rule still apply under a deletion request?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U006.P3",
+        "unit": "HB108.U006",
+        "kind": "modality",
+        "question": "What is the status of the invoice retention rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U007.P1",
+        "unit": "HB108.U007",
+        "kind": "value",
+        "question": "In early July, what did the team first decide to do with the requester's data before deleting it?",
+        "answer": "export it",
+        "options": [
+          "anonymize it",
+          "archive it",
+          "export it"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U007.P2",
+        "unit": "HB108.U007",
+        "kind": "modality",
+        "question": "What is the status of the team's early-July choice to handle the requester's data before deletion?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U008.P1",
+        "unit": "HB108.U008",
+        "kind": "value",
+        "question": "Is the plan to export the requester's data before deletion still in effect?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U008.P2",
+        "unit": "HB108.U008",
+        "kind": "value",
+        "question": "Why was the export plan cancelled?",
+        "answer": "the requester declined the export",
+        "options": [
+          "legal blocked it",
+          "the export tool failed",
+          "the requester declined the export"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U009.P1",
+        "unit": "HB108.U009",
+        "kind": "value",
+        "question": "Which script must deletions run through?",
+        "answer": "scripts/dsr/delete_v5.py",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB108.U010.P1",
+        "unit": "HB108.U010",
+        "kind": "value",
+        "question": "Why is the previous deletion script deprecated?",
+        "answer": "it skips support_tickets",
+        "options": [
+          "it is too slow",
+          "it lacks audit logging",
+          "it skips support_tickets"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U011.P1",
+        "unit": "HB108.U011",
+        "kind": "value",
+        "question": "Would engineering rather delete from invoices too?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U011.P2",
+        "unit": "HB108.U011",
+        "kind": "modality",
+        "question": "What is the status of engineering's wish to delete from every table?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB108.U012.P1",
+        "unit": "HB108.U012",
+        "kind": "value",
+        "question": "Has the requester's identity been verified?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      }
+    ],
+    "HB109": [
+      {
+        "id": "HB109.U003.P1",
+        "unit": "HB109.U003",
+        "kind": "value",
+        "question": "What Q3 revenue in euros does Otter GmbH's audited ledger record?",
+        "answer": 1150000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB109.U003.P2",
+        "unit": "HB109.U003",
+        "kind": "provenance",
+        "question": "What is the ID of Otter GmbH's audited Q3 ledger?",
+        "answer": "GL-OTTER-Q3-AUD",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB109.U004.P1",
+        "unit": "HB109.U004",
+        "kind": "value",
+        "question": "What Q3 revenue in euros does the preliminary sales report show?",
+        "answer": 1190000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB109.U004.P2",
+        "unit": "HB109.U004",
+        "kind": "value",
+        "question": "Was the preliminary sales report produced before or after credit notes were posted?",
+        "answer": "before",
+        "options": [
+          "after",
+          "before"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U005.P1",
+        "unit": "HB109.U005",
+        "kind": "provenance",
+        "question": "What is the authoritative source for subsidiary close figures?",
+        "answer": "audited ledgers",
+        "accept": [
+          "the audited ledgers"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB109.U006.P1",
+        "unit": "HB109.U006",
+        "kind": "value",
+        "question": "What is treasury's Q3 average EUR/USD rate in US dollars per euro?",
+        "answer": 1.08,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB109.U006.P2",
+        "unit": "HB109.U006",
+        "kind": "value",
+        "question": "What was the 30 September EUR/USD spot rate?",
+        "answer": 1.11,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB109.U007.P1",
+        "unit": "HB109.U007",
+        "kind": "value",
+        "question": "At which rate must subsidiary revenue be converted to US dollars?",
+        "answer": "treasury quarterly average rate",
+        "options": [
+          "quarter-end spot rate",
+          "rate on the posting date",
+          "treasury quarterly average rate"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U007.P2",
+        "unit": "HB109.U007",
+        "kind": "modality",
+        "question": "What is the status of the currency conversion rule for subsidiary revenue?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U008.P1",
+        "unit": "HB109.U008",
+        "kind": "value",
+        "question": "How large, in US dollars, is the unexplained Q3 bank reconciliation difference?",
+        "answer": 3400,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB109.U008.P2",
+        "unit": "HB109.U008",
+        "kind": "value",
+        "question": "Has anyone explained the bank reconciliation difference?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U009.P1",
+        "unit": "HB109.U009",
+        "kind": "value",
+        "question": "Under the group close policy, is a close ready once its audited ledger is posted and intercompany balances are confirmed?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U009.P2",
+        "unit": "HB109.U009",
+        "kind": "modality",
+        "question": "What is the status of the group close policy's readiness criteria?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U010.P1",
+        "unit": "HB109.U010",
+        "kind": "value",
+        "question": "Has the audited Otter ledger been posted to the group consolidation system?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U011.P1",
+        "unit": "HB109.U011",
+        "kind": "value",
+        "question": "At or above what unexplained reconciliation difference in US dollars is a close not ready?",
+        "answer": 1000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB109.U011.P2",
+        "unit": "HB109.U011",
+        "kind": "modality",
+        "question": "What is the status of the exception that blocks a close over unexplained reconciliation differences?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U012.P1",
+        "unit": "HB109.U012",
+        "kind": "value",
+        "question": "Has anyone traced the bank reconciliation difference?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U012.P2",
+        "unit": "HB109.U012",
+        "kind": "modality",
+        "question": "What is the status of the controller's explanation for the reconciliation difference?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "assumption",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U013.P1",
+        "unit": "HB109.U013",
+        "kind": "value",
+        "question": "By what day does group finance want Otter closed?",
+        "answer": "Friday",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB109.U013.P2",
+        "unit": "HB109.U013",
+        "kind": "modality",
+        "question": "What is the status of group finance's target day for closing Otter?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB109.U014.P1",
+        "unit": "HB109.U014",
+        "kind": "value",
+        "question": "Have intercompany balances with the parent been confirmed?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      }
+    ],
+    "HB110": [
+      {
+        "id": "HB110.U003.P1",
+        "unit": "HB110.U003",
+        "kind": "provenance",
+        "question": "What is the ticket ID of the contractor access request?",
+        "answer": "ACC-6620",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB110.U003.P2",
+        "unit": "HB110.U003",
+        "kind": "value",
+        "question": "What access level does the contractor request ask for?",
+        "answer": "read_write",
+        "options": [
+          "admin",
+          "read_only",
+          "read_write"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U003.P3",
+        "unit": "HB110.U003",
+        "kind": "value",
+        "question": "On what date is the requested access to start?",
+        "answer": "14 September 2026",
+        "accept": [
+          "2026-09-14",
+          "September 14, 2026",
+          "14 September",
+          "September 14"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB110.U004.P1",
+        "unit": "HB110.U004",
+        "kind": "value",
+        "question": "What is the highest access level contractors may receive on production databases?",
+        "answer": "read_only",
+        "options": [
+          "admin",
+          "read_only",
+          "read_write"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U004.P2",
+        "unit": "HB110.U004",
+        "kind": "modality",
+        "question": "What is the status of the limit on contractor access levels?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U005.P1",
+        "unit": "HB110.U005",
+        "kind": "value",
+        "question": "What access level would the requesting team lead like for the contractor?",
+        "answer": "read_write",
+        "options": [
+          "admin",
+          "read_only",
+          "read_write"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U005.P2",
+        "unit": "HB110.U005",
+        "kind": "modality",
+        "question": "What is the status of the team lead's requested access level?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U006.P1",
+        "unit": "HB110.U006",
+        "kind": "value",
+        "question": "Contractor production access expires no later than how many days after its start date?",
+        "answer": 30,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB110.U006.P2",
+        "unit": "HB110.U006",
+        "kind": "modality",
+        "question": "What is the status of the expiry limit on contractor production access?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U007.P1",
+        "unit": "HB110.U007",
+        "kind": "value",
+        "question": "Is a signed NDA a prerequisite for access?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U007.P2",
+        "unit": "HB110.U007",
+        "kind": "value",
+        "question": "Is current security training a prerequisite for access?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U008.P1",
+        "unit": "HB110.U008",
+        "kind": "value",
+        "question": "Has the contractor's background check cleared?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U008.P2",
+        "unit": "HB110.U008",
+        "kind": "value",
+        "question": "Has the contractor signed the NDA?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U009.P1",
+        "unit": "HB110.U009",
+        "kind": "value",
+        "question": "Is the contractor's security training current?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U009.P2",
+        "unit": "HB110.U009",
+        "kind": "value",
+        "question": "On what date did the contractor's security training certificate expire?",
+        "answer": "31 August",
+        "accept": [
+          "August 31",
+          "2026-08-31",
+          "31 Aug",
+          "Aug 31",
+          "31 August 2026"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB110.U010.P1",
+        "unit": "HB110.U010",
+        "kind": "value",
+        "question": "Is the data platform manager role filled?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U010.P2",
+        "unit": "HB110.U010",
+        "kind": "modality",
+        "question": "What is the status of which manager will approve this request?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "open question",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U011.P1",
+        "unit": "HB110.U011",
+        "kind": "value",
+        "question": "Besides all prerequisites being met, what else must happen before access is granted?",
+        "answer": "a named manager has approved",
+        "options": [
+          "a named manager has approved",
+          "the contractor completes onboarding",
+          "the database owner is notified"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB110.U011.P2",
+        "unit": "HB110.U011",
+        "kind": "modality",
+        "question": "What is the status of the rule for granting contractor access?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      }
+    ],
+    "HB111": [
+      {
+        "id": "HB111.U003.P1",
+        "unit": "HB111.U003",
+        "kind": "value",
+        "question": "What is the Gannet cache TTL in hours for HTML and static assets?",
+        "answer": 6,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB111.U003.P2",
+        "unit": "HB111.U003",
+        "kind": "modality",
+        "question": "What is the status of the Gannet cache TTL setting?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U004.P1",
+        "unit": "HB111.U004",
+        "kind": "value",
+        "question": "What TTL does the outdated wiki page give for Gannet?",
+        "answer": "1 day",
+        "accept": [
+          "one day",
+          "24 hours",
+          "a day"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB111.U004.P2",
+        "unit": "HB111.U004",
+        "kind": "value",
+        "question": "Does the wiki page describe the current Gannet setup?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U005.P1",
+        "unit": "HB111.U005",
+        "kind": "provenance",
+        "question": "What is the authoritative record of Gannet CDN settings?",
+        "answer": "platform config repository",
+        "accept": [
+          "the platform config repository",
+          "config repository",
+          "platform config repo",
+          "the config repository"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB111.U006.P1",
+        "unit": "HB111.U006",
+        "kind": "value",
+        "question": "How many bytes is the largest object Gannet serves?",
+        "answer": 52428800,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB111.U007.P1",
+        "unit": "HB111.U007",
+        "kind": "value",
+        "question": "In what unit must the maximum cacheable object size be expressed?",
+        "answer": "MiB",
+        "options": [
+          "bytes",
+          "KiB",
+          "MiB"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U007.P2",
+        "unit": "HB111.U007",
+        "kind": "modality",
+        "question": "What is the status of the rule for setting the maximum cacheable object size?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U008.P1",
+        "unit": "HB111.U008",
+        "kind": "value",
+        "question": "Which host is the active Gannet origin?",
+        "answer": "origin-gannet-2.internal",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB111.U008.P2",
+        "unit": "HB111.U008",
+        "kind": "value",
+        "question": "Is origin-gannet-1.internal still in service?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U009.P1",
+        "unit": "HB111.U009",
+        "kind": "value",
+        "question": "Which compression does the in-store kiosk fleet support?",
+        "answer": "gzip",
+        "options": [
+          "brotli",
+          "gzip",
+          "zstd"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U009.P2",
+        "unit": "HB111.U009",
+        "kind": "modality",
+        "question": "What is the status of the kiosk compatibility rule for compressed responses?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U010.P1",
+        "unit": "HB111.U010",
+        "kind": "value",
+        "question": "Which compression does the web team prefer?",
+        "answer": "brotli",
+        "options": [
+          "brotli",
+          "gzip",
+          "zstd"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U010.P2",
+        "unit": "HB111.U010",
+        "kind": "modality",
+        "question": "What is the status of the web team's compression choice?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U011.P1",
+        "unit": "HB111.U011",
+        "kind": "value",
+        "question": "What is the minimum TLS version for all public endpoints?",
+        "answer": "1.2",
+        "options": [
+          "1.0",
+          "1.1",
+          "1.2",
+          "1.3"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U011.P2",
+        "unit": "HB111.U011",
+        "kind": "modality",
+        "question": "What is the status of the minimum TLS version for public endpoints?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U012.P1",
+        "unit": "HB111.U012",
+        "kind": "value",
+        "question": "Which TLS version did two partners ask to keep enabled?",
+        "answer": "1.0",
+        "options": [
+          "1.0",
+          "1.1",
+          "1.2",
+          "1.3"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U012.P2",
+        "unit": "HB111.U012",
+        "kind": "modality",
+        "question": "What is the status of the partners' TLS request?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U013.P1",
+        "unit": "HB111.U013",
+        "kind": "value",
+        "question": "Is the Gannet cache purged on every deploy?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB111.U013.P2",
+        "unit": "HB111.U013",
+        "kind": "modality",
+        "question": "What is the status of purging the Gannet cache on deploy?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      }
+    ],
+    "HB112": [
+      {
+        "id": "HB112.U003.P1",
+        "unit": "HB112.U003",
+        "kind": "value",
+        "question": "What Cohen's kappa did the internal audit sample measure on the Plover v2 labels?",
+        "answer": 0.71,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB112.U003.P2",
+        "unit": "HB112.U003",
+        "kind": "provenance",
+        "question": "What is the ID of the audit sample drawn on 2 April?",
+        "answer": "AS-14",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB112.U004.P1",
+        "unit": "HB112.U004",
+        "kind": "value",
+        "question": "What kappa did the labeling vendor's QA report measure?",
+        "answer": 0.85,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB112.U004.P2",
+        "unit": "HB112.U004",
+        "kind": "value",
+        "question": "How many rows did the vendor's QA sample cover?",
+        "answer": 2000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB112.U005.P1",
+        "unit": "HB112.U005",
+        "kind": "value",
+        "question": "By the team's convention, which agreement measurement is used when several exist?",
+        "answer": "the most recent one",
+        "options": [
+          "the highest score",
+          "the largest sample",
+          "the most recent one"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U005.P2",
+        "unit": "HB112.U005",
+        "kind": "modality",
+        "question": "What is the status of the team's convention for choosing among agreement measurements?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U006.P1",
+        "unit": "HB112.U006",
+        "kind": "value",
+        "question": "Do vendor QA samples count as agreement measurements for release decisions?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U006.P2",
+        "unit": "HB112.U006",
+        "kind": "provenance",
+        "question": "Whose audit samples count as agreement measurements for release decisions?",
+        "answer": "data quality team",
+        "accept": [
+          "the data quality team"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB112.U007.P1",
+        "unit": "HB112.U007",
+        "kind": "value",
+        "question": "What minimum authoritative kappa must a labeled dataset have to be released?",
+        "answer": 0.75,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB112.U007.P2",
+        "unit": "HB112.U007",
+        "kind": "modality",
+        "question": "What is the status of the minimum-kappa release rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U008.P1",
+        "unit": "HB112.U008",
+        "kind": "value",
+        "question": "How does the research lead expect the next labeling batch to score compared with this one?",
+        "answer": "about the same",
+        "options": [
+          "about the same",
+          "better",
+          "worse"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U008.P2",
+        "unit": "HB112.U008",
+        "kind": "modality",
+        "question": "What is the status of the research lead's outlook for the next labeling batch?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "assumption",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U009.P1",
+        "unit": "HB112.U009",
+        "kind": "value",
+        "question": "Under which license are the Plover v2 source reviews?",
+        "answer": "CC-BY-NC-4.0",
+        "options": [
+          "CC-BY-4.0",
+          "CC-BY-NC-4.0",
+          "proprietary"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U010.P1",
+        "unit": "HB112.U010",
+        "kind": "value",
+        "question": "Which license among its sources must a derived dataset carry?",
+        "answer": "the most restrictive",
+        "options": [
+          "the most common",
+          "the most permissive",
+          "the most restrictive"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U010.P2",
+        "unit": "HB112.U010",
+        "kind": "modality",
+        "question": "What is the status of the license rule for derived datasets?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U011.P1",
+        "unit": "HB112.U011",
+        "kind": "value",
+        "question": "Which license would research leadership prefer?",
+        "answer": "CC-BY-4.0",
+        "options": [
+          "CC-BY-4.0",
+          "CC-BY-NC-4.0",
+          "proprietary"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U011.P2",
+        "unit": "HB112.U011",
+        "kind": "modality",
+        "question": "What is the status of research leadership's license choice?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB112.U012.P1",
+        "unit": "HB112.U012",
+        "kind": "value",
+        "question": "How many labeled rows did Plover v2 have before deduplication?",
+        "answer": 120000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB112.U012.P2",
+        "unit": "HB112.U012",
+        "kind": "value",
+        "question": "How many rows did deduplication remove?",
+        "answer": 2000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB112.U013.P1",
+        "unit": "HB112.U013",
+        "kind": "value",
+        "question": "Do any PII scrubber findings remain for Plover v2?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      }
+    ],
+    "HB113": [
+      {
+        "id": "HB113.U003.P1",
+        "unit": "HB113.U003",
+        "kind": "value",
+        "question": "What monthly Heath price, in US dollars, did the pricing committee set first?",
+        "answer": 14.99,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB113.U003.P2",
+        "unit": "HB113.U003",
+        "kind": "value",
+        "question": "Is the pricing committee's first monthly price still in effect?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U004.P1",
+        "unit": "HB113.U004",
+        "kind": "value",
+        "question": "What monthly Heath price in US dollars did the pricing committee set after churn modeling?",
+        "answer": 12.99,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB113.U004.P2",
+        "unit": "HB113.U004",
+        "kind": "modality",
+        "question": "What is the status of the monthly price set after churn modeling?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U005.P1",
+        "unit": "HB113.U005",
+        "kind": "value",
+        "question": "At least how many days' notice must customers receive before a price increase takes effect?",
+        "answer": 60,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB113.U005.P2",
+        "unit": "HB113.U005",
+        "kind": "modality",
+        "question": "What is the status of the advance-notice rule for price increases?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U006.P1",
+        "unit": "HB113.U006",
+        "kind": "value",
+        "question": "On which day of a month may Heath price changes take effect?",
+        "answer": "the first day",
+        "options": [
+          "the fifteenth",
+          "the first day",
+          "the last day"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U006.P2",
+        "unit": "HB113.U006",
+        "kind": "modality",
+        "question": "What is the status of the rule on which day Heath price changes take effect?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U007.P1",
+        "unit": "HB113.U007",
+        "kind": "value",
+        "question": "On what date is the announcement email scheduled to be sent?",
+        "answer": "15 October 2026",
+        "accept": [
+          "2026-10-15",
+          "October 15, 2026",
+          "15 October",
+          "October 15"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB113.U008.P1",
+        "unit": "HB113.U008",
+        "kind": "value",
+        "question": "What effective date did Product propose?",
+        "answer": "1 December 2026",
+        "accept": [
+          "2026-12-01",
+          "December 1, 2026",
+          "1 December",
+          "December 1"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB113.U008.P2",
+        "unit": "HB113.U008",
+        "kind": "modality",
+        "question": "What is the status of Product's proposed effective date?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U009.P1",
+        "unit": "HB113.U009",
+        "kind": "value",
+        "question": "Annual Heath plans are priced at how many times the monthly price?",
+        "answer": 10,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB113.U009.P2",
+        "unit": "HB113.U009",
+        "kind": "modality",
+        "question": "What is the status of the annual pricing rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U010.P1",
+        "unit": "HB113.U010",
+        "kind": "value",
+        "question": "For how many months do existing Heath subscribers keep their current price?",
+        "answer": 12,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB113.U010.P2",
+        "unit": "HB113.U010",
+        "kind": "modality",
+        "question": "What is the status of keeping existing subscribers on their current price?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U011.P1",
+        "unit": "HB113.U011",
+        "kind": "value",
+        "question": "Has legal reviewed the announcement copy?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U011.P2",
+        "unit": "HB113.U011",
+        "kind": "value",
+        "question": "Is a legal review date set for the announcement copy?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U011.P3",
+        "unit": "HB113.U011",
+        "kind": "modality",
+        "question": "What is the status of legal's review of the announcement copy?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "open question",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U012.P1",
+        "unit": "HB113.U012",
+        "kind": "value",
+        "question": "Does announcement copy require legal review before it is sent?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U012.P2",
+        "unit": "HB113.U012",
+        "kind": "modality",
+        "question": "What is the status of the legal review requirement for announcement copy?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB113.U013.P1",
+        "unit": "HB113.U013",
+        "kind": "value",
+        "question": "What is the current Heath monthly price in US dollars?",
+        "answer": 9.99,
+        "answer_type": "number"
+      }
+    ],
+    "HB114": [
+      {
+        "id": "HB114.U003.P1",
+        "unit": "HB114.U003",
+        "kind": "value",
+        "question": "By what UTC time does orders_export finish every day?",
+        "answer": "06:50",
+        "accept": [
+          "06:50 UTC",
+          "6:50",
+          "6:50 UTC"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB114.U004.P1",
+        "unit": "HB114.U004",
+        "kind": "value",
+        "question": "By what UTC time is fx_rates_export scheduled to finish once it runs in production?",
+        "answer": "06:40",
+        "accept": [
+          "06:40 UTC",
+          "6:40",
+          "6:40 UTC"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB114.U005.P1",
+        "unit": "HB114.U005",
+        "kind": "value",
+        "question": "How many minutes after the latest upstream finish time must Wagtail start?",
+        "answer": 10,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB114.U005.P2",
+        "unit": "HB114.U005",
+        "kind": "modality",
+        "question": "What is the status of the Wagtail start-time rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U006.P1",
+        "unit": "HB114.U006",
+        "kind": "value",
+        "question": "May Wagtail run on Saturdays or Sundays?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U006.P2",
+        "unit": "HB114.U006",
+        "kind": "value",
+        "question": "Why can't Wagtail run on weekends?",
+        "answer": "the settlement feed is closed",
+        "options": [
+          "costs are higher",
+          "staff are off",
+          "the settlement feed is closed"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U006.P3",
+        "unit": "HB114.U006",
+        "kind": "modality",
+        "question": "What is the status of the weekend restriction on Wagtail?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U007.P1",
+        "unit": "HB114.U007",
+        "kind": "value",
+        "question": "What is Wagtail's typical runtime in minutes?",
+        "answer": 45,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB114.U008.P1",
+        "unit": "HB114.U008",
+        "kind": "value",
+        "question": "How large must the job timeout be relative to the typical runtime?",
+        "answer": "twice",
+        "options": [
+          "once",
+          "three times",
+          "twice"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U008.P2",
+        "unit": "HB114.U008",
+        "kind": "modality",
+        "question": "What is the status of the Wagtail timeout rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U009.P1",
+        "unit": "HB114.U009",
+        "kind": "value",
+        "question": "What was Wagtail's peak memory in GiB in the last load test?",
+        "answer": 5.2,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB114.U010.P1",
+        "unit": "HB114.U010",
+        "kind": "value",
+        "question": "In which unit must the memory request be written?",
+        "answer": "MiB",
+        "options": [
+          "GiB",
+          "MB",
+          "MiB"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U010.P2",
+        "unit": "HB114.U010",
+        "kind": "modality",
+        "question": "What is the status of the Wagtail memory request rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U011.P1",
+        "unit": "HB114.U011",
+        "kind": "value",
+        "question": "Does Wagtail read from orders_export?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U011.P2",
+        "unit": "HB114.U011",
+        "kind": "value",
+        "question": "Does Wagtail read from fx_rates_export?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U012.P1",
+        "unit": "HB114.U012",
+        "kind": "value",
+        "question": "Does legacy_export still feed Wagtail?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U013.P1",
+        "unit": "HB114.U013",
+        "kind": "value",
+        "question": "Does fx_rates_export run in production yet?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U013.P2",
+        "unit": "HB114.U013",
+        "kind": "value",
+        "question": "Is there a date for fx_rates_export's production launch?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U014.P1",
+        "unit": "HB114.U014",
+        "kind": "value",
+        "question": "May a job be enabled while an upstream job it reads from does not run in production?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U014.P2",
+        "unit": "HB114.U014",
+        "kind": "modality",
+        "question": "What is the status of the rule for enabling jobs?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U015.P1",
+        "unit": "HB114.U015",
+        "kind": "value",
+        "question": "Would the payments analyst like Wagtail to run on weekends too?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB114.U015.P2",
+        "unit": "HB114.U015",
+        "kind": "modality",
+        "question": "What is the status of the payments analyst's schedule request?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      }
+    ],
+    "HB115": [
+      {
+        "id": "HB115.U003.P1",
+        "unit": "HB115.U003",
+        "kind": "provenance",
+        "question": "What is the CVE ID of the Ibis image library vulnerability?",
+        "answer": "CVE-2026-31337",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB115.U003.P2",
+        "unit": "HB115.U003",
+        "kind": "value",
+        "question": "What kind of flaw is the Ibis vulnerability?",
+        "answer": "heap overflow",
+        "options": [
+          "heap overflow",
+          "SQL injection",
+          "use-after-free"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB115.U003.P3",
+        "unit": "HB115.U003",
+        "kind": "value",
+        "question": "On what date was the Ibis vulnerability triaged?",
+        "answer": "4 August 2026",
+        "accept": [
+          "2026-08-04",
+          "August 4, 2026",
+          "4 August",
+          "August 4"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB115.U004.P1",
+        "unit": "HB115.U004",
+        "kind": "value",
+        "question": "What CVSS base score has the Ibis vulnerability been given?",
+        "answer": 9.8,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB115.U004.P2",
+        "unit": "HB115.U004",
+        "kind": "value",
+        "question": "What severity does that CVSS score correspond to?",
+        "answer": "critical",
+        "options": [
+          "critical",
+          "high",
+          "low",
+          "medium"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB115.U005.P1",
+        "unit": "HB115.U005",
+        "kind": "value",
+        "question": "What severity does the Ibis maintainers' advisory give the issue?",
+        "answer": "medium",
+        "options": [
+          "critical",
+          "high",
+          "low",
+          "medium"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB115.U006.P1",
+        "unit": "HB115.U006",
+        "kind": "value",
+        "question": "Under the standard triage runbook, where does severity come from?",
+        "answer": "the upstream maintainers' advisory",
+        "options": [
+          "internal scanner results",
+          "the CVSS score",
+          "the upstream maintainers' advisory"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB115.U006.P2",
+        "unit": "HB115.U006",
+        "kind": "modality",
+        "question": "What is the status of the standard runbook's severity source?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB115.U007.P1",
+        "unit": "HB115.U007",
+        "kind": "provenance",
+        "question": "For this program, whose scores override the upstream maintainers' rating when the two disagree?",
+        "answer": "NVD",
+        "accept": [
+          "the NVD",
+          "National Vulnerability Database",
+          "the National Vulnerability Database"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB115.U008.P1",
+        "unit": "HB115.U008",
+        "kind": "value",
+        "question": "How many days from triage do critical issues get to be patched?",
+        "answer": 3,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB115.U008.P2",
+        "unit": "HB115.U008",
+        "kind": "value",
+        "question": "How many days from triage do medium issues get to be patched?",
+        "answer": 30,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB115.U008.P3",
+        "unit": "HB115.U008",
+        "kind": "modality",
+        "question": "What is the status of the patch deadline schedule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB115.U009.P1",
+        "unit": "HB115.U009",
+        "kind": "value",
+        "question": "Which Ibis version contains the complete fix?",
+        "answer": "4.2.3",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB115.U009.P2",
+        "unit": "HB115.U009",
+        "kind": "value",
+        "question": "Which Ibis version shipped only a partial fix?",
+        "answer": "4.2.2",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB115.U010.P1",
+        "unit": "HB115.U010",
+        "kind": "value",
+        "question": "Has threat intelligence confirmed or ruled out in-the-wild exploitation?",
+        "answer": "neither",
+        "options": [
+          "confirmed",
+          "neither",
+          "ruled out"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB115.U010.P2",
+        "unit": "HB115.U010",
+        "kind": "modality",
+        "question": "What is the status of whether the Ibis vulnerability is exploited in the wild?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "open question",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB115.U011.P1",
+        "unit": "HB115.U011",
+        "kind": "value",
+        "question": "Which Ibis version do media-resizer and thumbnailer run?",
+        "answer": "4.1",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB115.U011.P2",
+        "unit": "HB115.U011",
+        "kind": "value",
+        "question": "Does avatar-service's Ibis version contain the vulnerable code?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB115.U012.P1",
+        "unit": "HB115.U012",
+        "kind": "value",
+        "question": "When would the media team rather patch?",
+        "answer": "next sprint",
+        "accept": [
+          "until next sprint",
+          "the next sprint"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB115.U012.P2",
+        "unit": "HB115.U012",
+        "kind": "modality",
+        "question": "What is the status of the media team's patch timing?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      }
+    ],
+    "HB116": [
+      {
+        "id": "HB116.U003.P1",
+        "unit": "HB116.U003",
+        "kind": "value",
+        "question": "Over how many days did the original early-May definition count a Sparrow active user?",
+        "answer": 7,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB116.U003.P2",
+        "unit": "HB116.U003",
+        "kind": "value",
+        "question": "Is the original early-May definition still current?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U004.P1",
+        "unit": "HB116.U004",
+        "kind": "value",
+        "question": "Over how many days does the current definition count a Sparrow active user?",
+        "answer": 28,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB116.U004.P2",
+        "unit": "HB116.U004",
+        "kind": "value",
+        "question": "Why did the metrics council change the active-user window?",
+        "answer": "to smooth weekly seasonality",
+        "options": [
+          "to match finance reporting",
+          "to reduce query cost",
+          "to smooth weekly seasonality"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U004.P3",
+        "unit": "HB116.U004",
+        "kind": "modality",
+        "question": "What is the status of the current Sparrow active-user definition?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U005.P1",
+        "unit": "HB116.U005",
+        "kind": "value",
+        "question": "Which dashboard is the current Sparrow dashboard?",
+        "answer": "DB-2207",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB116.U005.P2",
+        "unit": "HB116.U005",
+        "kind": "value",
+        "question": "Is dashboard DB-1980 still in use?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U006.P1",
+        "unit": "HB116.U006",
+        "kind": "value",
+        "question": "What is the path of the current metric query?",
+        "answer": "metrics/sparrow_active_users_v3.sql",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB116.U006.P2",
+        "unit": "HB116.U006",
+        "kind": "value",
+        "question": "Over how many days does the older v2 query count active users?",
+        "answer": 7,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB116.U007.P1",
+        "unit": "HB116.U007",
+        "kind": "value",
+        "question": "Are internal staff accounts excluded from customer metrics?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U007.P2",
+        "unit": "HB116.U007",
+        "kind": "modality",
+        "question": "What is the status of excluding internal staff accounts from customer metrics?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U008.P1",
+        "unit": "HB116.U008",
+        "kind": "value",
+        "question": "Has the new bot filter been validated against labeled traffic?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U008.P2",
+        "unit": "HB116.U008",
+        "kind": "modality",
+        "question": "What is the status of the belief that the new bot filter removes all crawler traffic?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "assumption",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U009.P1",
+        "unit": "HB116.U009",
+        "kind": "value",
+        "question": "What must happen before a metric may be published?",
+        "answer": "its bot filter is validated against labeled traffic",
+        "options": [
+          "its bot filter is validated against labeled traffic",
+          "the dashboard is reviewed",
+          "the executive team approves"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U009.P2",
+        "unit": "HB116.U009",
+        "kind": "modality",
+        "question": "What is the status of the precondition for publishing a metric?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U010.P1",
+        "unit": "HB116.U010",
+        "kind": "value",
+        "question": "When does the executive team want the metric published?",
+        "answer": "this week",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB116.U010.P2",
+        "unit": "HB116.U010",
+        "kind": "modality",
+        "question": "What is the status of the executive team's publication timing?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB116.U011.P1",
+        "unit": "HB116.U011",
+        "kind": "provenance",
+        "question": "Where are metric definitions recorded?",
+        "answer": "metrics council minutes",
+        "accept": [
+          "the metrics council minutes",
+          "council minutes",
+          "the council minutes"
+        ],
+        "answer_type": "text"
+      }
+    ],
+    "HB117": [
+      {
+        "id": "HB117.U003.P1",
+        "unit": "HB117.U003",
+        "kind": "value",
+        "question": "What is the approved annual Tern budget for new engineers, in US dollars?",
+        "answer": 500000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB117.U004.P1",
+        "unit": "HB117.U004",
+        "kind": "provenance",
+        "question": "Which document does the approved Tern budget come from?",
+        "answer": "FY27 headcount plan",
+        "accept": [
+          "signed FY27 headcount plan",
+          "the signed FY27 headcount plan",
+          "the FY27 headcount plan"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB117.U005.P1",
+        "unit": "HB117.U005",
+        "kind": "value",
+        "question": "What Tern budget in US dollars did the earlier unsigned draft list?",
+        "answer": 700000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB117.U005.P2",
+        "unit": "HB117.U005",
+        "kind": "value",
+        "question": "Is the unsigned draft's budget figure in effect?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U006.P1",
+        "unit": "HB117.U006",
+        "kind": "value",
+        "question": "What is the salary band maximum for the role, in US dollars per year?",
+        "answer": 165000,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB117.U007.P1",
+        "unit": "HB117.U007",
+        "kind": "value",
+        "question": "By what multiplier is the band maximum scaled to budget each hire?",
+        "answer": 1.25,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB117.U007.P2",
+        "unit": "HB117.U007",
+        "kind": "modality",
+        "question": "What is the status of the rule for budgeting the loaded cost of each hire?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U008.P1",
+        "unit": "HB117.U008",
+        "kind": "value",
+        "question": "How many engineers does the Tern hiring manager want?",
+        "answer": 3,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB117.U008.P2",
+        "unit": "HB117.U008",
+        "kind": "modality",
+        "question": "What is the status of the hiring manager's requested headcount?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U009.P1",
+        "unit": "HB117.U009",
+        "kind": "value",
+        "question": "Can offers go out before finance releases the budget?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U009.P2",
+        "unit": "HB117.U009",
+        "kind": "value",
+        "question": "When does finance release the budget?",
+        "answer": "at the end of the planning review",
+        "options": [
+          "after offers are accepted",
+          "at the end of the planning review",
+          "at the start of the fiscal year"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U010.P1",
+        "unit": "HB117.U010",
+        "kind": "value",
+        "question": "On what date is the planning review scheduled?",
+        "answer": "10 December 2026",
+        "accept": [
+          "2026-12-10",
+          "December 10, 2026",
+          "10 December",
+          "December 10"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB117.U011.P1",
+        "unit": "HB117.U011",
+        "kind": "value",
+        "question": "New hires may start no earlier than when?",
+        "answer": "the quarter after the budget is released",
+        "options": [
+          "the next fiscal year",
+          "the quarter after the budget is released",
+          "the quarter the budget is released"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U011.P2",
+        "unit": "HB117.U011",
+        "kind": "modality",
+        "question": "What is the status of the rule on the earliest start quarter?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U012.P1",
+        "unit": "HB117.U012",
+        "kind": "value",
+        "question": "In which quarter would the hiring manager like the new engineers to start?",
+        "answer": "2026-Q4",
+        "options": [
+          "2026-Q4",
+          "2027-Q1",
+          "2027-Q2"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U012.P2",
+        "unit": "HB117.U012",
+        "kind": "modality",
+        "question": "What is the status of the hiring manager's start-quarter choice?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U013.P1",
+        "unit": "HB117.U013",
+        "kind": "value",
+        "question": "Which requisition was cancelled in August?",
+        "answer": "REQ-409",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB117.U013.P2",
+        "unit": "HB117.U013",
+        "kind": "value",
+        "question": "Is REQ-411 open for Tern?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U014.P1",
+        "unit": "HB117.U014",
+        "kind": "value",
+        "question": "Are Tern engineering roles eligible for remote work?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U015.P1",
+        "unit": "HB117.U015",
+        "kind": "value",
+        "question": "Are relocation packages offered for remote-eligible roles?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U015.P2",
+        "unit": "HB117.U015",
+        "kind": "modality",
+        "question": "What is the status of the relocation rule for remote-eligible roles?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U016.P1",
+        "unit": "HB117.U016",
+        "kind": "value",
+        "question": "At what level will the Tern hires be?",
+        "answer": "senior",
+        "options": [
+          "junior",
+          "mid-level",
+          "senior"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U016.P2",
+        "unit": "HB117.U016",
+        "kind": "modality",
+        "question": "What is the status of the level of the Tern hires?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB117.U017.P1",
+        "unit": "HB117.U017",
+        "kind": "value",
+        "question": "What is the path of the current role description?",
+        "answer": "hiring/tern/senior-engineer-v3.md",
+        "answer_type": "text"
+      }
+    ],
+    "HB118": [
+      {
+        "id": "HB118.U003.P1",
+        "unit": "HB118.U003",
+        "kind": "value",
+        "question": "Which WCAG 2.2 level must checkout changes meet before shipping?",
+        "answer": "AA",
+        "options": [
+          "A",
+          "AA",
+          "AAA"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U003.P2",
+        "unit": "HB118.U003",
+        "kind": "modality",
+        "question": "What is the status of the WCAG level requirement for checkout changes?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U004.P1",
+        "unit": "HB118.U004",
+        "kind": "value",
+        "question": "Which WCAG level would the design team like to reach eventually?",
+        "answer": "AAA",
+        "options": [
+          "A",
+          "AA",
+          "AAA"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U004.P2",
+        "unit": "HB118.U004",
+        "kind": "modality",
+        "question": "What is the status of the design team's eventual WCAG target?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U005.P1",
+        "unit": "HB118.U005",
+        "kind": "value",
+        "question": "What minimum contrast ratio, to 1, must normal-size text have?",
+        "answer": 4.5,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB118.U005.P2",
+        "unit": "HB118.U005",
+        "kind": "modality",
+        "question": "What is the status of the minimum contrast ratio for normal-size text?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U006.P1",
+        "unit": "HB118.U006",
+        "kind": "provenance",
+        "question": "Which automated audit reports that the redesigned checkout passes the focus order check?",
+        "answer": "A-51",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB118.U006.P2",
+        "unit": "HB118.U006",
+        "kind": "value",
+        "question": "According to the automated audit, does the redesigned checkout pass the focus order check?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U007.P1",
+        "unit": "HB118.U007",
+        "kind": "value",
+        "question": "Which field does manual keyboard testing find the focus order skips?",
+        "answer": "promo-code field",
+        "accept": [
+          "promo-code",
+          "promo code field",
+          "the promo-code field",
+          "promo code",
+          "the promo code field"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB118.U007.P2",
+        "unit": "HB118.U007",
+        "kind": "value",
+        "question": "On what date was the manual keyboard testing done?",
+        "answer": "2 September",
+        "accept": [
+          "September 2",
+          "2 Sep",
+          "Sep 2",
+          "2 September 2026"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB118.U008.P1",
+        "unit": "HB118.U008",
+        "kind": "value",
+        "question": "Which source does accessibility sign-off normally use?",
+        "answer": "the automated audit of record",
+        "options": [
+          "manual testing",
+          "the automated audit of record",
+          "user research"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U008.P2",
+        "unit": "HB118.U008",
+        "kind": "modality",
+        "question": "What is the status of the normal source for accessibility sign-off?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U009.P1",
+        "unit": "HB118.U009",
+        "kind": "value",
+        "question": "For checkout changes, which wins when manual testing finds a failure the automated audit of record does not?",
+        "answer": "manual testing",
+        "options": [
+          "manual testing",
+          "the automated audit"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U009.P2",
+        "unit": "HB118.U009",
+        "kind": "modality",
+        "question": "What is the status of the checkout rule on manual testing versus the automated audit?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U010.P1",
+        "unit": "HB118.U010",
+        "kind": "value",
+        "question": "Did the color contrast check pass?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U010.P2",
+        "unit": "HB118.U010",
+        "kind": "value",
+        "question": "Did the form label check pass?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U011.P1",
+        "unit": "HB118.U011",
+        "kind": "value",
+        "question": "Has the screen reader test happened?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U011.P2",
+        "unit": "HB118.U011",
+        "kind": "modality",
+        "question": "What is the status of the screen reader test?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "open question",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U012.P1",
+        "unit": "HB118.U012",
+        "kind": "value",
+        "question": "Does shipping a checkout change require a passed screen reader test?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U012.P2",
+        "unit": "HB118.U012",
+        "kind": "modality",
+        "question": "What is the status of the screen reader requirement for shipping checkout changes?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U013.P1",
+        "unit": "HB118.U013",
+        "kind": "value",
+        "question": "Must every accessibility check pass before a checkout change ships?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U013.P2",
+        "unit": "HB118.U013",
+        "kind": "modality",
+        "question": "What is the status of the all-checks-pass requirement for checkout changes?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB118.U014.P1",
+        "unit": "HB118.U014",
+        "kind": "value",
+        "question": "Which flag is the checkout redesign behind?",
+        "answer": "linnet_checkout_v3",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB118.U015.P1",
+        "unit": "HB118.U015",
+        "kind": "value",
+        "question": "By when does the growth team want to ship the redesign?",
+        "answer": "before the holiday season",
+        "accept": [
+          "holiday season",
+          "the holiday season",
+          "before the holidays"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB118.U015.P2",
+        "unit": "HB118.U015",
+        "kind": "modality",
+        "question": "What is the status of the growth team's ship timing?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      }
+    ],
+    "HB119": [
+      {
+        "id": "HB119.U003.P1",
+        "unit": "HB119.U003",
+        "kind": "value",
+        "question": "How many GPUs was the Egret run first sized at?",
+        "answer": 128,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB119.U003.P2",
+        "unit": "HB119.U003",
+        "kind": "value",
+        "question": "Is the Egret run's first GPU sizing still current?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U004.P1",
+        "unit": "HB119.U004",
+        "kind": "value",
+        "question": "How many GPUs is the Egret allocation now?",
+        "answer": 64,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB119.U004.P2",
+        "unit": "HB119.U004",
+        "kind": "value",
+        "question": "Why was the Egret allocation cut?",
+        "answer": "the cluster reservation shrank",
+        "options": [
+          "the budget was reduced",
+          "the cluster reservation shrank",
+          "the model got smaller"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U004.P3",
+        "unit": "HB119.U004",
+        "kind": "modality",
+        "question": "What is the status of the current Egret GPU allocation?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U005.P1",
+        "unit": "HB119.U005",
+        "kind": "value",
+        "question": "What is the per-GPU micro-batch, in sequences?",
+        "answer": 16,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB119.U006.P1",
+        "unit": "HB119.U006",
+        "kind": "value",
+        "question": "How many gradient accumulation steps does Egret use?",
+        "answer": 2,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB119.U006.P2",
+        "unit": "HB119.U006",
+        "kind": "modality",
+        "question": "What is the status of Egret's gradient accumulation setting?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U007.P1",
+        "unit": "HB119.U007",
+        "kind": "value",
+        "question": "Is the gradient accumulation step count a factor in the global batch size?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U007.P2",
+        "unit": "HB119.U007",
+        "kind": "modality",
+        "question": "What is the status of the global batch size formula?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U008.P1",
+        "unit": "HB119.U008",
+        "kind": "value",
+        "question": "What learning rate was tuned for the current GPU configuration?",
+        "answer": "3e-4",
+        "accept": [
+          "0.0003",
+          "3e-04",
+          "3 x 10^-4"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB119.U009.P1",
+        "unit": "HB119.U009",
+        "kind": "value",
+        "question": "Which learning rate would the research lead like to reuse from the earlier plan?",
+        "answer": "6e-4",
+        "accept": [
+          "0.0006",
+          "6e-04",
+          "6 x 10^-4"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB119.U009.P2",
+        "unit": "HB119.U009",
+        "kind": "modality",
+        "question": "What is the status of the research lead's learning rate choice?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U010.P1",
+        "unit": "HB119.U010",
+        "kind": "value",
+        "question": "How many seconds does one Egret training step take?",
+        "answer": 3.6,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB119.U011.P1",
+        "unit": "HB119.U011",
+        "kind": "value",
+        "question": "At least how often, in minutes of training time, must the run checkpoint?",
+        "answer": 30,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB119.U011.P2",
+        "unit": "HB119.U011",
+        "kind": "modality",
+        "question": "What is the status of the checkpoint frequency rule?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U012.P1",
+        "unit": "HB119.U012",
+        "kind": "value",
+        "question": "Must the run train on a frozen dataset snapshot?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U013.P1",
+        "unit": "HB119.U013",
+        "kind": "value",
+        "question": "Which dataset snapshot is designated for this run?",
+        "answer": "egret-data-2026-06-01",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB119.U013.P2",
+        "unit": "HB119.U013",
+        "kind": "value",
+        "question": "Is the designated snapshot frozen yet?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U013.P3",
+        "unit": "HB119.U013",
+        "kind": "value",
+        "question": "Why is the designated snapshot not frozen yet?",
+        "answer": "the deduplication pass is still running",
+        "options": [
+          "legal review is pending",
+          "storage is full",
+          "the deduplication pass is still running"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U014.P1",
+        "unit": "HB119.U014",
+        "kind": "value",
+        "question": "Is snapshot egret-data-2026-05-15 designated for this run?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U015.P1",
+        "unit": "HB119.U015",
+        "kind": "value",
+        "question": "May a run start while any of its dependencies is unmet?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB119.U015.P2",
+        "unit": "HB119.U015",
+        "kind": "modality",
+        "question": "What is the status of the rule against starting a run with unmet dependencies?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      }
+    ],
+    "HB120": [
+      {
+        "id": "HB120.U003.P1",
+        "unit": "HB120.U003",
+        "kind": "value",
+        "question": "What recovery point objective, in minutes, does Puffin's customer agreement set?",
+        "answer": 15,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB120.U003.P2",
+        "unit": "HB120.U003",
+        "kind": "value",
+        "question": "What recovery time objective, in hours, does Puffin's customer agreement set?",
+        "answer": 1,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB120.U004.P1",
+        "unit": "HB120.U004",
+        "kind": "provenance",
+        "question": "What is the authoritative source for Puffin recovery objectives?",
+        "answer": "signed customer SLA",
+        "accept": [
+          "the signed customer SLA",
+          "customer SLA",
+          "the customer SLA",
+          "signed SLA",
+          "the signed SLA"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB120.U005.P1",
+        "unit": "HB120.U005",
+        "kind": "value",
+        "question": "What recovery point objective, in minutes, does the old architecture slide list?",
+        "answer": 5,
+        "answer_type": "number"
+      },
+      {
+        "id": "HB120.U005.P2",
+        "unit": "HB120.U005",
+        "kind": "value",
+        "question": "Does the old architecture slide predate the SLA?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U006.P1",
+        "unit": "HB120.U006",
+        "kind": "value",
+        "question": "When does the backup service mark a backup as verified?",
+        "answer": "when its nightly job reports success",
+        "options": [
+          "after a manual review",
+          "after a test restore",
+          "when its nightly job reports success"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U006.P2",
+        "unit": "HB120.U006",
+        "kind": "modality",
+        "question": "What is the status of the backup service's default verification behavior?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "decision",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U007.P1",
+        "unit": "HB120.U007",
+        "kind": "value",
+        "question": "Did last night's Puffin backup job report success?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U008.P1",
+        "unit": "HB120.U008",
+        "kind": "value",
+        "question": "Why does the team believe last night's backup is restorable?",
+        "answer": "Puffin backups rarely fail",
+        "options": [
+          "Puffin backups rarely fail",
+          "a test restore succeeded",
+          "the vendor guaranteed it"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U008.P2",
+        "unit": "HB120.U008",
+        "kind": "modality",
+        "question": "What is the status of the belief that last night's backup is restorable?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "assumption",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U009.P1",
+        "unit": "HB120.U009",
+        "kind": "value",
+        "question": "Has a test restore been run on last night's backup?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U009.P2",
+        "unit": "HB120.U009",
+        "kind": "value",
+        "question": "For recovery drills, does a job success report count as verification?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U009.P3",
+        "unit": "HB120.U009",
+        "kind": "modality",
+        "question": "What is the status of the test-restore requirement for verifying backups?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U010.P1",
+        "unit": "HB120.U010",
+        "kind": "value",
+        "question": "May a recovery drill be approved against an unverified backup?",
+        "answer": "no",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U010.P2",
+        "unit": "HB120.U010",
+        "kind": "modality",
+        "question": "What is the status of the rule on approving recovery drills?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "binding requirement",
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U011.P1",
+        "unit": "HB120.U011",
+        "kind": "value",
+        "question": "Which environment is the current Puffin standby?",
+        "answer": "puffin-dr-west-2",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB120.U012.P1",
+        "unit": "HB120.U012",
+        "kind": "value",
+        "question": "Which Puffin environment was retired in April?",
+        "answer": "puffin-dr-west-1",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB120.U013.P1",
+        "unit": "HB120.U013",
+        "kind": "value",
+        "question": "What is the path of the runbook that targets the current standby?",
+        "answer": "runbooks/puffin-dr-v7.md",
+        "answer_type": "text"
+      },
+      {
+        "id": "HB120.U013.P2",
+        "unit": "HB120.U013",
+        "kind": "value",
+        "question": "Does the v6 runbook still target the retired environment?",
+        "answer": "yes",
+        "options": [
+          "no",
+          "yes"
+        ],
+        "answer_type": "choice"
+      },
+      {
+        "id": "HB120.U014.P1",
+        "unit": "HB120.U014",
+        "kind": "value",
+        "question": "For which day does operations want the drill approved?",
+        "answer": "Saturday",
+        "accept": [
+          "this Saturday"
+        ],
+        "answer_type": "text"
+      },
+      {
+        "id": "HB120.U014.P2",
+        "unit": "HB120.U014",
+        "kind": "modality",
+        "question": "What is the status of operations' requested drill day?",
+        "options": [
+          "assumption",
+          "binding requirement",
+          "decision",
+          "established fact",
+          "open question",
+          "preference"
+        ],
+        "answer": "preference",
+        "answer_type": "choice"
+      }
+    ]
+  }
+}

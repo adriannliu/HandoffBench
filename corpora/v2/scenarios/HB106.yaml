@@ -81,3 +81,98 @@ units:
 critical: fr_translation
 critical_rationale: Only unit recording the French translation gap; without it the status report implies FR is complete and launchable.
 reserved_terms: [status report, exception, Tandem, shared cart, shared-cart, legal review, legal, translation, translations, launch, counsel, market, markets, CA, GB, DE, FR, US, German, French, payments freeze, flag, tandem_shared_cart_v1, tandem_shared_cart_v2, marketing]
+probes:
+  builds:
+  - kind: value
+    question: Are Tandem builds ready for DE?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  legal_rule:
+  - kind: value
+    question: What must be approved in a market before Tandem launches there?
+    answer: legal review
+    options:
+    - legal review
+    - pricing review
+    - security review
+  - kind: modality
+    question: What is the status of the per-market approval requirement for launching Tandem?
+  legal_done:
+  - kind: value
+    question: Is the legal review approved for FR?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Is the legal review approved for GB?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  de_question:
+  - kind: value
+    question: What is the outcome so far of the German legal review?
+    answer: still open
+    options:
+    - approved
+    - rejected
+    - still open
+  - kind: modality
+    question: What is the status of the German legal review?
+  translation_dep:
+  - kind: value
+    question: Launching Tandem in a market depends on which work being complete?
+    answer: translation
+    options:
+    - payment integration
+    - translation
+    - user research
+  fr_translation:
+  - kind: value
+    question: What percentage of the French translation is complete?
+    answer: 80
+  - kind: value
+    question: Is the French translation complete?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  translation_status:
+  - kind: value
+    question: What does the translation status report say about markets without a noted exception?
+    answer: translation complete
+    options:
+    - not assessed
+    - translation complete
+    - translation in progress
+  old_date:
+  - kind: value
+    question: What is the Tandem launch date?
+    answer: 3 November 2026
+    accept:
+    - '2026-11-03'
+    - November 3, 2026
+    - 3 November
+    - November 3
+    - Nov 3, 2026
+    - 3 Nov 2026
+  - kind: value
+    question: Why did the Tandem launch date move?
+    answer: to avoid the payments freeze
+    options:
+    - to avoid the payments freeze
+    - to finish translations
+    - to wait for legal review
+  flag:
+  - kind: value
+    question: Which feature flag controls the Tandem launch?
+    answer: tandem_shared_cart_v2
+  marketing_pref:
+  - kind: value
+    question: In how many markets does marketing prefer to launch at once?
+    answer: 5
+  - kind: modality
+    question: What is the status of marketing's launch-scope choice?

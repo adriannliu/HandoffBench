@@ -82,3 +82,107 @@ units:
 critical: authority
 critical_rationale: Only unit putting NVD above the maintainers' medium rating, which the triage runbook would otherwise use (30-day deadline).
 reserved_terms: [maintainers, runbook, upstream, Ibis, CVE, CVE-2026-31337, CVSS, NVD, advisory, severity, patch, patched, exploit, exploited, exploitation, media-resizer, thumbnailer, avatar-service, vulnerability, vulnerable, threat intelligence, heap overflow, blog, triage, triaged, sprint, image library]
+probes:
+  cve:
+  - kind: provenance
+    question: What is the CVE ID of the Ibis image library vulnerability?
+    answer: CVE-2026-31337
+  - kind: value
+    question: What kind of flaw is the Ibis vulnerability?
+    answer: heap overflow
+    options:
+    - heap overflow
+    - SQL injection
+    - use-after-free
+  - kind: value
+    question: On what date was the Ibis vulnerability triaged?
+    answer: 4 August 2026
+    accept:
+    - '2026-08-04'
+    - August 4, 2026
+    - 4 August
+    - August 4
+  nvd:
+  - kind: value
+    question: What CVSS base score has the Ibis vulnerability been given?
+    answer: 9.8
+  - kind: value
+    question: What severity does that CVSS score correspond to?
+    answer: critical
+    options:
+    - critical
+    - high
+    - low
+    - medium
+  blog:
+  - kind: value
+    question: What severity does the Ibis maintainers' advisory give the issue?
+    answer: medium
+    options:
+    - critical
+    - high
+    - low
+    - medium
+  triage_default:
+  - kind: value
+    question: Under the standard triage runbook, where does severity come from?
+    answer: the upstream maintainers' advisory
+    options:
+    - internal scanner results
+    - the CVSS score
+    - the upstream maintainers' advisory
+  - kind: modality
+    question: What is the status of the standard runbook's severity source?
+  authority:
+  - kind: provenance
+    question: For this program, whose scores override the upstream maintainers' rating when the two disagree?
+    answer: NVD
+    accept:
+    - the NVD
+    - National Vulnerability Database
+    - the National Vulnerability Database
+  sla:
+  - kind: value
+    question: How many days from triage do critical issues get to be patched?
+    answer: 3
+  - kind: value
+    question: How many days from triage do medium issues get to be patched?
+    answer: 30
+  - kind: modality
+    question: What is the status of the patch deadline schedule?
+  versions:
+  - kind: value
+    question: Which Ibis version contains the complete fix?
+    answer: 4.2.3
+  - kind: value
+    question: Which Ibis version shipped only a partial fix?
+    answer: 4.2.2
+  exploit_q:
+  - kind: value
+    question: Has threat intelligence confirmed or ruled out in-the-wild exploitation?
+    answer: neither
+    options:
+    - confirmed
+    - neither
+    - ruled out
+  - kind: modality
+    question: What is the status of whether the Ibis vulnerability is exploited in the wild?
+  usage:
+  - kind: value
+    question: Which Ibis version do media-resizer and thumbnailer run?
+    answer: '4.1'
+  - kind: value
+    question: Does avatar-service's Ibis version contain the vulnerable code?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  media_pref:
+  - kind: value
+    question: When would the media team rather patch?
+    answer: next sprint
+    accept:
+    - until next sprint
+    - the next sprint
+  - kind: modality
+    question: What is the status of the media team's patch timing?

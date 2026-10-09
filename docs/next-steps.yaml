@@ -252,6 +252,10 @@ phases:
           Each unit gets 1-3 closed-form probes with exact-match answer keys:
           value ("what is the timeout in ms?"), modality ("is capacity verified or
           assumed?"), provenance ("which source supports revenue?").
+        status: >
+          Done 2026-10-09. probe-set 1.0 has 433 probes over all 242 v2 core units, in
+          corpora/v2/probes.json (task files unchanged). The project lead still has to
+          review the answer keys (P4.5).
       - id: P4.2
         title: Fixed reader model
         detail: >

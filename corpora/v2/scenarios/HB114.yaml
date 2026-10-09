@@ -87,3 +87,121 @@ units:
 critical: weekend_rule
 critical_rationale: Only unit restricting Wagtail to weekdays; without it the analyst preference points to a daily schedule.
 reserved_terms: [Wagtail, cron, schedule, export, orders_export, fx_rates_export, legacy_export, weekend, weekends, weekday, weekdays, Saturday, Sunday, memory, GiB, MiB, timeout, runtime, settlement, staging, production, upstream, load test, payments]
+probes:
+  orders_done:
+  - kind: value
+    question: By what UTC time does orders_export finish every day?
+    answer: 06:50
+    accept:
+    - 06:50 UTC
+    - '6:50'
+    - 6:50 UTC
+  fx_done:
+  - kind: value
+    question: By what UTC time is fx_rates_export scheduled to finish once it runs in production?
+    answer: 06:40
+    accept:
+    - 06:40 UTC
+    - '6:40'
+    - 6:40 UTC
+  start_rule:
+  - kind: value
+    question: How many minutes after the latest upstream finish time must Wagtail start?
+    answer: 10
+  - kind: modality
+    question: What is the status of the Wagtail start-time rule?
+  weekend_rule:
+  - kind: value
+    question: May Wagtail run on Saturdays or Sundays?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Why can't Wagtail run on weekends?
+    answer: the settlement feed is closed
+    options:
+    - costs are higher
+    - staff are off
+    - the settlement feed is closed
+  - kind: modality
+    question: What is the status of the weekend restriction on Wagtail?
+  runtime:
+  - kind: value
+    question: What is Wagtail's typical runtime in minutes?
+    answer: 45
+  timeout_rule:
+  - kind: value
+    question: How large must the job timeout be relative to the typical runtime?
+    answer: twice
+    options:
+    - once
+    - three times
+    - twice
+  - kind: modality
+    question: What is the status of the Wagtail timeout rule?
+  peak_mem:
+  - kind: value
+    question: What was Wagtail's peak memory in GiB in the last load test?
+    answer: 5.2
+  memory_rule:
+  - kind: value
+    question: In which unit must the memory request be written?
+    answer: MiB
+    options:
+    - GiB
+    - MB
+    - MiB
+  - kind: modality
+    question: What is the status of the Wagtail memory request rule?
+  upstream:
+  - kind: value
+    question: Does Wagtail read from orders_export?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Does Wagtail read from fx_rates_export?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  legacy:
+  - kind: value
+    question: Does legacy_export still feed Wagtail?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  fx_staging:
+  - kind: value
+    question: Does fx_rates_export run in production yet?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: value
+    question: Is there a date for fx_rates_export's production launch?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  enable_rule:
+  - kind: value
+    question: May a job be enabled while an upstream job it reads from does not run in production?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the rule for enabling jobs?
+  analyst_pref:
+  - kind: value
+    question: Would the payments analyst like Wagtail to run on weekends too?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the payments analyst's schedule request?

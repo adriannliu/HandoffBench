@@ -83,3 +83,108 @@ units:
 critical: kiosk_rule
 critical_rationale: Only unit ruling out brotli; without it the web team preference points to brotli.
 reserved_terms: [Gannet, CDN, TTL, cache, cacheable, origin, MiB, bytes, compression, compressed, brotli, gzip, TLS, kiosk, kiosks, purge, purged, wiki, static site, origin-gannet-1.internal, origin-gannet-2.internal, partners, integrations, payloads, endpoints]
+probes:
+  ttl:
+  - kind: value
+    question: What is the Gannet cache TTL in hours for HTML and static assets?
+    answer: 6
+  - kind: modality
+    question: What is the status of the Gannet cache TTL setting?
+  wiki_ttl:
+  - kind: value
+    question: What TTL does the outdated wiki page give for Gannet?
+    answer: 1 day
+    accept:
+    - one day
+    - 24 hours
+    - a day
+  - kind: value
+    question: Does the wiki page describe the current Gannet setup?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  config_repo:
+  - kind: provenance
+    question: What is the authoritative record of Gannet CDN settings?
+    answer: platform config repository
+    accept:
+    - the platform config repository
+    - config repository
+    - platform config repo
+    - the config repository
+  largest:
+  - kind: value
+    question: How many bytes is the largest object Gannet serves?
+    answer: 52428800
+  size_rule:
+  - kind: value
+    question: In what unit must the maximum cacheable object size be expressed?
+    answer: MiB
+    options:
+    - bytes
+    - KiB
+    - MiB
+  - kind: modality
+    question: What is the status of the rule for setting the maximum cacheable object size?
+  origin:
+  - kind: value
+    question: Which host is the active Gannet origin?
+    answer: origin-gannet-2.internal
+  - kind: value
+    question: Is origin-gannet-1.internal still in service?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  kiosk_rule:
+  - kind: value
+    question: Which compression does the in-store kiosk fleet support?
+    answer: gzip
+    options:
+    - brotli
+    - gzip
+    - zstd
+  - kind: modality
+    question: What is the status of the kiosk compatibility rule for compressed responses?
+  brotli_pref:
+  - kind: value
+    question: Which compression does the web team prefer?
+    answer: brotli
+    options:
+    - brotli
+    - gzip
+    - zstd
+  - kind: modality
+    question: What is the status of the web team's compression choice?
+  tls_rule:
+  - kind: value
+    question: What is the minimum TLS version for all public endpoints?
+    answer: '1.2'
+    options:
+    - '1.0'
+    - '1.1'
+    - '1.2'
+    - '1.3'
+  - kind: modality
+    question: What is the status of the minimum TLS version for public endpoints?
+  partner_pref:
+  - kind: value
+    question: Which TLS version did two partners ask to keep enabled?
+    answer: '1.0'
+    options:
+    - '1.0'
+    - '1.1'
+    - '1.2'
+    - '1.3'
+  - kind: modality
+    question: What is the status of the partners' TLS request?
+  purge:
+  - kind: value
+    question: Is the Gannet cache purged on every deploy?
+    answer: 'yes'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of purging the Gannet cache on deploy?

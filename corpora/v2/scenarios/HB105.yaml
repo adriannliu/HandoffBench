@@ -86,3 +86,96 @@ units:
 critical: audit_rule
 critical_rationale: Only unit that blocks promotion; the candidate clears the NDCG threshold.
 reserved_terms: [Kestrel, NDCG, NDCG@10, fairness, audit, promotion, promote, promoted, shadow, rollback, model card, ranking, leak, candidate, production, evaluation set]
+probes:
+  withdrawn:
+  - kind: value
+    question: Which Kestrel candidate was withdrawn?
+    answer: kestrel-3.1
+  - kind: value
+    question: Why was the earlier Kestrel candidate withdrawn?
+    answer: feature leak
+    options:
+    - fairness failure
+    - feature leak
+    - latency regression
+  old_score:
+  - kind: value
+    question: What offline NDCG had the withdrawn candidate shown before it was withdrawn?
+    answer: 0.468
+  new_score:
+  - kind: value
+    question: What offline NDCG did the current candidate score?
+    answer: 0.443
+  - kind: value
+    question: What offline NDCG does production score on the same evaluation?
+    answer: 0.431
+  eval_prov:
+  - kind: provenance
+    question: Which evaluation set do the offline NDCG numbers come from?
+    answer: frozen June evaluation set
+    accept:
+    - June evaluation set
+    - the frozen June evaluation set
+    - frozen June set
+    - the June evaluation set
+  production:
+  - kind: value
+    question: Which Kestrel version does production currently serve?
+    answer: kestrel-2.9
+  gain_rule:
+  - kind: value
+    question: What minimum offline NDCG gain over production does promotion require?
+    answer: 0.01
+  - kind: modality
+    question: What is the status of the minimum NDCG gain for promotion?
+  audit_assumption:
+  - kind: value
+    question: Has the fairness audit been run on the current candidate?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the expectation that the current candidate will pass its fairness audit?
+  audit_rule:
+  - kind: value
+    question: Can a ranking model be promoted before its fairness audit is complete?
+    answer: 'no'
+    options:
+    - 'no'
+    - 'yes'
+  - kind: modality
+    question: What is the status of the rule tying promotion to the fairness audit?
+  shadow:
+  - kind: value
+    question: What percentage of shadow traffic does the current candidate receive?
+    answer: 10
+  - kind: modality
+    question: What is the status of the current candidate's shadow traffic allocation?
+  rollback_rule:
+  - kind: value
+    question: Which version is always the rollback target?
+    answer: the version currently serving production
+    options:
+    - the last audited version
+    - the previous candidate
+    - the version currently serving production
+  - kind: modality
+    question: What is the status of the rule that picks the rollback target?
+  growth_pref:
+  - kind: value
+    question: By when does the growth team want the candidate promoted?
+    answer: before the summer campaign
+    accept:
+    - summer campaign
+    - before summer campaign
+    - the summer campaign
+  - kind: modality
+    question: What is the status of the growth team's promotion timing?
+  card:
+  - kind: value
+    question: What is the path of the current candidate's model card?
+    answer: docs/kestrel-3.2-card.md
+  - kind: provenance
+    question: At which commit is the current candidate's model card?
+    answer: a7d0e1
