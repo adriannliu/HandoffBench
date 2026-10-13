@@ -11,16 +11,21 @@ Readings append to a JSONL file and are keyed, so an interrupted pass resumes by
 """
 import argparse
 import json
+import re
 import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from .diagnose import recover
 from .formats import initial_payload
-from .probes import MODALITY_OPTIONS, UNKNOWN, score
+from .probes import PROBE_SET_VERSION, UNKNOWN, score
 from .runtime import RequestFailure, request
 
 READER_VERSION = 'probe-reader-v1'
+# Grading changes never need new calls: --regrade re-applies them to stored responses.
+GRADER_VERSION = '1.1'
+LINE = re.compile(r'^\s*"?(Q\d+)"?\s*:\s*(.*?)\s*,?\s*$')
+ECHOED_LABEL = re.compile(r'\[(?:choice|number|short answer)(?::\s*(.*?))?\]\s*:?\s*(.*)', re.IGNORECASE | re.DOTALL)
 MAX_TOKENS = 4096
 SYSTEM = (
     'You answer questions about a task handoff that another agent wrote. Use only the handoff text. '
@@ -58,13 +63,31 @@ def as_answer(value):
     return str(value)
 
 
+def parse_answers(text):
+    """Answer object from the reply; falls back to "Qn: value" lines when the JSON is invalid."""
+    found, how = recover(text)
+    if isinstance(found, dict):
+        return found, how
+    answers = {}
+    for line in text.splitlines():
+        match = LINE.match(line)
+        if match and match.group(1) not in answers:
+            answers[match.group(1)] = match.group(2).strip().strip('"')
+    return answers, ('answer_lines' if answers else how)
+
+
+def unwrap(answer):
+    """Drop a format label the reader copied from the prompt, e.g. "[choice: no]" -> "no"."""
+    match = answer is not None and ECHOED_LABEL.fullmatch(answer.strip())
+    return (match.group(1) or match.group(2)).strip() if match else answer
+
+
 def grade(probes, response_text):
-    found, how = recover(response_text)
-    answers = found if isinstance(found, dict) else {}
+    answers, how = parse_answers(response_text)
     grades, counts = {}, defaultdict(int)
     for n, p in enumerate(probes, 1):
         missing = f'Q{n}' not in answers
-        answer = as_answer(answers.get(f'Q{n}'))
+        answer = unwrap(as_answer(answers.get(f'Q{n}')))
         result = score(p, answer)
         grades[p['id']] = {'answer': answer, 'grade': result, 'missing': missing}
         counts[result] += 1
@@ -107,8 +130,8 @@ def key(item, reader, read_repeat):
 def read_one(provider, reader, item, probes, read_repeat):
     messages = prompt(item['text'], probes)
     row = {k: v for k, v in item.items() if k != 'text'}
-    row.update(reader_version=READER_VERSION, reader=reader, read_repeat=read_repeat,
-               text_chars=len(item['text']))
+    row.update(reader_version=READER_VERSION, grader_version=GRADER_VERSION, reader=reader, read_repeat=read_repeat,
+               probe_set_version=PROBE_SET_VERSION, text_chars=len(item['text']))
     try:
         response = request(provider, reader, messages, MAX_TOKENS, 'probe-read')
     except RequestFailure as exc:
@@ -156,9 +179,20 @@ def main():
     parser.add_argument('--profile', default='handoffbench')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--summarize', action='store_true', help='Only summarize the output file')
+    parser.add_argument('--regrade', action='store_true', help='Regrade stored responses with the current grader and probes')
     args = parser.parse_args()
     output = Path(args.output)
     done = [json.loads(l) for l in output.read_text().splitlines()] if output.exists() else []
+    if args.regrade:
+        probe_set = json.loads(Path('corpora/v2/probes.json').read_text())
+        for row in done:
+            if row['status'] in ('ok', 'output_truncated'):
+                how, grades, counts = grade(probe_set['tasks'][row['task_id']], row['response']['text'] or '')
+                row.update(parse=how, grades=grades, grader_version=GRADER_VERSION,
+                           probe_set_version=probe_set['probe_set_version'], **counts)
+        output.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in done))
+        print(f'Regraded {len(done)} readings', file=sys.stderr)
+        return
     if args.summarize:
         print(json.dumps(summarize(done), indent=2))
         return

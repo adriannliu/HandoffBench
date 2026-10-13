@@ -154,6 +154,8 @@ probes:
     - the 14 February snapshot
     - 14 February snapshot
     - 2026-02-14 snapshot
+    - 14 February storage snapshot
+    - the 14 February storage snapshot
   restore_scheduled:
   - kind: value
     question: For what date did storage operations schedule the snapshot restore?

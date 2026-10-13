@@ -7,7 +7,7 @@ probes from a handoff text (P4.2); `score` grades its answers deterministically.
 """
 import re
 
-PROBE_SET_VERSION = '1.0'
+PROBE_SET_VERSION = '1.1'
 KINDS = ('value', 'modality', 'provenance')
 MAX_PROBES_PER_UNIT = 3
 UNKNOWN = 'unknown'
@@ -76,7 +76,9 @@ def build_probes(scenario, ids):
             if probe['kind'] == 'modality':
                 if unit['type'] not in MODALITY or 'answer' in authored_probe:
                     raise ValueError(f'{where}: modality probes take their key from the unit type ({unit["type"]})')
-                probe.update(options=MODALITY_OPTIONS, answer=MODALITY[unit['type']])
+                # Readers may echo the source's type name; it names the same status.
+                probe.update(options=MODALITY_OPTIONS, answer=MODALITY[unit['type']],
+                             accept=sorted({unit['type'], unit['type'].replace('_', ' ')}))
             else:
                 probe['answer'] = authored_probe['answer']
                 for name in ('options', 'accept'):

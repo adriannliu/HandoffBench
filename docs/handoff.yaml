@@ -58,11 +58,13 @@ environment:
           on file and both are ACTIVE in us-west-2. Switching back later is a new experiment.
     readers:
       - id: mistral.mistral-large-3-675b-instruct
-        status: works (on-demand model ID)
+        status: works (on-demand model ID). Sensitivity reader (ceiling 0.991).
       - id: us.meta.llama3-3-70b-instruct-v1:0
-        status: works (inference profile)
-      - id: us.amazon.nova-premier-v1:0
-        status: END OF LIFE on Bedrock. D3's backup reader needs a replacement before the P4.2 ceiling check.
+        status: works (inference profile). Primary reader (ceiling 1.000).
+      - id: qwen.qwen3-235b-a22b-2507-v1:0
+        status: works (on demand). Backup reader since 2026-10-13, replacing the retired Nova Premier.
+      - id: deepseek.v3.2
+        status: allowed by IAM as a second fallback; unused.
 
 decisions:
   - date: 2026-10-02

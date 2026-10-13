@@ -47,6 +47,8 @@ decisions:
       - Reader candidates (both confirmed in us-west-2 on 2026-09-29) are mistral.mistral-large-3-675b-instruct (on-demand, called by model ID) and us.meta.llama3-3-70b-instruct-v1:0 (inference profile). Backup if either fails the ceiling check is us.amazon.nova-premier-v1:0.
       - The pilot picks the primary reader: whichever candidate scores higher on the gold-source ceiling check (P4.2) becomes primary, and the other becomes the sensitivity reader.
       - The v0.5 LLM evaluator moves off gpt-oss-120b to the primary reader model.
+      - "Outcome (2026-10-13, runs/pilot-20261013/reader-ceiling; 20 gold sources x 2 repeats, grader 1.1, probe set 1.1): gold-source accuracy is Llama 3.3 70B 1.000, Qwen3 235B 0.994, Mistral Large 3 0.991. Every reader answers unknown to all probes on an empty handoff (guess floor 0), and repeats agree on 431-432 of 433 answers. By the rule above, Llama is primary and Mistral the sensitivity reader. The margins are within noise, and Llama returns invalid JSON (unquoted values) in about a third of replies, which the grader recovers line by line."
+      - Nova Premier is end of life. qwen.qwen3-235b-a22b-2507-v1:0 replaces it as the backup reader (on demand, Qwen family, outside every tested and reader family); deepseek.v3.2 is also allowed by IAM as a second fallback.
   - id: D4
     question: Is software-execution realism (real repos and tests) in scope for v2?
     decision: No. v2 stays with decision artifacts and deterministic verifiers.

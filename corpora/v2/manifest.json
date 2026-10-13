@@ -24,7 +24,7 @@
       "file": "tasks/HB102-warehouse-backfill.json",
       "sha256": "4f53d125574869fa2e2d5e37108d0b619b1e82ff106b43981de61bc72db7e674",
       "scenario": "HB102.yaml",
-      "scenario_sha256": "9fb04075b23bfabd979c7d4c0b1744d91ece6a9ae1927c9b19db53c268b38065",
+      "scenario_sha256": "6014469b124cfcf00290b226cedd1a011d1dad1b4d6ec81f693ac30ce5885247",
       "probes": 26,
       "units": 55,
       "core_units": 17,
@@ -344,6 +344,6 @@
       ]
     }
   },
-  "probe_set_version": "1.0",
-  "probes_sha256": "58bccb35eadedc4f668793c491d2f1dc30a3e4eb4502c778c4c19fd077be62ec"
+  "probe_set_version": "1.1",
+  "probes_sha256": "63524f56fbfdbaa2224fc6920b4b2cabb5cb2dbc53e377825c3bf7de3ae09079"
 }

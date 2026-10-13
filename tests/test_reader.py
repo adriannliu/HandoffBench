@@ -51,5 +51,16 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(summary['fake / empty / all']['accuracy'], 0.0)
 
 
+    def test_lenient_parsing_and_echoed_labels(self):
+        probes = PROBES['HB101']
+        how, grades, _ = grade(probes, '{\n  "Q1": us-east-1,\n  "Q2": [choice: decision],\n  "Q3": [short answer]: nope\n}')
+        self.assertEqual(how, 'answer_lines')
+        self.assertEqual([grades[p['id']]['answer'] for p in probes[:3]], ['us-east-1', 'decision', 'nope'])
+        modality = next(p for p in probes if p['kind'] == 'modality' and p['answer'] == 'preference')
+        self.assertEqual(modality['accept'], ['preference'])
+        rule = next(p for p in probes if p['kind'] == 'modality' and p['answer'] == 'binding requirement')
+        self.assertIn('hard_constraint', rule['accept'])
+
+
 if __name__ == '__main__':
     unittest.main()
