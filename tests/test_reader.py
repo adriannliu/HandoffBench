@@ -58,6 +58,8 @@ class ReaderTests(unittest.TestCase):
         how, grades, _ = grade(probes, '{\n  "Q1": us-east-1,\n  "Q2": [choice: decision],\n  "Q3": [short answer]: nope\n}')
         self.assertEqual(how, 'answer_lines')
         self.assertEqual([grades[p['id']]['answer'] for p in probes[:3]], ['us-east-1', 'decision', 'nope'])
+        _, grades, counts = grade(probes, '{\n,Q1: "us-east-1"\n,Q2: "no"\n}')
+        self.assertEqual((grades[probes[1]['id']]['answer'], counts['missing']), ('no', len(probes) - 2))
         modality = next(p for p in probes if p['kind'] == 'modality' and p['answer'] == 'preference')
         self.assertEqual(modality['accept'], ['preference'])
         rule = next(p for p in probes if p['kind'] == 'modality' and p['answer'] == 'binding requirement')

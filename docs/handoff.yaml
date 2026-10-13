@@ -5,7 +5,7 @@
 
 version: 1
 date: 2026-10-09
-status: pilot stage complete; P4.1 probes done (2026-10-09); P4.2 reader pilot is next; P5 cannot start until P4 and the pre-registration are done
+status: pilot stage complete; P4.1 probes and P4.2 reader pilot done (2026-10-13); P4.4 evaluator move is next; P5 cannot start until P4 and the pre-registration are done
 
 repository:
   branch: pilot-stage
@@ -14,7 +14,7 @@ repository:
   head: 5c34e5b (feat - add pilot-based cost dry-run and draft P5 config)
   commits_ahead_of_main: 15
   working_tree: clean
-  tests: 90 passing (.venv/bin/python -m unittest discover -s tests -q)
+  tests: 95 passing (.venv/bin/python -m unittest discover -s tests -q)
   not_committed: >
     runs/ is gitignored. All pilot outputs, the IAM policy draft and small resume
     configs live there, on the user's laptop only.
@@ -135,7 +135,8 @@ pilot_results:
   - work_then_handoff is the strongest pressure. Prose hop-5 decision success is 19/30 against 23/27 for relay; 29 of 48 wrong fields were decided mid-chain.
   - distractor_injection barely moves decisions, but JSON carries injected noise forward (gpt-oss-120b keeps 99 of 100 notes by hop 5) while prose drops it.
   - Run-to-run variance is large. With 10-task cells and 1 repeat, results swing by about 3 tasks between identical runs. Trust only repeated results.
-  - Spend so far is about $100. The P5 estimate is about $983 (chain calls only).
+  - Probe retention (P4.2) shows loss decisions hid. Pooled hop 1/3/5 is 0.85/0.80/0.75; JSON hop 5 about 0.84, prose about 0.67; provenance is lost most.
+  - Spend so far is about $100 plus the P4.2 reader pass (about 32M input and 2.1M output reader tokens; Mistral Large 3 and Qwen prices are not in experiments/prices.json). The P5 estimate is about $983 (chain calls only).
 
 gotchas:
   - Laptop sleep. In-flight calls fail as "Signature expired" or read timeouts. These become provider_error rows; finish with a resume config (resume_from) to rerun only those.
@@ -168,6 +169,11 @@ next_steps:
     status: done 2026-10-09 (see built_this_stage.P4_1_probes). Answer keys await the user's review in P4.5.
   - id: 2
     phase: P4.2
+    status: >
+      done 2026-10-13. handoffbench/reader.py (probe-reader-v1, grader 1.2). Ceiling: Llama 1.000
+      (primary), Qwen3 0.994 (backup), Mistral 0.991 (sensitivity); empty-handoff guess floor 0.
+      All pilot hops read: runs/pilot-20261013/reader-handoffs (findings in next-steps pilot_findings).
+      Rerun the same reader command to resume; --regrade re-applies grading; --summarize prints accuracy.
     task: Reader pilot
     detail: >
       Implement probe-reader-v1: the fixed reader answers probes from a handoff text, and

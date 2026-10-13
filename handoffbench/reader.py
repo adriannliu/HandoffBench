@@ -25,8 +25,8 @@ from .runtime import RequestFailure, request
 
 READER_VERSION = 'probe-reader-v1'
 # Grading changes never need new calls: --regrade re-applies them to stored responses.
-GRADER_VERSION = '1.1'
-LINE = re.compile(r'^\s*"?(Q\d+)"?\s*:\s*(.*?)\s*,?\s*$')
+GRADER_VERSION = '1.2'
+LINE = re.compile(r'^\s*,?\s*"?(Q\d+)"?\s*:\s*(.*?)\s*,?\s*$')
 ECHOED_LABEL = re.compile(r'\[(?:choice|number|short answer)(?::\s*(.*?))?\]\s*:?\s*(.*)', re.IGNORECASE | re.DOTALL)
 MAX_TOKENS = 4096
 THROTTLE_WAITS = (5, 10, 20, 40, 60, 60, 60)
