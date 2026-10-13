@@ -46,7 +46,9 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual((row['status'], row['parse'], row['correct']), ('ok', 'fenced_json', len(probes)))
         empty = read_one(KeyReader(probes), 'fake', {'source': 'empty', 'task_id': 'HB101', 'text': ''}, probes, 0)
         self.assertEqual(empty['unknown'], len(probes))
-        summary = summarize([row, empty])
+        failed = dict(row, status='provider_error')
+        summary = summarize([failed, row, empty])
+        self.assertNotIn('fake / gold / failed_readings', summary)
         self.assertEqual(summary['fake / gold / all']['accuracy'], 1.0)
         self.assertEqual(summary['fake / empty / all']['accuracy'], 0.0)
 

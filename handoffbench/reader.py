@@ -157,8 +157,14 @@ def summarize(rows):
     """Accuracy per reader and source (handoffs also by model, format, hop type and hop)."""
     probe_set = json.loads(Path('corpora/v2/probes.json').read_text())
     kinds = {p['id']: (p['kind'], p['answer_type']) for ps in probe_set['tasks'].values() for p in ps}
-    groups = defaultdict(lambda: defaultdict(int))
+    latest = {}
     for row in rows:
+        # A retried reading supersedes its earlier failure; a success is never replaced.
+        k = key(row, row['reader'], row['read_repeat'])
+        if k not in latest or latest[k]['status'] != 'ok':
+            latest[k] = row
+    groups = defaultdict(lambda: defaultdict(int))
+    for row in latest.values():
         if row['status'] != 'ok':
             groups[(row['reader'], row['source'], 'failed_readings')]['n'] += 1
             continue
