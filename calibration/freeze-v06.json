@@ -1,0 +1,11 @@
+{
+  "evaluator_version": "0.6",
+  "evaluator_model": "us.meta.llama3-3-70b-instruct-v1:0",
+  "instruction": "Do not tune against this holdout. Preserve disagreements for independent review.",
+  "note": "v0.6 keeps the v0.5 prompts unchanged and only tolerates one wrapping code fence and stray trailing brackets around the JSON object. That parsing change was made after the first Llama holdout run failed to parse on all cases (0/10); no prompt or scoring rule was changed. Result: holdout 10/10, development fixtures 7/8 (preference-promoted: also marked mutated).",
+  "sha256": {
+    "calibration/semantic-holdout-v04.json": "37bb65f3a99dac652b4c0ed61f0a551b0c65f148ab810a578d717660b9d3b5f4",
+    "handoffbench/semantic.py": "57d14f52f05501c0d15e5c5bc872a5cf448a0658ef6b8e5ba496c71d7a643508",
+    "experiments/semantic-evaluator.json": "b4b6490b6b82b3ce9d85871ad0f7d324f5c0c9477bfff7f42ee4899872c6b92d"
+  }
+}

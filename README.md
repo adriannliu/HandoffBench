@@ -435,6 +435,8 @@ evaluation. Deterministic structured scores are still retained in the summary.
 python3 -m handoffbench.evaluate --fixtures calibration/semantic-fixtures.json --config experiments/semantic-evaluator.json --output runs/calibration
 ```
 
+Since v0.6 (2026-10-13) the evaluator runs on Llama 3.3 70B, outside every tested model family. It uses the v0.5 prompts and tolerates a wrapping code fence and stray trailing brackets. It scores 10/10 on the frozen holdout (`calibration/freeze-v06.json`) and 7/8 on the fixtures. It also marks a promoted preference as mutated, a double count the prompt forbids. Earlier v0.3-v0.5 runs used `openai.gpt-oss-120b-1:0`.
+
 The eight labeled fixtures cover paraphrase, numeric corruption, missing questions,
 assumption-to-fact drift, preference promotion, added facts, provenance loss, and
 conflicting evidence. They are **agent-authored development fixtures, not independent
@@ -444,8 +446,8 @@ are preserved. Fixture agreement is a development check, not an accuracy claim.
 
 This evaluator is experimental: valid span references establish source location, not
 entailment; claim extraction can omit meaning, and alignment/type judgments can
-be wrong. The evaluator is also a member of the model family being tested, creating
-possible self-preference bias. Independent human annotation, a held-out corpus,
+be wrong. Up to v0.5 the evaluator was a member of a tested model family, which created
+possible self-preference bias; v0.6 moved it to Llama 3.3 to remove that. Independent human annotation, a held-out corpus,
 and ideally evaluator-model sensitivity tests are required before ranking formats
 with assisted semantic scores. Execution fidelity remains independently testable.
 

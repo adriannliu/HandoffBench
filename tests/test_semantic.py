@@ -56,3 +56,14 @@ class SemanticTests(unittest.TestCase):
         self.assertEqual(m['type_change_rate'],1)
         self.assertEqual(m['mutation_rate'],0)
         self.assertEqual(m['semantic_retention'],0)
+
+
+class LoadObjectTests(unittest.TestCase):
+    def test_only_stray_closing_brackets_are_tolerated(self):
+        from handoffbench.semantic import load_object
+        self.assertEqual(load_object('{"claims": []}}'), {'claims': []})
+        self.assertEqual(load_object('{"claims": []}\n]}'), {'claims': []})
+        self.assertEqual(load_object('```json\n{"claims": []}\n```'), {'claims': []})
+        for bad in ('Here: ```json\n{"claims": []}\n```', '{"claims": []} extra', '{"claims": []}{"claims": []}', '{"claims": ['):
+            with self.assertRaises(ValueError):
+                load_object(bad)

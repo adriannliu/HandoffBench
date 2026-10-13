@@ -5,7 +5,7 @@
 
 version: 1
 date: 2026-10-09
-status: pilot stage complete; P4.1 probes and P4.2 reader pilot done (2026-10-13); P4.4 evaluator move is next; P5 cannot start until P4 and the pre-registration are done
+status: pilot stage complete; P4.1, P4.2 and P4.4 done (2026-10-13); P4.5 blind review export is next; P5 cannot start until P4 and the pre-registration are done
 
 repository:
   branch: pilot-stage
@@ -190,6 +190,11 @@ next_steps:
       runs, so no new chains are needed.
   - id: 3
     phase: P4.4
+    status: >
+      done 2026-10-13. Evaluator v0.6 (v0.5 prompts; parser tolerates Llama's code fence and
+      stray trailing brackets) on Llama 3.3, now the default in experiments/semantic-evaluator.json.
+      Holdout 10/10, fixtures 7/8 (calibration/freeze-v06.json; runs/pilot-20261013/evaluator-v06-llama-*).
+      The parsing fix followed a 0/10 parse failure on the holdout; prompts were not tuned.
     task: Move the LLM evaluator (v0.5) onto the primary reader model
     detail: Changing the model makes a new evaluator version, so validate it on calibration/semantic-holdout-v04.json first.
   - id: 4

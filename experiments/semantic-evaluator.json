@@ -1,6 +1,6 @@
 {
   "provider": "bedrock",
-  "model": "openai.gpt-oss-120b-1:0",
+  "model": "us.meta.llama3-3-70b-instruct-v1:0",
   "aws_region": "us-west-2",
   "aws_profile": "handoffbench",
   "workers": 4,

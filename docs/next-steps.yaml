@@ -279,6 +279,12 @@ phases:
           gpt-oss-120b) so it stays outside the tested families. Changing the model
           makes a new evaluator version, so validate it on the holdout before use.
           Report coverage next to every mean.
+        status: >
+          Done 2026-10-13. Evaluator v0.6 on Llama 3.3 70B. It keeps the v0.5 prompts and only
+          tolerates a wrapping code fence and stray trailing brackets, because Llama's otherwise
+          correct JSON failed to parse on every holdout case. Holdout 10/10; development fixtures
+          7/8 (it marks a promoted preference as both mutated and type-changed). Hashes are in
+          calibration/freeze-v06.json.
       - id: P4.5
         title: Human review
         annotator: Project lead. A second annotator is optional and needed only before external publication.
