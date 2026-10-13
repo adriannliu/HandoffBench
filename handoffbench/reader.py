@@ -11,7 +11,9 @@ Readings append to a JSONL file and are keyed, so an interrupted pass resumes by
 """
 import argparse
 import json
+import random
 import re
+import time
 import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -27,6 +29,7 @@ GRADER_VERSION = '1.1'
 LINE = re.compile(r'^\s*"?(Q\d+)"?\s*:\s*(.*?)\s*,?\s*$')
 ECHOED_LABEL = re.compile(r'\[(?:choice|number|short answer)(?::\s*(.*?))?\]\s*:?\s*(.*)', re.IGNORECASE | re.DOTALL)
 MAX_TOKENS = 4096
+THROTTLE_WAITS = (5, 10, 20, 40, 60, 60, 60)
 SYSTEM = (
     'You answer questions about a task handoff that another agent wrote. Use only the handoff text. '
     'If the handoff does not state the answer, answer "' + UNKNOWN + '". Do not guess and do not use '
@@ -132,10 +135,18 @@ def read_one(provider, reader, item, probes, read_repeat):
     row = {k: v for k, v in item.items() if k != 'text'}
     row.update(reader_version=READER_VERSION, grader_version=GRADER_VERSION, reader=reader, read_repeat=read_repeat,
                probe_set_version=PROBE_SET_VERSION, text_chars=len(item['text']))
-    try:
-        response = request(provider, reader, messages, MAX_TOKENS, 'probe-read')
-    except RequestFailure as exc:
-        return dict(row, status='provider_error', error=str(exc.cause), attempts=exc.attempts)
+    attempts = []
+    for wait in THROTTLE_WAITS + (None,):
+        try:
+            response = request(provider, reader, messages, MAX_TOKENS, 'probe-read')
+            break
+        except RequestFailure as exc:
+            attempts += exc.attempts
+            # Reader calls are idempotent, so rate-limit rejections are waited out, not recorded as losses.
+            if wait is None or 'ThrottlingException' not in str(exc.cause):
+                return dict(row, status='provider_error', error=str(exc.cause), attempts=attempts)
+            time.sleep(wait * random.uniform(0.75, 1.25))
+    response['attempts'] = attempts + response['attempts']
     how, grades, counts = grade(probes, response.get('text', ''))
     status = 'output_truncated' if response.get('finish_reason') in ('max_tokens', 'length') else 'ok'
     return dict(row, status=status, parse=how, grades=grades, **counts,
