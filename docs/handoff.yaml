@@ -77,10 +77,14 @@ decisions:
     what: P5 budget levels are [0.25, 0.1]. 0.05 was dropped because it mostly measures models ignoring the limit.
   - date: 2026-10-08
     what: P5 hop types are relay, budgeted_summary, work_then_handoff and distractor_injection. 14,400 chains.
-  - date: pending
+  - date: 2026-10-13
     what: >
-      P5 temperature. experiments/bedrock-p5-main.json uses 0.7 as a placeholder the
-      user has NOT approved. It must be fixed in the pre-registration.
+      P5 temperature is 0 (user's choice; set in experiments/bedrock-p5-main.json). Repeats
+      remain informative because Bedrock varies at 0 (about 3 tasks per cell between runs).
+  - date: 2026-10-13
+    what: >
+      Literal key retention is added as an LLM-free secondary metric for number and text
+      probes, next to reader-based probe retention (primary).
 
 built_this_stage:
   P1_guessability:
@@ -202,8 +206,8 @@ next_steps:
       Primary metric (probe retention at the final hop) and secondary metrics (decision
       success, strict success, budget compliance, noise carried), minimum effect size,
       stability criterion (format-ranking Kendall tau >= 0.8 across repeats) and
-      temperature. Commit it with its hash before the main stage. Ask the user to confirm
-      temperature and the criteria.
+      temperature (0, decided). Commit it with its hash before the main stage. Ask the user
+      to confirm the criteria.
   - id: 6
     phase: P5
     task: Main run
@@ -219,6 +223,5 @@ next_steps:
     task: Ask the user about merging pilot-stage into main.
 
 open_questions_for_user:
-  - P5 temperature (placeholder 0.7).
   - Whether to tighten the remaining leaky v2 tasks (HB102, HB109, HB118 still solvable after ablation by some models).
   - Whether to update the stale Anthropic use case on file or ask AWS Support about Sonnet 5.5 access.

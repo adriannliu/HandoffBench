@@ -13,7 +13,7 @@
   "budget_levels": [0.25, 0.1],
   "distractor_units_per_hop": 20,
   "repeats": 3,
-  "temperature": 0.7,
+  "temperature": 0,
   "order_seed": 42,
   "max_tokens": 32768,
   "read_timeout_seconds": 900,

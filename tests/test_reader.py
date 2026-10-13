@@ -1,7 +1,7 @@
 import json
 import unittest
 from pathlib import Path
-from handoffbench.reader import gold_items, grade, prompt, read_one, summarize
+from handoffbench.reader import gold_items, grade, prompt, read_literal, read_one, summarize
 
 PROBES = json.loads(Path('corpora/v2/probes.json').read_text())['tasks']
 TASKS = [json.loads(p.read_text()) for p in sorted(Path('corpora/v2/tasks').glob('*.json'))]
@@ -64,6 +64,17 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(modality['accept'], ['preference'])
         rule = next(p for p in probes if p['kind'] == 'modality' and p['answer'] == 'binding requirement')
         self.assertIn('hard_constraint', rule['accept'])
+
+
+    def test_literal_reader_checks_free_form_keys_only(self):
+        probes = PROBES['HB101']
+        gold = read_literal(next(gold_items(TASKS[:1])), probes)
+        free = [p for p in probes if p['answer_type'] != 'choice']
+        self.assertEqual((gold['probes'], gold['correct']), (len(free), len(free)))
+        partial = read_literal({'source': 'handoff', 'task_id': 'HB101', 'text': 'Use DPA-2291 and a 5 percent cap.'}, probes)
+        retained = {p['question'] for p in free if partial['grades'][p['id']]['grade'] == 'correct'}
+        self.assertIn('Which signed agreement governs where EU merchant ledger records may be processed?', retained)
+        self.assertLess(partial['correct'], len(free))
 
 
 if __name__ == '__main__':

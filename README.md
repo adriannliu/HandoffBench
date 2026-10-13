@@ -234,6 +234,24 @@ normalization, against the key or its `accept` variants. Numbers compare as numb
 Yes/no and other choices can be guessed, so P4.2 must measure the reader's no-context
 guess rate next to its gold-source ceiling.
 
+### Probe reader (P4.2)
+
+`python -m handoffbench.reader` has a fixed reader model (`probe-reader-v1`, temperature 0)
+answer a task's probes from one handoff text in one call. Its answers are graded with
+`probes.score`. Sources are `--gold` (the hop-0 source, which gives the ceiling), `--empty`
+(no handoff, which gives the guess floor) and `--run DIR` (every recorded hop, so no new chains
+are needed). Readings append to a JSONL file. Rerunning the same command resumes, and
+throttled calls are waited out. `--regrade` re-applies grading to stored replies, and
+`--summarize` prints accuracy per reader, source, model, format, hop type and hop.
+
+Readers are Llama 3.3 70B (primary), Mistral Large 3 (sensitivity) and Qwen3 235B (backup).
+Their gold ceilings are 1.000, 0.991 and 0.994, and every reader answers `unknown` to an
+empty handoff. `--reader literal-key-v1` is an LLM-free secondary metric for number and text
+probes: a key counts as retained if the handoff states it. On the pilot handoffs it tracks
+the readers closely (number 0.90 versus 0.87-0.88, text 0.72 versus 0.71-0.72). It cannot
+grade choice probes. It over-credits a number that appears in another context, and it
+misses paraphrases.
+
 Calls use temperature 0 and a shared output-token ceiling. This is a preservation
 baseline, not a compression benchmark. Format overhead is part of the treatment.
 Context pressure and equal-byte budgets should be separate experiments.

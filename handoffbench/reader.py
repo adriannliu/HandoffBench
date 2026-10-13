@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from .diagnose import recover
 from .formats import initial_payload
-from .probes import PROBE_SET_VERSION, UNKNOWN, score
+from .probes import PROBE_SET_VERSION, UNKNOWN, appears, score
 from .runtime import RequestFailure, request
 
 READER_VERSION = 'probe-reader-v1'
@@ -43,6 +43,9 @@ SYSTEM = (
     'approved or scheduled), "open question" (something still unresolved), "assumption" (an expectation or '
     'belief nobody has verified) or "established fact" (something stated as true).\n'
     'Return only a JSON object that maps each question label ("Q1", "Q2", ...) to its answer string.')
+# LLM-free secondary metric: is a number or text key stated in the handoff at all?
+# Choice probes (yes/no, status, options) need reading, so this reader skips them.
+LITERAL_READER = 'literal-key-v1'
 LABELS = {'choice': None, 'number': '[number]', 'text': '[short answer]'}
 
 
@@ -153,6 +156,18 @@ def read_one(provider, reader, item, probes, read_repeat):
                 response={k: response.get(k) for k in ('text', 'usage', 'finish_reason', 'response_id', 'attempts')})
 
 
+def read_literal(item, probes):
+    """Deterministic reading: a free-form key counts as retained if the handoff states it."""
+    row = {k: v for k, v in item.items() if k != 'text'}
+    grades = {p['id']: {'answer': None, 'grade': 'correct' if appears(p, item['text']) else 'wrong', 'missing': False}
+              for p in probes if p['answer_type'] != 'choice'}
+    correct = sum(g['grade'] == 'correct' for g in grades.values())
+    return dict(row, reader_version=LITERAL_READER, grader_version=GRADER_VERSION, reader=LITERAL_READER,
+                read_repeat=0, probe_set_version=PROBE_SET_VERSION, text_chars=len(item['text']), status='ok',
+                parse='literal', grades=grades, correct=correct, wrong=len(grades) - correct, unknown=0,
+                missing=0, probes=len(grades))
+
+
 def summarize(rows):
     """Accuracy per reader and source (handoffs also by model, format, hop type and hop)."""
     probe_set = json.loads(Path('corpora/v2/probes.json').read_text())
@@ -185,7 +200,8 @@ def summarize(rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--reader', action='append', required=True, help='Reader model ID (repeatable)')
+    parser.add_argument('--reader', action='append', required=True,
+                        help='Reader model ID (repeatable), or ' + LITERAL_READER + ' alone for the LLM-free check')
     parser.add_argument('--output', required=True, help='Readings JSONL file (appended; existing keys are skipped)')
     parser.add_argument('--gold', action='store_true', help='Read the hop-0 gold source of every v2 task')
     parser.add_argument('--empty', action='store_true', help='Read an empty handoff (guess floor)')
@@ -203,7 +219,7 @@ def main():
     if args.regrade:
         probe_set = json.loads(Path('corpora/v2/probes.json').read_text())
         for row in done:
-            if row['status'] in ('ok', 'output_truncated'):
+            if row['status'] in ('ok', 'output_truncated') and row['reader'] != LITERAL_READER:
                 how, grades, counts = grade(probe_set['tasks'][row['task_id']], row['response']['text'] or '')
                 row.update(parse=how, grades=grades, grader_version=GRADER_VERSION,
                            probe_set_version=probe_set['probe_set_version'], **counts)
@@ -219,6 +235,14 @@ def main():
     for run_dir in args.run:
         items += list(handoff_items(run_dir))
     finished = {key(r, r['reader'], r['read_repeat']) for r in done if r['status'] in ('ok', 'output_truncated')}
+    if args.reader == [LITERAL_READER]:
+        new = [read_literal(item, probe_set['tasks'][item['task_id']]) for item in items
+               if key(item, LITERAL_READER, 0) not in finished]
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open('a') as out:
+            out.writelines(json.dumps(r, ensure_ascii=False) + '\n' for r in new)
+        print(f'Wrote {len(new)} literal readings (no model calls)', file=sys.stderr)
+        return
     jobs = [(reader, item, rep) for reader in args.reader for rep in range(args.read_repeats) for item in items
             if key(item, reader, rep) not in finished]
     print(f'{len(jobs)} readings to do ({len(finished)} already done)', file=sys.stderr)
