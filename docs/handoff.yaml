@@ -5,7 +5,7 @@
 
 version: 1
 date: 2026-10-09
-status: pilot stage complete; P4.1, P4.2 and P4.4 done (2026-10-13); P4.5 blind review export is next; P5 cannot start until P4 and the pre-registration are done
+status: pilot stage complete; P4.1, P4.2 and P4.4 done and the P4.5 packet exported (2026-10-13); waiting on the user's labels; the pre-registration is next; P5 cannot start until P4 and the pre-registration are done
 
 repository:
   branch: pilot-stage
@@ -14,7 +14,7 @@ repository:
   head: 5c34e5b (feat - add pilot-based cost dry-run and draft P5 config)
   commits_ahead_of_main: 15
   working_tree: clean
-  tests: 95 passing (.venv/bin/python -m unittest discover -s tests -q)
+  tests: 98 passing (.venv/bin/python -m unittest discover -s tests -q)
   not_committed: >
     runs/ is gitignored. All pilot outputs, the IAM policy draft and small resume
     configs live there, on the user's laptop only.
@@ -199,6 +199,11 @@ next_steps:
     detail: Changing the model makes a new evaluator version, so validate it on calibration/semantic-holdout-v04.json first.
   - id: 4
     phase: P4.5
+    status: >
+      Tool done 2026-10-13 (handoffbench/blind_review.py). Packet exported to runs/review/blind-v1
+      (150 pilot handoffs, 1,200 probe labels; hops 1/3/5, budgets 0.25/0.1, seed 1). Waiting on the
+      user to fill labels.csv; then wait 1-2 weeks, run relabel, label again, and score against
+      runs/pilot-20261013/reader-handoffs/readings.jsonl. Probe answer keys still need the user's review.
     task: Blind review export for the user's human labeling
     detail: >
       Add a mode to review_packet that omits evaluator_score and aligned_claim_ids, hides

@@ -476,6 +476,25 @@ responses. Historical per-event warnings remain in the raw results. Summaries
 recompute the current versioned diagnostic from those raw outputs. Evaluator
 scores and original responses are never retroactively repaired.
 
+### Blind probe review (P4.5)
+
+`python -m handoffbench.blind_review export` samples recorded handoffs, stratified by model,
+format, pressure and hop. By default it keeps the P5 design: hops 1, 3 and 5, and budget levels
+0.25 and 0.1. Model, format, hop and run go into `DO-NOT-OPEN-key.json`; cases get random IDs
+and a shuffled order. For each case, the reviewer sees the handoff text and up to 8 probes
+(every probe kind represented) with their answer keys. In `labels.csv`, the reviewer marks each
+probe `retained`, `contradicted`, `absent` or `unclear`. Reader and evaluator outputs are never
+shown. `relabel` draws a random 20% of cases with new IDs for the self-agreement pass, and
+`score --readings ... [--relabeled ...]` reports agreement with each reader and the reviewer's
+self-agreement (raw, three-way kappa, and retained-versus-not kappa). The reviewer authored the
+tasks, so these are single-expert labels.
+
+```sh
+python -m handoffbench.blind_review export --run runs/<run> --output runs/review/blind-v1
+python -m handoffbench.blind_review relabel --packet runs/review/blind-v1 --output runs/review/blind-v1-relabel
+python -m handoffbench.blind_review score --packet runs/review/blind-v1 --readings runs/<readings>.jsonl --relabeled runs/review/blind-v1-relabel
+```
+
 ### Independent review workflow
 
 The review packet includes source text, provisional reference atoms, extracted
