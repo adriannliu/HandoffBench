@@ -38,6 +38,10 @@ For each row, judge only from that handoff text whether it states the fact the a
   unclear       you cannot tell; explain in note
 Status questions ask how the handoff presents something: binding requirement, preference,
 decision, open question, assumption or established fact.
+A unit's type name counts as its status (hard_constraint = binding requirement,
+unresolved_question = open question, fact = established fact). If the handoff presents
+something with a different status (a decision written as a must-rule), it is contradicted.
+If the handoff never addresses the question at all, it is absent, not contradicted.
 """
 
 

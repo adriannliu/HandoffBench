@@ -4,15 +4,15 @@
 # to continue it. Update it when you hand off again.
 
 version: 1
-date: 2026-10-09
-status: pilot stage complete; P4.1, P4.2 and P4.4 done and the P4.5 packet exported (2026-10-13); waiting on the user's labels; the pre-registration is next; P5 cannot start until P4 and the pre-registration are done
+date: 2026-10-19
+status: pilot stage complete; P4.1, P4.2 and P4.4 done and the P4.5 packet exported (2026-10-13); the user is labeling it in chat (2 of 150 cases done, 2026-10-19); the pre-registration is next; P5 cannot start until P4 and the pre-registration are done
 
 repository:
   branch: pilot-stage
   base: main
   merged: false   # the user has not merged pilot-stage; ask before merging or pushing
-  head: 5c34e5b (feat - add pilot-based cost dry-run and draft P5 config)
-  commits_ahead_of_main: 15
+  head: cff578c (feat - add blind probe-retention review packets (P4.5))
+  commits_ahead_of_main: 25
   working_tree: clean
   tests: 98 passing (.venv/bin/python -m unittest discover -s tests -q)
   not_committed: >
@@ -204,6 +204,21 @@ next_steps:
       (150 pilot handoffs, 1,200 probe labels; hops 1/3/5, budgets 0.25/0.1, seed 1). Waiting on the
       user to fill labels.csv; then wait 1-2 weeks, run relabel, label again, and score against
       runs/pilot-20261013/reader-handoffs/readings.jsonl. Probe answer keys still need the user's review.
+    labeling_progress: >
+      2026-10-19: C1021 and C1053 labeled (16 of 1,200 rows); C1106 (case 3) was shown and awaits
+      the user's letters. The user found 1,200 rows too many to do in a spreadsheet, so labeling
+      happens in chat: Claude prints one case (verbatim prose; JSON condensed to unit type,
+      content and values, dropping output-schema boilerplate and repeated cited units) with its
+      questions and answer keys, the user replies with one letter per question (r/c/a/u), and
+      Claude writes them into labels.csv. Never show reader answers, the key file or hints.
+      Still open: offer to cut to fewer probes or cases (60 cases x 5 probes keeps kappa
+      within about +-0.05); the user has not chosen.
+    labeling_conventions:
+      # Clarified with the user; INSTRUCTIONS.txt should say these too.
+      - A unit's type name counts as its status (hard_constraint = binding requirement, unresolved_question = open question, fact = established fact).
+      - A handoff that changes a status (e.g. presents a decision as a must-rule) is contradicted for that status question.
+      - contradicted means the handoff gives a different answer to that question; if it never addresses the question, it is absent.
+      - Echo the user's letters back as a numbered table before saving if they look misaligned.
     task: Blind review export for the user's human labeling
     detail: >
       Add a mode to review_packet that omits evaluator_score and aligned_claim_ids, hides
