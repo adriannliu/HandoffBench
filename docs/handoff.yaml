@@ -5,7 +5,7 @@
 
 version: 1
 date: 2026-10-19
-status: pilot stage complete; P4.1, P4.2 and P4.4 done and the P4.5 packet exported (2026-10-13); the user is labeling it in chat (2 of 150 cases done, 2026-10-19); the pre-registration is next; P5 cannot start until P4 and the pre-registration are done
+status: pilot stage complete; P4.1, P4.2 and P4.4 done and the P4.5 packet exported (2026-10-13); the user is labeling it in chat (2 of 60 cases done, 2026-10-19); the pre-registration is next; P5 cannot start until P4 and the pre-registration are done
 
 repository:
   branch: pilot-stage
@@ -202,17 +202,19 @@ next_steps:
     status: >
       Tool done 2026-10-13 (handoffbench/blind_review.py). Packet exported to runs/review/blind-v1
       (150 pilot handoffs, 1,200 probe labels; hops 1/3/5, budgets 0.25/0.1, seed 1). Waiting on the
-      user to fill labels.csv; then wait 1-2 weeks, run relabel, label again, and score against
+      user to fill the active reduced packet labels.csv; then wait 1-2 weeks, run relabel, label again, and score against
       runs/pilot-20261013/reader-handoffs/readings.jsonl. Probe answer keys still need the user's review.
     labeling_progress: >
-      2026-10-19: C1021 and C1053 labeled (16 of 1,200 rows); C1106 (case 3) was shown and awaits
-      the user's letters. The user found 1,200 rows too many to do in a spreadsheet, so labeling
-      happens in chat: Claude prints one case (verbatim prose; JSON condensed to unit type,
-      content and values, dropping output-schema boilerplate and repeated cited units) with its
-      questions and answer keys, the user replies with one letter per question (r/c/a/u), and
-      Claude writes them into labels.csv. Never show reader answers, the key file or hints.
-      Still open: offer to cut to fewer probes or cases (60 cases x 5 probes keeps kappa
-      within about +-0.05); the user has not chosen.
+      2026-10-19: User accepted a smaller human review. Active packet:
+      runs/review/blind-v2-small, 60 cases x 5 probes = 300 labels. Two cases
+      (C1021, C1053) complete, 10 selected labels carried forward; all 16 original
+      labels remain in untouched blind-v1. C1106 is next, now with 5 questions.
+      Remaining cases sampled balancing available model/format combinations; probes
+      sampled across kinds, without reader outputs or label values. Re-label 12 cases
+      1-2 weeks later. Report smaller coverage and less precise agreement estimates;
+      the earlier +/-0.05 precision suggestion was not established and is withdrawn.
+      Continue in chat: show case text and reference answers, accept r/c/a/u letters,
+      then save to the active labels.csv. Never show reader answers or hidden key.
     labeling_conventions:
       # Clarified with the user; INSTRUCTIONS.txt should say these too.
       - A unit's type name counts as its status (hard_constraint = binding requirement, unresolved_question = open question, fact = established fact).
@@ -222,8 +224,7 @@ next_steps:
     task: Blind review export for the user's human labeling
     detail: >
       Add a mode to review_packet that omits evaluator_score and aligned_claim_ids, hides
-      format, model and hop where possible, and shuffles cases. The user labels at least
-      150 states and re-labels 20% one to two weeks later for self-agreement (kappa >= 0.7).
+      format, model and hop where possible, and shuffles cases. The user labels 60 states with 5 probes each (revised 2026-10-19) and re-labels 20% one to two weeks later for self-agreement (kappa >= 0.7).
   - id: 5
     phase: P5
     task: Pre-registration

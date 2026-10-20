@@ -296,6 +296,13 @@ phases:
           cases one to two weeks later without looking at the first labels, and
           reports self-agreement (Cohen's kappa per label type). This catches unclear
           rubric rules but not author bias.
+        reduced_review: >
+          Active packet is runs/review/blind-v2-small (300 labels); blind-v1 remains
+          preserved. Two completed cases and the previously shown C1106 were retained;
+          remaining cases were sampled balancing model/format, without reader outputs
+          or label values. Probes were sampled across kinds. Re-label 12 cases after
+          1-2 weeks. Report reduced coverage and less precise agreement estimates;
+          no numerical precision guarantee is established for this smaller sample.
         blinding:
           - Hide format, model and hop labels where the text allows. Prose versus structured stays visible.
           - Label before seeing evaluator or reader outputs. The current review_packet export includes evaluator_score and aligned_claim_ids, so add a blind export mode that leaves them out.
@@ -304,7 +311,7 @@ phases:
           - Before sharing results externally, a second person labels a 20-30% overlap subset for inter-annotator agreement. This takes a few hours.
           - Not a blocker for the pilot, main or reproducibility stages.
         acceptance:
-          - At least 150 labeled states across all formats and models.
+          - 60 labeled pilot states with 5 probes each, covering the model/format combinations available in the pilot packet (revised with user agreement 2026-10-19).
           - Self-agreement kappa >= 0.7 on the re-labeled subset, or the rubric is revised and relabeled.
     acceptance:
       - Probe scoring covers 100% of valid states for all five formats.
