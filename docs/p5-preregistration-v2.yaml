@@ -1,0 +1,172 @@
+# Frozen analysis plan for the first P5 main run. This prospective amendment
+# replaces v1 because AWS removed access to the registered Llama reader.
+version: 2
+registered_on: 2026-12-07
+source_commit: 19117eb
+status: registered_before_main_run
+supersedes:
+  path: docs/p5-preregistration.yaml
+  sha256: c526e72ae516c39bee1bf0cac5b637f225b8a3d05bd328544cd3c6c4e8eafdbf
+  reason: >
+    AWS Bedrock rejected us.meta.llama3-3-70b-instruct-v1:0 as Legacy after
+    account inactivity. No P5 main chains had been run when this amendment
+    was made. Qwen was the preselected backup reader and passed a fresh
+    gold-source check at 431/433 (99.54%) probes on 2026-12-07.
+
+frozen_inputs:
+  config:
+    path: experiments/bedrock-p5-main.json
+    sha256: ae18ca5c06290bbe08d2228b1c0ab782727807162c34d43ab3059630d4a4cfd6
+  corpus_manifest:
+    path: corpora/v2/manifest.json
+    sha256: 7db506dfcd3d2aaef74529eb57848ba9c428ed93a625b22e1fad978dac449eed
+  probes:
+    path: corpora/v2/probes.json
+    version: '1.1'
+    count: 433
+    sha256: 63524f56fbfdbaa2224fc6920b4b2cabb5cb2dbc53e377825c3bf7de3ae09079
+  reader:
+    model: qwen.qwen3-235b-a22b-2507-v1:0
+    prompt_version: probe-reader-v1
+    grader_version: '1.2'
+    reads_per_handoff: 1
+    gold_source_ceiling: 431/433
+  input_protocol: id-free-v3
+
+design:
+  task_count: 20
+  formats: [json, yaml, markdown, prose, guided_prose]
+  tested_models: [openai.gpt-oss-20b-1:0, openai.gpt-oss-120b-1:0, us.anthropic.claude-sonnet-4-6]
+  hop_counts: [0, 1, 3, 5]
+  pressures:
+    - relay
+    - budgeted_summary@0.25
+    - budgeted_summary@0.1
+    - work_then_handoff
+    - distractor_injection
+  repeats: 3
+  temperature: 0
+  expected_chains: 14400
+  chain_count_formula: 20_tasks * 5_formats * 3_models * 3_repeats * (1_hop0 + 3_hop_counts * 5_pressures)
+  pilot_based_cost_usd: 982.68
+  cost_note: >
+    Estimate from handoffbench.estimate on the recorded v2 pilots, using
+    unverified experiments/prices.json assumptions. It covers chain calls and
+    budget measurements, but excludes probe reading and evaluator calls.
+
+primary_outcome:
+  name: core_probe_retention_at_hop_5
+  scope: >
+    Every tested model and each of the five pressure treatments, reported
+    separately. Hop 0 is a shared-source control, not part of format rankings.
+  scoring: >
+    For each completed hop-5 chain, use the fixed Qwen reader's answers to all
+    probes for that task. A deterministically graded correct answer scores 1;
+    wrong or unknown scores 0. Average probes within task, then average the 20
+    task scores within each model/format/pressure/repeat. Average the three
+    repeat means for the displayed cell estimate. Never pool model families or
+    pressure treatments for a headline effect.
+  estimand: >
+    Difference in task-macro mean core-probe retention between two formats
+    under the same tested model and pressure at hop 5. A positive difference
+    favors the first named format.
+  prespecified_contrast:
+    first_format: json
+    second_format: prose
+    pressure: work_then_handoff
+    evaluate_separately_for_each_model: true
+    meaningful_absolute_difference: 0.10
+    interpretation: >
+      Call a model's primary format difference meaningful only if the JSON-minus-
+      prose point estimate is at least 0.10 and its paired 95% bootstrap interval
+      excludes zero. Report every model, including null or reversed results.
+
+stability:
+  metric: Kendall_tau_b
+  ranking: >
+    Rank all five formats by task-macro hop-5 retention within each model,
+    pressure and repeat. Exact equal means are ties; do not break them by name.
+  comparisons: >
+    Compare the three repeat pairs separately in every model/pressure cell
+    (15 pairs per model, 45 in all). An undefined tau because all formats tie
+    fails that comparison and is reported as an unresolved ceiling.
+  threshold: 0.8
+  decision_rule: >
+    Call a model's format ranking stable if at least 12 of its 15 repeat-pair
+    comparisons have tau-b >= 0.8 and no JSON-versus-prose contrast whose
+    absolute difference is >= 0.10 reverses sign across repeats. Report the
+    count and all tau values for each model; do not claim one global ranking.
+
+uncertainty_and_missingness:
+  bootstrap: >
+    Use 10,000 paired task-level resamples with replacement, seed 42. Within
+    each sampled task retain all its repeat observations. Recompute the full
+    task-macro contrast in each resample. Report percentile 95% intervals.
+    Hops and probes within a task are correlated and are not resampled as
+    independent observations.
+  provider_errors: >
+    Resume infrastructure/provider errors before analysis. If any remain,
+    exclude those chains from the retention estimate, report their count by
+    cell, and treat the affected cell as inconclusive if fewer than 95% of its
+    planned chains have a scorable outcome.
+  model_output_failures: >
+    Count output truncation and other model-caused handoff failures as zero
+    retention for all probes in that task, and report their rates separately.
+  reader_failures: >
+    Retry unread or unparseable reader outputs with the frozen prompt and model.
+    If still unreadable, exclude the reading and report reader coverage by
+    model/format/pressure/hop. A cell below 95% reader coverage is inconclusive.
+  coverage_gate: >
+    Do not make a format-ranking or meaningful-difference claim for a cell
+    below either 95% chain or 95% reader coverage. Show both coverage rates
+    alongside every mean.
+
+secondary_outcomes:
+  - Probe retention at hops 1 and 3, and by value, modality and provenance kind.
+  - Literal-key retention for number and text probes, with its restricted coverage.
+  - Decision success after recovering fenced or surrounding JSON.
+  - Strict task success and contract/format failure rate, reported separately.
+  - Budget compliance and output-to-budget ratio at both budget levels.
+  - Injected distractor notes carried into handoffs, plus input/output tokens per hop.
+  - Reader agreement with the prespecified Mistral sensitivity sample.
+
+secondary_reporting: >
+  Show 95% paired task-bootstrap intervals for comparable format differences,
+  descriptive curves by hop, and all failure and coverage counts. Secondary
+  comparisons are exploratory and cannot replace a failed primary contrast.
+
+replication:
+  timing: at_least_14_days_after_main_run
+  subset: >
+    All 20 tasks, five formats and three tested models, hop counts 0 and 5,
+    relay and both budgeted_summary levels, one repeat. Use the same frozen
+    corpus, prompts, reader, grader and temperature.
+  interpretation: >
+    For the relay and two budget treatments, compare model-specific format
+    differences and ranking direction with the main run. Report disagreements
+    and endpoint or config drift; do not silently combine dates.
+
+reader_sensitivity:
+  model: mistral.mistral-large-3-675b-instruct
+  sample: >
+    Select 20% of main-run hop-5 handoffs by a fixed seed of 42, stratified by
+    tested model, format and pressure. Read the same probes, compare grade
+    agreement and recompute format contrasts and rankings on the sampled set.
+
+evaluator_deviation: >
+  The semantic evaluator v0.6 is pinned to inaccessible Llama 3.3. It will not
+  be part of the registered main analysis. A replacement evaluator requires
+  separate holdout validation and will be labeled exploratory if used later.
+
+validation_limit: >
+  The project lead declined further manual annotation on 2026-12-07. The
+  60-case pilot packet has AI-only diagnostic labels from Mistral Large 3,
+  plus 10 earlier human labels (7 agreements). There is no completed human
+  relabel pass, independently validated probe key set, or independent human
+  benchmark validation. Report relative behavior under this frozen reader;
+  do not claim that absolute retention scores are human-validated.
+
+deviations: >
+  Keep raw runs and manifests. Any changes to inputs, scoring, thresholds or
+  exclusion rules after this commit must be logged with their reason and
+  analyzed separately from this registered result.

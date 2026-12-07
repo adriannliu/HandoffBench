@@ -5,7 +5,7 @@
 
 version: 1
 date: 2026-12-07
-status: pilot stage complete; the 60-case P4.5 packet has AI-only labels (300 of 300), with 7 of 10 matching the user's earlier labels; no human validation is claimed. P5 pre-registration is recorded in docs/p5-preregistration.yaml; the main run has not started.
+status: pilot stage complete; the 60-case P4.5 packet has AI-only labels (300 of 300), with 7 of 10 matching the user's earlier labels; no human validation is claimed. P5 preregistration v2 switches to Qwen as primary reader before the main run because Llama became inaccessible.
 
 repository:
   branch: pilot-stage
@@ -222,7 +222,7 @@ next_steps:
   - id: 5
     phase: P5
     task: Pre-registration
-    status: done 2026-12-07 in docs/p5-preregistration.yaml; sha256 c526e72ae516c39bee1bf0cac5b637f225b8a3d05bd328544cd3c6c4e8eafdbf; committed before main run
+    status: amended 2026-12-07 in docs/p5-preregistration-v2.yaml; sha256 69aa0b0435a06efd502835af99b67b14908f740805dac8ab6f12b9248537eb18; commit before main run
     detail: >
       Primary hop-5 probe retention, JSON-versus-prose work-then-handoff contrast,
       0.10 meaningful difference, Kendall tau-b repeat stability, missingness,
