@@ -334,6 +334,7 @@ phases:
     name: Stability experiment (the key milestone)
     rationale: Answer whether curves are stable, reproducible and different across formats/models.
     preregister:
+      - Frozen plan is docs/p5-preregistration.yaml (2026-12-07); main run not yet started.
       - Primary metric (probe retention at final hop) and secondary metrics.
       - Minimum effect size considered meaningful between formats.
       - Stability criterion, e.g. format ranking Kendall tau >= 0.8 across repeats.

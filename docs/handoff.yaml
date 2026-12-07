@@ -5,7 +5,7 @@
 
 version: 1
 date: 2026-12-07
-status: pilot stage complete; the 60-case P4.5 packet has AI-only labels (300 of 300), with 7 of 10 matching the user's earlier labels; no human validation is claimed. The P5 pre-registration is next.
+status: pilot stage complete; the 60-case P4.5 packet has AI-only labels (300 of 300), with 7 of 10 matching the user's earlier labels; no human validation is claimed. P5 pre-registration is recorded in docs/p5-preregistration.yaml; the main run has not started.
 
 repository:
   branch: pilot-stage
@@ -222,13 +222,12 @@ next_steps:
   - id: 5
     phase: P5
     task: Pre-registration
+    status: done 2026-12-07 in docs/p5-preregistration.yaml; sha256 c526e72ae516c39bee1bf0cac5b637f225b8a3d05bd328544cd3c6c4e8eafdbf; committed before main run
     detail: >
-      Primary metric (probe retention at the final hop) and secondary metrics (decision
-      success, strict success, budget compliance, noise carried), minimum effect size,
-      stability criterion (format-ranking Kendall tau >= 0.8 across repeats) and
-      temperature (0, decided). Commit it with its hash before the main stage.
-      Record explicitly that human validation was waived by the user and that
-      conclusions about absolute retention accuracy are limited accordingly.
+      Primary hop-5 probe retention, JSON-versus-prose work-then-handoff contrast,
+      0.10 meaningful difference, Kendall tau-b repeat stability, missingness,
+      replication and reader sensitivity are fixed there. Human validation was
+      waived by the user and is not claimed.
   - id: 6
     phase: P5
     task: Main run
