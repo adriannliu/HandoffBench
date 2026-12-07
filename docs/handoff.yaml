@@ -5,7 +5,7 @@
 
 version: 1
 date: 2026-12-07
-status: pilot stage complete; the 60-case P4.5 packet has AI-only labels (300 of 300), with 7 of 10 matching the user's earlier labels; no human validation is claimed. P5 preregistration v2 switches to Qwen as primary reader before the main run because Llama became inaccessible.
+status: P5 main chain run started 2026-12-07 under preregistration v2; the 60-case P4.5 packet has AI-only labels (300 of 300), with 7 of 10 matching the user's earlier labels; no human validation is claimed.
 
 repository:
   branch: pilot-stage
@@ -231,6 +231,13 @@ next_steps:
   - id: 6
     phase: P5
     task: Main run
+    status: >
+      Running since 2026-12-07. launchctl label com.handoffbench.p5main.20261207.v2;
+      output runs/p5-main-20261207 (symlink to the durable copy under
+      ~/Library/Application Support/HandoffBench/p5-main-20261207). First
+      result rows were recorded. The copy uses the frozen config hash
+      ae18ca5c06290bbe08d2228b1c0ab782727807162c34d43ab3059630d4a4cfd6.
+      Keep the laptop lid open; idle sleep is prevented but lid-closed sleep is not.
     detail: >
       experiments/bedrock-p5-main.json (14,400 chains, 3 repeats). Run where sleep can't
       interrupt it, or plan resumes. Then the replication at least 2 weeks later and the
