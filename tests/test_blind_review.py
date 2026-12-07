@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from handoffbench.blind_review import KEY_FILE, export, relabel, score
+from handoffbench.blind_review import KEY_FILE, agreement, export, relabel, score
 from handoffbench.reader import handoff_items, read_literal
 
 PROBES = json.loads(Path('corpora/v2/probes.json').read_text())['tasks']
@@ -36,6 +36,14 @@ def fill(packet, label):
 
 
 class BlindReviewTests(unittest.TestCase):
+    def test_binary_agreement_counts_negative_labels(self):
+        pairs = [('retained', 'retained'), ('absent', 'absent'),
+                 ('retained', 'absent'), ('absent', 'retained')]
+        result = agreement(pairs)
+        self.assertEqual(result['pairs'], 4)
+        self.assertEqual(result['raw_agreement'], 0.5)
+        self.assertEqual(result['kappa_retained'], 0.0)
+
     def test_export_is_blind_and_scores_against_readers_and_relabels(self):
         with tempfile.TemporaryDirectory() as root:
             run = fake_run(root)

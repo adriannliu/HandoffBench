@@ -478,6 +478,12 @@ scores and original responses are never retroactively repaired.
 
 ### Blind probe review (P4.5)
 
+The project lead declined further manual labeling on 2026-12-07. An AI-only
+diagnostic review of the reduced 60-case packet is at
+`runs/review/blind-v2-small-ai-mistral/`; it must not be described as human
+validation or self-agreement. The original human labels remain in
+`runs/review/blind-v2-small/`.
+
 `python -m handoffbench.blind_review export` samples recorded handoffs, stratified by model,
 format, pressure and hop. By default it keeps the P5 design: hops 1, 3 and 5, and budget levels
 0.25 and 0.1. Model, format, hop and run go into `DO-NOT-OPEN-key.json`; cases get random IDs

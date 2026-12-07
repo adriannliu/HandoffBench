@@ -286,7 +286,14 @@ phases:
           7/8 (it marks a promoted preference as both mutated and type-changed). Hashes are in
           calibration/freeze-v06.json.
       - id: P4.5
-        title: Human review
+        title: Review of probe labels
+        current_status: >
+          On 2026-12-07 the user declined further manual labeling. Mistral Large 3
+          labeled all 300 rows in a separate copy of the reduced packet at
+          runs/review/blind-v2-small-ai-mistral. It agreed with 7 of the 10
+          existing human labels and with the primary Llama reader on 89.67% of
+          rows (three-way kappa 0.6418). This is AI-only diagnostic evidence,
+          not human validation. No human relabel or self-agreement was performed.
         annotator: Project lead. A second annotator is optional and needed only before external publication.
         detail: >
           The project lead labels the probe answer keys, the holdout, and a stratified
@@ -313,6 +320,11 @@ phases:
         acceptance:
           - 60 labeled pilot states with 5 probes each, covering the model/format combinations available in the pilot packet (revised with user agreement 2026-10-19).
           - Self-agreement kappa >= 0.7 on the re-labeled subset, or the rubric is revised and relabeled.
+        acceptance_status: >
+          The coverage count is met by AI labels. The human-labeling and
+          self-agreement criteria are waived for the user's internal experiment,
+          not reported as passed. Human validation remains necessary for claims
+          that require independently checked labels.
     acceptance:
       - Probe scoring covers 100% of valid states for all five formats.
       - Reader accuracy on gold source >= 95%.
@@ -325,6 +337,7 @@ phases:
       - Primary metric (probe retention at final hop) and secondary metrics.
       - Minimum effect size considered meaningful between formats.
       - Stability criterion, e.g. format ranking Kendall tau >= 0.8 across repeats.
+      - State that P4.5 has AI-only diagnostic labels and that absolute accuracy claims lack human validation.
       - Commit the pre-registration (with its hash) before the main stage starts.
     design:
       tasks: v2 corpus (>= 20)

@@ -155,7 +155,7 @@ def relabel(packet, out, fraction, seed):
 
 
 def kappa(pairs):
-    pairs = [(a, b) for a, b in pairs if a and b]
+    pairs = [(a, b) for a, b in pairs if a is not None and b is not None and a != '' and b != '']
     if not pairs:
         return None, 0
     n = len(pairs)

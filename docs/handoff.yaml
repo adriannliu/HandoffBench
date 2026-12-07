@@ -4,17 +4,14 @@
 # to continue it. Update it when you hand off again.
 
 version: 1
-date: 2026-10-19
-status: pilot stage complete; P4.1, P4.2 and P4.4 done and the P4.5 packet exported (2026-10-13); the user is labeling it in chat (2 of 60 cases done, 2026-10-19); the pre-registration is next; P5 cannot start until P4 and the pre-registration are done
+date: 2026-12-07
+status: pilot stage complete; the 60-case P4.5 packet has AI-only labels (300 of 300), with 7 of 10 matching the user's earlier labels; no human validation is claimed. The P5 pre-registration is next.
 
 repository:
   branch: pilot-stage
   base: main
   merged: false   # the user has not merged pilot-stage; ask before merging or pushing
-  head: cff578c (feat - add blind probe-retention review packets (P4.5))
-  commits_ahead_of_main: 25
-  working_tree: clean
-  tests: 98 passing (.venv/bin/python -m unittest discover -s tests -q)
+  tests: 99 passing (.venv/bin/python -m unittest discover -s tests -q)
   not_committed: >
     runs/ is gitignored. All pilot outputs, the IAM policy draft and small resume
     configs live there, on the user's laptop only.
@@ -200,31 +197,28 @@ next_steps:
   - id: 4
     phase: P4.5
     status: >
-      Tool done 2026-10-13 (handoffbench/blind_review.py). Packet exported to runs/review/blind-v1
-      (150 pilot handoffs, 1,200 probe labels; hops 1/3/5, budgets 0.25/0.1, seed 1). Waiting on the
-      user to fill the active reduced packet labels.csv; then wait 1-2 weeks, run relabel, label again, and score against
-      runs/pilot-20261013/reader-handoffs/readings.jsonl. Probe answer keys still need the user's review.
+      The user declined further manual labeling on 2026-12-07. The 60-case packet was
+      labeled in a separate AI-only copy using Mistral Large 3. This is a diagnostic
+      comparison with the primary Llama reader, not independent human validation.
+      Probe answer keys and the semantic holdout remain without human validation.
     labeling_progress: >
-      2026-10-19: User accepted a smaller human review. Active packet:
-      runs/review/blind-v2-small, 60 cases x 5 probes = 300 labels. Two cases
-      (C1021, C1053) complete, 10 selected labels carried forward; all 16 original
-      labels remain in untouched blind-v1. C1106 is next, now with 5 questions.
-      Remaining cases sampled balancing available model/format combinations; probes
-      sampled across kinds, without reader outputs or label values. Re-label 12 cases
-      1-2 weeks later. Report smaller coverage and less precise agreement estimates;
-      the earlier +/-0.05 precision suggestion was not established and is withdrawn.
-      Continue in chat: show case text and reference answers, accept r/c/a/u letters,
-      then save to the active labels.csv. Never show reader answers or hidden key.
+      Original packet runs/review/blind-v2-small retains the user's 10 labels.
+      runs/review/blind-v2-small-ai-mistral has 300 AI labels, raw model responses,
+      and provenance in AI-REVIEW.json. Seven of the 10 overlapping human labels
+      agree. Against the primary Llama reader, AI-label agreement is 0.8967 raw,
+      0.6418 three-way kappa, 0.7124 retained-versus-not kappa. The Mistral
+      comparison reuses the annotating model, so it is not independent validation.
+      There is no human relabel pass or self-agreement estimate.
     labeling_conventions:
       # Clarified with the user; INSTRUCTIONS.txt should say these too.
       - A unit's type name counts as its status (hard_constraint = binding requirement, unresolved_question = open question, fact = established fact).
       - A handoff that changes a status (e.g. presents a decision as a must-rule) is contradicted for that status question.
       - contradicted means the handoff gives a different answer to that question; if it never addresses the question, it is absent.
       - Echo the user's letters back as a numbered table before saving if they look misaligned.
-    task: Blind review export for the user's human labeling
+    task: AI-only diagnostic review of blind pilot packet
     detail: >
-      Add a mode to review_packet that omits evaluator_score and aligned_claim_ids, hides
-      format, model and hop where possible, and shuffles cases. The user labels 60 states with 5 probes each (revised 2026-10-19) and re-labels 20% one to two weeks later for self-agreement (kappa >= 0.7).
+      Treat the AI labels as a sensitivity check only. Do not claim the former human
+      review acceptance criterion or self-agreement threshold has been met.
   - id: 5
     phase: P5
     task: Pre-registration
@@ -232,8 +226,9 @@ next_steps:
       Primary metric (probe retention at the final hop) and secondary metrics (decision
       success, strict success, budget compliance, noise carried), minimum effect size,
       stability criterion (format-ranking Kendall tau >= 0.8 across repeats) and
-      temperature (0, decided). Commit it with its hash before the main stage. Ask the user
-      to confirm the criteria.
+      temperature (0, decided). Commit it with its hash before the main stage.
+      Record explicitly that human validation was waived by the user and that
+      conclusions about absolute retention accuracy are limited accordingly.
   - id: 6
     phase: P5
     task: Main run
