@@ -4,19 +4,26 @@
 # to continue it. Update it when you hand off again.
 
 version: 1
-date: 2026-12-07
-status: P5 main chain run started 2026-12-07 under preregistration v2; the 60-case P4.5 packet has AI-only labels (300 of 300), with 7 of 10 matching the user's earlier labels; no human validation is claimed.
+date: 2026-12-19
+status: >
+  Very unfinished / paused snapshot published on GitHub. P5 main chain run
+  started 2026-12-07 under preregistration v2 did not complete (blocked by macOS
+  launchd Desktop permissions on .venv/pyvenv.cfg); the 60-case P4.5 packet has
+  AI-only labels (300 of 300), with 7 of 10 matching the user's earlier labels;
+  no human validation is claimed.
 
 repository:
-  branch: pilot-stage
+  branch: main
   base: main
-  merged: false   # the user has not merged pilot-stage; ask before merging or pushing
+  merged: true
   tests: 99 passing (.venv/bin/python -m unittest discover -s tests -q)
   not_committed: >
     runs/ is gitignored. All pilot outputs, the IAM policy draft and small resume
     configs live there, on the user's laptop only.
 
 read_first:
+  - path: docs/findings.md
+    why: Consolidated findings across all pilots and the unfinished P5/validation status.
   - path: docs/next-steps.yaml
     why: The plan. pilot_findings has every pilot result with run paths. P5 design holds the decided levels and hop types.
   - path: README.md
@@ -36,7 +43,7 @@ environment:
   aws:
     profile: handoffbench
     region: us-west-2
-    account_id: "073158194660"
+    account_id: "<REDACTED>"
     iam_policy_draft: runs/handoffbench-bedrock-policy.json (local only; it is the inline policy the user applied)
     permissions: >
       InvokeModel on the models below plus List/Get lookups. bedrock:CountTokens is NOT
@@ -232,22 +239,23 @@ next_steps:
     phase: P5
     task: Main run
     status: >
-      Running since 2026-12-07. launchctl label com.handoffbench.p5main.20261207.v2;
-      output runs/p5-main-20261207 (symlink to the durable copy under
-      ~/Library/Application Support/HandoffBench/p5-main-20261207). First
-      result rows were recorded. The copy uses the frozen config hash
-      ae18ca5c06290bbe08d2228b1c0ab782727807162c34d43ab3059630d4a4cfd6.
-      Keep the laptop lid open; idle sleep is prevented but lid-closed sleep is not.
+      Incomplete / stalled. Launched 2026-12-07 via launchctl label
+      com.handoffbench.p5main.20261207.v2 (output symlinked to
+      ~/Library/Application Support/HandoffBench/p5-main-20261207) using frozen
+      config hash ae18ca5c06290bbe08d2228b1c0ab782727807162c34d43ab3059630d4a4cfd6.
+      Did not complete; launchd hit macOS Desktop PermissionError on
+      .venv/pyvenv.cfg.
     detail: >
-      experiments/bedrock-p5-main.json (14,400 chains, 3 repeats). Run where sleep can't
-      interrupt it, or plan resumes. Then the replication at least 2 weeks later and the
-      reader-sensitivity check.
+      experiments/bedrock-p5-main.json (14,400 chains, 3 repeats). Run outside
+      macOS TCC-protected folders / where sleep can't interrupt it, or plan resumes.
+      Then the replication at least 2 weeks later and the reader-sensitivity check.
   - id: 7
     phase: P6
     task: Cleanup (parallel, low priority)
     detail: Retire legacy protocol paths, slim the README, do the readability pass, and report tokens per hop.
   - id: 8
-    task: Ask the user about merging pilot-stage into main.
+    status: done 2026-12-19 (merged pilot-stage into main and pushed to GitHub as unfinished WIP).
+    task: Merge pilot-stage into main and push to GitHub.
 
 open_questions_for_user:
   - Whether to tighten the remaining leaky v2 tasks (HB102, HB109, HB118 still solvable after ablation by some models).

@@ -1,8 +1,33 @@
 # HandoffBench
 
+> **Warning: Very unfinished / paused work-in-progress.**
+> This repository is an early, incomplete research prototype. The main 14,400-chain
+> stability experiment (`experiments/bedrock-p5-main.json`) has **not completed**,
+> independent human validation of probe keys and handoff labels was **declined / not
+> performed** (only an AI-only diagnostic check exists), three v2 tasks (`HB102`,
+> `HB109`, `HB118`) remain partially solvable under critical-unit ablation, and raw
+> `runs/` outputs are local and gitignored. **Do not treat anything in this repo as
+> established model or format rankings.**
+>
+> See [`docs/findings.md`](docs/findings.md) for all pilot findings so far,
+> [`docs/p5-preregistration-v2.yaml`](docs/p5-preregistration-v2.yaml) for the
+> frozen (uncompleted) P5 plan, and [`docs/next-steps.yaml`](docs/next-steps.yaml)
+> for the roadmap.
+
 An experimental benchmark for task semantics surviving multi-agent handoffs.
-It measures typed state fidelity and final task execution separately. This is an
-initial synthetic benchmark, not yet evidence of stable model/format rankings.
+It measures typed state fidelity and final task execution separately.
+
+## Summary of findings so far (pilots only)
+
+Full details and numbers are in [`docs/findings.md`](docs/findings.md). In brief:
+
+- **v1 & pure relay saturate:** v1 tasks and even single-hop v2 JSON `relay` run near 0.95–1.00 decision success. v1 `HB002` was solvable from the objective alone (`1.0`).
+- **v2 tasks eliminate no-context guessing:** `objective_only` success on the 20 v2 tasks (`HB101`–`HB120`) is **0/20** across all three tested models (`gpt-oss-20b`, `gpt-oss-120b`, `claude-sonnet-4-6`). After rewriting 11 tasks, `critical_ablated` solves dropped to **5/33** (`HB102`, `HB109`, `HB118` remain partially leaky).
+- **Strict JSON checks mislead across models:** `claude-sonnet-4-6` fences most execution JSON (v2 hop 0: **0.25 strict** vs **1.00 recovered decision** success), so `handoffbench.diagnose` reports both.
+- **Hop pressures separate behaviors:** `work_then_handoff` causes the steepest decision drop (pooled prose hops 1/3/5: **24/29 → 18/28 → 19/30** vs **23/24 → 23/28 → 23/27** for `relay`, with **29/48** errors locked in mid-chain). `budgeted_summary` only binds at **0.1x** (gpt-oss JSON) and **0.05x**, with modest decision loss (hop-5 pooled **0.93 / 0.90 / 0.86** at 0.25x / 0.1x / 0.05x). `distractor_injection` leaves JSON decisions at **21/21** but JSON carries injected noise forward (`99/100` on `gpt-oss-120b`, `87/100` on Sonnet) while prose drops it.
+- **Probes expose hidden semantic loss:** Reading 5,179 v2 pilot handoffs with fixed Llama 3.3 70B and Mistral Large 3 readers gives pooled probe retention of **0.85 / 0.80 / 0.75** at hops 1/3/5 (despite ~0.90 hop-5 decision success). At hop 5, JSON holds ~**0.84** vs prose **0.67–0.68**; **provenance** is lost most (prose hop 5: **0.46–0.49**).
+- **High single-repeat variance & truncation:** At temperature 0 on Bedrock, 10-task 1-repeat cells swung by ~3 tasks between runs (e.g., Sonnet prose 0.25x hop 5 scored **0.6** vs **0.9**). `gpt-oss-20b` reasoning tokens truncated **19/180** chains even at 32,768 output tokens.
+- **Unfinished P5 & validation:** P4.5 human validation was declined (an AI-only Mistral review of 60 cases / 300 labels agreed 89.67% raw / 0.6418 3-way kappa with the Llama reader, and 7/10 with existing human labels). Because AWS Bedrock marked Llama 3.3 Legacy, P5 preregistration v2 switched the primary reader to Qwen3 235B (**431/433 = 99.54%** gold ceiling), and the 14,400-chain P5 main run was launched on 2026-12-07 but **did not complete**.
 
 ## Run
 
