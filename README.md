@@ -10,6 +10,8 @@
 > established model or format rankings.**
 >
 > See [`docs/findings.md`](docs/findings.md) for all pilot findings so far,
+> [`docs/llmio-ideas.md`](docs/llmio-ideas.md) for rough `llmio` handoff-language
+> brainstorm notes,
 > [`docs/p5-preregistration-v2.yaml`](docs/p5-preregistration-v2.yaml) for the
 > frozen (uncompleted) P5 plan, and [`docs/next-steps.yaml`](docs/next-steps.yaml)
 > for the roadmap.
